@@ -1,0 +1,137 @@
+[package]
+name = "tgbot-rs"
+version = "0.9.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/maksimEgo/tgbot-rs"
+description = "Async Telegram Bot API client with typed requests, update routing and multi-bot polling"
+readme = "README.md"
+publish = false
+
+[features]
+postgres = ["multibot", "dep:tokio-postgres"]
+redis = ["multibot", "dep:redis"]
+multibot = ["router", "polling", "tokio/rt", "tokio/macros"]
+router = ["tokio/sync"]
+mimalloc = ["dep:mimalloc"]
+simd = ["dep:simd-json"]
+hyper = ["dep:http-body","dep:hyper-util", "dep:http-body-util", "dep:http", "dep:hyper-rustls", "dep:rustls", "dep:tower", "tokio/time"]
+default = ["files", "polling", "webhook", "limits"]
+files = ["dep:tokio-util", "dep:mime_guess", "reqwest/multipart", "reqwest/stream", "tokio/fs", "tokio/io-util"]
+polling = ["tokio/time","dep:futures-util"]
+webhook = ["dep:axum", "dep:subtle", "tokio/sync"]
+limits = ["tokio/sync", "tokio/time"]
+
+[dependencies]
+tokio-postgres = { version = "0.7", optional = true }
+redis = { version = "0.32", default-features = false, features = ["tokio-comp"], optional = true }
+smallvec = "1"
+mimalloc = { version="0.1", optional=true, default-features=false }
+http-body = { version="1", optional=true }
+futures-util = { version = "0.3", default-features = false, features = ["std"], optional = true }
+simd-json = { version="0.19", optional=true }
+bytes = "1"
+hyper-util = {version="0.1.21",features=["client-legacy","http1","tokio"],optional=true}
+http-body-util = {version="0.1",optional=true}
+http = {version="1",optional=true}
+hyper-rustls = {version="0.27.10",default-features=false,features=["http1","tls12","ring","webpki-tokio"],optional=true}
+rustls = {version="0.23",default-features=false,features=["ring","std"],optional=true}
+tower = {version="0.5",features=["timeout","util"],optional=true}
+tokio-util = { version = "0.7", features = ["io"], optional = true }
+mime_guess = { version = "2", optional = true }
+tokio = { version = "1", optional = true }
+axum = { version = "0.8", optional = true, default-features = false, features = ["http1","tokio"] }
+subtle = { version = "2", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+thiserror = "2"
+
+[dev-dependencies]
+stats_alloc = "0.1.10"
+hyper-util = {version="0.1",features=["client-legacy","http1","tokio"]}
+http-body-util = "0.1"
+http = "1"
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "net", "io-util"] }
+
+[profile.bench]
+debug = false
+
+[[bench]]
+name = "json"
+harness = false
+
+[[bench]]
+name = "http"
+harness = false
+required-features = ["webhook"]
+
+[[example]]
+name = "polling"
+required-features = ["polling"]
+
+[[example]]
+name = "webhook"
+required-features = ["webhook"]
+
+[[example]]
+name = "live"
+required-features = ["files"]
+
+[[bench]]
+name="stream"
+harness=false
+required-features=["webhook","files"]
+
+[[bench]]
+name="transport"
+harness=false
+required-features=["webhook"]
+
+[[example]]
+name = "channel"
+required-features = ["files"]
+
+[[bench]]
+name = "allocations"
+harness = false
+
+# Opt-in profile for performance experiments on final executables.
+[profile.thin]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+
+[[bench]]
+name = "scale"
+harness = false
+required-features = ["hyper", "webhook"]
+
+[[bench]]
+name = "batches"
+harness = false
+required-features = ["hyper", "polling", "webhook"]
+
+[[bench]]
+name = "router"
+harness = false
+required-features = ["router"]
+
+[[example]]
+name = "subscription"
+path = "examples/subscription/main.rs"
+required-features = ["router", "polling"]
+
+[[bench]]
+name = "multibot"
+harness = false
+required-features = ["multibot", "webhook", "hyper"]
+
+[[example]]
+name = "multibot"
+required-features = ["multibot"]
+
+[[bench]]
+name = "offsets"
+harness = false
+required-features = ["multibot"]

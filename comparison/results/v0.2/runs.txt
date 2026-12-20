@@ -1,0 +1,138 @@
+Round 1
+old-http
+1 bots: 45968 req/s, p50/p95/p99 us = 668/869/1235 VmRSS:	    7296 kB
+100 bots: 45487 req/s, p50/p95/p99 us = 650/965/1299 VmRSS:	    7332 kB
+1000 bots: 49288 req/s, p50/p95/p99 us = 620/829/983 VmRSS:	    7332 kB
+10000 bots: 48287 req/s, p50/p95/p99 us = 624/867/1094 VmRSS:	    9124 kB
+
+new-http
+1 bots: 45225 req/s, p50/p95/p99 us = 670/936/1064 VmRSS:	    7552 kB
+100 bots: 48429 req/s, p50/p95/p99 us = 624/864/1037 VmRSS:	    7636 kB
+1000 bots: 49315 req/s, p50/p95/p99 us = 617/815/969 VmRSS:	    7764 kB
+10000 bots: 48058 req/s, p50/p95/p99 us = 623/884/1222 VmRSS:	    8532 kB
+
+new-http hyper
+Hyper JSON
+1 bots: 54961 req/s, p50/p95/p99 us = 563/706/811 VmRSS:	    7424 kB
+100 bots: 54853 req/s, p50/p95/p99 us = 545/808/1003 VmRSS:	    7348 kB
+1000 bots: 59122 req/s, p50/p95/p99 us = 527/663/779 VmRSS:	    7348 kB
+10000 bots: 57533 req/s, p50/p95/p99 us = 529/729/910 VmRSS:	    7988 kB
+
+old-json
+Update 240 B, Message 1432 B
+borrow UpdateView: median 226 ns/op (11 batches of 50000)
+decode Update: median 628 ns/op (11 batches of 50000)
+encode sendMessage: median 34 ns/op (11 batches of 50000)
+
+new-json
+Update 240 B, Message 1432 B
+UpdateRef 48 B
+compact UpdateRef: median 215 ns/op (11 batches of 50000)
+compact + MessageRef: median 357 ns/op (11 batches of 50000)
+borrow UpdateView: median 237 ns/op (11 batches of 50000)
+decode Update: median 643 ns/op (11 batches of 50000)
+encode sendMessage: median 53 ns/op (11 batches of 50000)
+185B owned: median 853 ns/op (11 batches of 50000)
+185B single-pass message: median 358 ns/op (11 batches of 50000)
+185B SIMD owned + copy: median 584 ns/op (11 batches of 50000)
+
+new-transport
+reqwest median 24104 ns/op
+bare Hyper median 18833 ns/op
+Hyper JSON median 18997 ns/op
+Hyper prepared median 18555 ns/op
+
+Round 2
+new-http
+1 bots: 45779 req/s, p50/p95/p99 us = 668/913/1167 VmRSS:	    7424 kB
+100 bots: 47925 req/s, p50/p95/p99 us = 627/868/1070 VmRSS:	    7540 kB
+1000 bots: 48933 req/s, p50/p95/p99 us = 631/810/959 VmRSS:	    7540 kB
+10000 bots: 47486 req/s, p50/p95/p99 us = 640/867/1038 VmRSS:	    8308 kB
+
+new-http hyper
+Hyper JSON
+1 bots: 53238 req/s, p50/p95/p99 us = 579/732/937 VmRSS:	    7680 kB
+100 bots: 56447 req/s, p50/p95/p99 us = 538/720/1136 VmRSS:	    7664 kB
+1000 bots: 59072 req/s, p50/p95/p99 us = 526/656/814 VmRSS:	    7664 kB
+10000 bots: 57192 req/s, p50/p95/p99 us = 529/716/972 VmRSS:	    8176 kB
+
+old-http
+1 bots: 46613 req/s, p50/p95/p99 us = 661/866/1092 VmRSS:	    7040 kB
+100 bots: 47796 req/s, p50/p95/p99 us = 627/892/1100 VmRSS:	    7040 kB
+1000 bots: 50558 req/s, p50/p95/p99 us = 614/782/896 VmRSS:	    7168 kB
+10000 bots: 50163 req/s, p50/p95/p99 us = 617/776/999 VmRSS:	    8960 kB
+
+old-json
+Update 240 B, Message 1432 B
+borrow UpdateView: median 236 ns/op (11 batches of 50000)
+decode Update: median 634 ns/op (11 batches of 50000)
+encode sendMessage: median 34 ns/op (11 batches of 50000)
+
+new-json
+Update 240 B, Message 1432 B
+UpdateRef 48 B
+compact UpdateRef: median 212 ns/op (11 batches of 50000)
+compact + MessageRef: median 355 ns/op (11 batches of 50000)
+borrow UpdateView: median 227 ns/op (11 batches of 50000)
+decode Update: median 620 ns/op (11 batches of 50000)
+encode sendMessage: median 33 ns/op (11 batches of 50000)
+185B owned: median 851 ns/op (11 batches of 50000)
+185B single-pass message: median 395 ns/op (11 batches of 50000)
+185B SIMD owned + copy: median 628 ns/op (11 batches of 50000)
+
+new-transport
+reqwest median 23553 ns/op
+bare Hyper median 19164 ns/op
+Hyper JSON median 19060 ns/op
+Hyper prepared median 19256 ns/op
+
+Round 3
+new-http hyper
+Hyper JSON
+1 bots: 54317 req/s, p50/p95/p99 us = 567/736/899 VmRSS:	    7424 kB
+100 bots: 58719 req/s, p50/p95/p99 us = 527/677/851 VmRSS:	    7316 kB
+1000 bots: 59686 req/s, p50/p95/p99 us = 519/643/817 VmRSS:	    7316 kB
+10000 bots: 57944 req/s, p50/p95/p99 us = 528/681/908 VmRSS:	    7956 kB
+
+old-http
+1 bots: 47880 req/s, p50/p95/p99 us = 652/806/948 VmRSS:	    7168 kB
+100 bots: 49192 req/s, p50/p95/p99 us = 621/832/1049 VmRSS:	    7292 kB
+1000 bots: 50429 req/s, p50/p95/p99 us = 615/789/949 VmRSS:	    7292 kB
+10000 bots: 50966 req/s, p50/p95/p99 us = 615/752/899 VmRSS:	    9212 kB
+
+new-http
+1 bots: 48780 req/s, p50/p95/p99 us = 638/788/945 VmRSS:	    7552 kB
+100 bots: 49692 req/s, p50/p95/p99 us = 618/810/953 VmRSS:	    7596 kB
+1000 bots: 50877 req/s, p50/p95/p99 us = 614/758/922 VmRSS:	    7596 kB
+10000 bots: 47576 req/s, p50/p95/p99 us = 624/926/1217 VmRSS:	    8236 kB
+
+old-json
+Update 240 B, Message 1432 B
+borrow UpdateView: median 228 ns/op (11 batches of 50000)
+decode Update: median 618 ns/op (11 batches of 50000)
+encode sendMessage: median 33 ns/op (11 batches of 50000)
+
+new-json
+Update 240 B, Message 1432 B
+UpdateRef 48 B
+compact UpdateRef: median 215 ns/op (11 batches of 50000)
+compact + MessageRef: median 364 ns/op (11 batches of 50000)
+borrow UpdateView: median 227 ns/op (11 batches of 50000)
+decode Update: median 648 ns/op (11 batches of 50000)
+encode sendMessage: median 38 ns/op (11 batches of 50000)
+185B owned: median 836 ns/op (11 batches of 50000)
+185B single-pass message: median 367 ns/op (11 batches of 50000)
+185B SIMD owned + copy: median 589 ns/op (11 batches of 50000)
+
+new-transport
+reqwest median 22119 ns/op
+bare Hyper median 18597 ns/op
+Hyper JSON median 18628 ns/op
+Hyper prepared median 18264 ns/op
+
+new-allocations
+owned: 5 allocations, 0 reallocations, 1454 B per event
+compact: 2 allocations, 0 reallocations, 16 B per event
+compact + message: 2 allocations, 0 reallocations, 16 B per event
+single-pass message: 0 allocations, 0 reallocations, 0 B per event
+SIMD owned + copy: 6 allocations, 0 reallocations, 2726 B per event

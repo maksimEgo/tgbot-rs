@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a build failure, API mismatch or unexpected bot behavior.
+labels: [bug]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: tgbot-rs version, Rust version and target
+      placeholder: "tgbot-rs 0.9.0, rustc 1.100.1, x86_64-unknown-linux-gnu"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include Cargo features, the Bot API method and a minimal example with synthetic updates. Omit tokens, private messages and database URLs.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Include the sanitized response or compiler diagnostic. Remove bot tokens from request URLs.
+    validations:
+      required: true

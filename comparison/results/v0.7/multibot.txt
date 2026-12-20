@@ -1,0 +1,20 @@
+Round 1
+bots=100 register_us=871 first_page_us=15833 shutdown_us=327 rss_kib=10624
+bots=1000 register_us=2120 first_page_us=38166 shutdown_us=2247 rss_kib=16512
+bots=10000 register_us=33458 first_page_us=326489 shutdown_us=36186 rss_kib=56904
+Round 2
+bots=100 register_us=446 first_page_us=14886 shutdown_us=402 rss_kib=10880
+bots=1000 register_us=1584 first_page_us=39385 shutdown_us=2784 rss_kib=16768
+bots=10000 register_us=34687 first_page_us=342916 shutdown_us=30234 rss_kib=56936
+Round 3
+bots=100 register_us=457 first_page_us=13286 shutdown_us=782 rss_kib=10752
+bots=1000 register_us=1974 first_page_us=58962 shutdown_us=3629 rss_kib=16512
+bots=10000 register_us=43947 first_page_us=330890 shutdown_us=27604 rss_kib=57016
+Round 4
+bots=100 register_us=707 first_page_us=13219 shutdown_us=619 rss_kib=10880
+bots=1000 register_us=1613 first_page_us=39501 shutdown_us=2532 rss_kib=16640
+bots=10000 register_us=36013 first_page_us=353026 shutdown_us=27870 rss_kib=57048
+Round 5
+bots=100 register_us=441 first_page_us=10368 shutdown_us=593 rss_kib=10624
+bots=1000 register_us=1702 first_page_us=36151 shutdown_us=3099 rss_kib=16512
+bots=10000 register_us=30294 first_page_us=331485 shutdown_us=28551 rss_kib=56932

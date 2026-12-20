@@ -1,0 +1,17 @@
+[package]
+name = "tg-comparison"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+tgbot-rs = {path = "..", default-features = false}
+teloxide-core = {version="0.13",default-features=false,features=["rustls"]}
+frankenstein = {version="0.54",default-features=false}
+sonic-rs = "0.5"
+simd-json = "0.19"
+stats_alloc = {version = "0.1.10", optional = true}
+serde_json = "1"
+
+[features]
+allocations = ["dep:stats_alloc"]

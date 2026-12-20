@@ -1,0 +1,55 @@
+Round 1
+linear
+commands=1 median_ns=361
+commands=16 median_ns=533
+commands=128 median_ns=1930
+commands=512 median_ns=6675
+indexed
+commands=1 median_ns=323
+commands=16 median_ns=320
+commands=128 median_ns=319
+commands=512 median_ns=326
+Round 2
+indexed
+commands=1 median_ns=333
+commands=16 median_ns=337
+commands=128 median_ns=331
+commands=512 median_ns=338
+linear
+commands=1 median_ns=321
+commands=16 median_ns=499
+commands=128 median_ns=2008
+commands=512 median_ns=6422
+Round 3
+linear
+commands=1 median_ns=350
+commands=16 median_ns=519
+commands=128 median_ns=1890
+commands=512 median_ns=6408
+indexed
+commands=1 median_ns=346
+commands=16 median_ns=351
+commands=128 median_ns=336
+commands=512 median_ns=345
+Round 4
+indexed
+commands=1 median_ns=326
+commands=16 median_ns=353
+commands=128 median_ns=341
+commands=512 median_ns=353
+linear
+commands=1 median_ns=348
+commands=16 median_ns=593
+commands=128 median_ns=1970
+commands=512 median_ns=6616
+Round 5
+linear
+commands=1 median_ns=324
+commands=16 median_ns=504
+commands=128 median_ns=1857
+commands=512 median_ns=6346
+indexed
+commands=1 median_ns=340
+commands=16 median_ns=339
+commands=128 median_ns=352
+commands=512 median_ns=345

@@ -1,0 +1,266 @@
+[sys allocations cpu2]
+EventKey 40 B, RoutedUpdate 168 B
+first page of 100 keys: 1 allocations, 4000 B
+1000 repeated pages of 100 keys: 0 allocations, 0 reallocations, 0 B total
+routed (100 events per operation): 1 allocations, 5 reallocations, 21504 B per operation
+routed message: 0 allocations, 0 reallocations, 0 B per operation
+owned: 5 allocations, 0 reallocations, 1454 B per operation
+compact: 2 allocations, 0 reallocations, 16 B per operation
+compact + message: 2 allocations, 0 reallocations, 16 B per operation
+single-pass message: 0 allocations, 0 reallocations, 0 B per operation
+SIMD owned + copy: 6 allocations, 0 reallocations, 2726 B per operation
+[0.4 http cpu2]
+Hyper JSON
+1 bots: 56288 req/s, p50/p95/p99 us = 554/684/829 VmRSS:	    7680 kB
+100 bots: 59343 req/s, p50/p95/p99 us = 526/644/771 VmRSS:	    7792 kB
+1000 bots: 56192 req/s, p50/p95/p99 us = 537/743/969 VmRSS:	    7920 kB
+10000 bots: 59038 req/s, p50/p95/p99 us = 527/655/828 VmRSS:	    8560 kB
+[0.4 batches cpu2]
+mode=full events/s=894567
+mode=raw events/s=1487641
+mode=routed events/s=1597380
+mode=raw events/s=1503733
+mode=routed events/s=1598923
+mode=full events/s=1032526
+mode=routed events/s=1601168
+mode=full events/s=1039659
+mode=raw events/s=1520309
+mode=full events/s=937505
+mode=raw events/s=1387142
+mode=routed events/s=1528561
+mode=raw events/s=1412780
+mode=routed events/s=1612262
+mode=full events/s=961706
+5ms timer concurrency=1 page_ms=610
+5ms timer concurrency=8 page_ms=79
+5ms timer concurrency=32 page_ms=24
+[sys http cpu2]
+Hyper JSON
+1 bots: 55784 req/s, p50/p95/p99 us = 557/708/829 VmRSS:	    7808 kB
+100 bots: 55564 req/s, p50/p95/p99 us = 532/746/996 VmRSS:	    7920 kB
+1000 bots: 58744 req/s, p50/p95/p99 us = 528/673/808 VmRSS:	    8048 kB
+10000 bots: 56676 req/s, p50/p95/p99 us = 534/723/816 VmRSS:	    8688 kB
+[sys batches cpu2]
+mode=full events/s=899407
+mode=raw events/s=1418868
+mode=routed events/s=1489933
+mode=keys events/s=2134719
+mode=raw events/s=1544120
+mode=routed events/s=1586892
+mode=keys events/s=2170908
+mode=full events/s=974815
+mode=routed events/s=1440323
+mode=keys events/s=2186243
+mode=full events/s=1025346
+mode=raw events/s=1505866
+mode=keys events/s=2220158
+mode=full events/s=1016032
+mode=raw events/s=1553277
+mode=routed events/s=1573100
+mode=full events/s=997848
+mode=raw events/s=1532898
+mode=routed events/s=1361394
+mode=keys events/s=2196353
+5ms timer concurrency=1 page_ms=613
+5ms timer concurrency=8 page_ms=78
+5ms timer concurrency=32 page_ms=24
+[mi http cpu2]
+Hyper JSON
+1 bots: 60075 req/s, p50/p95/p99 us = 518/629/699 VmRSS:	   15308 kB
+100 bots: 60042 req/s, p50/p95/p99 us = 517/641/753 VmRSS:	   14732 kB
+1000 bots: 59424 req/s, p50/p95/p99 us = 520/668/809 VmRSS:	   14860 kB
+10000 bots: 60189 req/s, p50/p95/p99 us = 515/631/758 VmRSS:	   16912 kB
+[mi batches cpu2]
+mode=full events/s=1006268
+mode=raw events/s=1439257
+mode=routed events/s=1609676
+mode=keys events/s=2160899
+mode=raw events/s=1531027
+mode=routed events/s=1611308
+mode=keys events/s=1959594
+mode=full events/s=990824
+mode=routed events/s=1499811
+mode=keys events/s=2157407
+mode=full events/s=1030922
+mode=raw events/s=1570925
+mode=keys events/s=2018131
+mode=full events/s=953037
+mode=raw events/s=1377271
+mode=routed events/s=1450775
+mode=full events/s=984465
+mode=raw events/s=1386638
+mode=routed events/s=1517712
+mode=keys events/s=2128225
+5ms timer concurrency=1 page_ms=611
+5ms timer concurrency=8 page_ms=79
+5ms timer concurrency=32 page_ms=23
+[sys http cpu2]
+Hyper JSON
+1 bots: 54680 req/s, p50/p95/p99 us = 559/730/928 VmRSS:	    7808 kB
+100 bots: 59355 req/s, p50/p95/p99 us = 525/641/735 VmRSS:	    7924 kB
+1000 bots: 59745 req/s, p50/p95/p99 us = 520/633/718 VmRSS:	    8052 kB
+10000 bots: 59084 req/s, p50/p95/p99 us = 526/650/767 VmRSS:	    8692 kB
+[sys batches cpu2]
+mode=full events/s=909275
+mode=raw events/s=1403009
+mode=routed events/s=1447566
+mode=keys events/s=1987283
+mode=raw events/s=1453772
+mode=routed events/s=1507881
+mode=keys events/s=2052373
+mode=full events/s=1001317
+mode=routed events/s=1490020
+mode=keys events/s=2129123
+mode=full events/s=966183
+mode=raw events/s=1425197
+mode=keys events/s=1895513
+mode=full events/s=927493
+mode=raw events/s=1512998
+mode=routed events/s=1496364
+mode=full events/s=992821
+mode=raw events/s=1528205
+mode=routed events/s=1499377
+mode=keys events/s=2034013
+5ms timer concurrency=1 page_ms=613
+5ms timer concurrency=8 page_ms=80
+5ms timer concurrency=32 page_ms=24
+[mi http cpu2]
+Hyper JSON
+1 bots: 58966 req/s, p50/p95/p99 us = 519/671/847 VmRSS:	   15312 kB
+100 bots: 60566 req/s, p50/p95/p99 us = 513/645/719 VmRSS:	   14800 kB
+1000 bots: 56869 req/s, p50/p95/p99 us = 526/726/1075 VmRSS:	   14800 kB
+10000 bots: 58968 req/s, p50/p95/p99 us = 522/677/811 VmRSS:	   16788 kB
+[mi batches cpu2]
+mode=full events/s=987667
+mode=raw events/s=1569865
+mode=routed events/s=1614689
+mode=keys events/s=1914959
+mode=raw events/s=1405586
+mode=routed events/s=1581664
+mode=keys events/s=1938434
+mode=full events/s=1066081
+mode=routed events/s=1603817
+mode=keys events/s=2112399
+mode=full events/s=1029137
+mode=raw events/s=1521264
+mode=keys events/s=2174190
+mode=full events/s=1066270
+mode=raw events/s=1572138
+mode=routed events/s=1626775
+mode=full events/s=1008945
+mode=raw events/s=1411517
+mode=routed events/s=1318294
+mode=keys events/s=2031968
+5ms timer concurrency=1 page_ms=613
+5ms timer concurrency=8 page_ms=80
+5ms timer concurrency=32 page_ms=24
+[0.4 http cpu2]
+Hyper JSON
+1 bots: 52152 req/s, p50/p95/p99 us = 577/816/1136 VmRSS:	    7680 kB
+100 bots: 58679 req/s, p50/p95/p99 us = 530/667/816 VmRSS:	    7792 kB
+1000 bots: 58006 req/s, p50/p95/p99 us = 532/689/766 VmRSS:	    7920 kB
+10000 bots: 58318 req/s, p50/p95/p99 us = 527/697/876 VmRSS:	    8560 kB
+[0.4 batches cpu2]
+mode=full events/s=955198
+mode=raw events/s=1463452
+mode=routed events/s=1551875
+mode=raw events/s=1467135
+mode=routed events/s=1509998
+mode=full events/s=1029153
+mode=routed events/s=1578221
+mode=full events/s=994936
+mode=raw events/s=1505842
+mode=full events/s=943235
+mode=raw events/s=1491469
+mode=routed events/s=1573840
+mode=raw events/s=1509759
+mode=routed events/s=1580726
+mode=full events/s=966697
+5ms timer concurrency=1 page_ms=609
+5ms timer concurrency=8 page_ms=80
+5ms timer concurrency=32 page_ms=24
+[mi http cpu2]
+Hyper JSON
+1 bots: 59664 req/s, p50/p95/p99 us = 517/652/794 VmRSS:	   15436 kB
+100 bots: 59625 req/s, p50/p95/p99 us = 518/640/879 VmRSS:	   14860 kB
+1000 bots: 59513 req/s, p50/p95/p99 us = 526/638/725 VmRSS:	   14988 kB
+10000 bots: 55687 req/s, p50/p95/p99 us = 543/735/842 VmRSS:	   16976 kB
+[mi batches cpu2]
+mode=full events/s=732524
+mode=raw events/s=1247930
+mode=routed events/s=1504098
+mode=keys events/s=2005641
+mode=raw events/s=983289
+mode=routed events/s=1116177
+mode=keys events/s=1649352
+mode=full events/s=915891
+mode=routed events/s=1461984
+mode=keys events/s=1607925
+mode=full events/s=746525
+mode=raw events/s=1221613
+mode=keys events/s=1662335
+mode=full events/s=817591
+mode=raw events/s=970808
+mode=routed events/s=1038140
+mode=full events/s=755073
+mode=raw events/s=1245896
+mode=routed events/s=1321222
+mode=keys events/s=1580262
+5ms timer concurrency=1 page_ms=619
+5ms timer concurrency=8 page_ms=81
+5ms timer concurrency=32 page_ms=24
+[0.4 http cpu2]
+Hyper JSON
+1 bots: 47288 req/s, p50/p95/p99 us = 646/905/1043 VmRSS:	    7808 kB
+100 bots: 49171 req/s, p50/p95/p99 us = 632/858/960 VmRSS:	    7916 kB
+1000 bots: 47558 req/s, p50/p95/p99 us = 630/951/1300 VmRSS:	    8044 kB
+10000 bots: 50829 req/s, p50/p95/p99 us = 596/844/966 VmRSS:	    8684 kB
+[0.4 batches cpu2]
+mode=full events/s=697216
+mode=raw events/s=1134026
+mode=routed events/s=1075017
+mode=raw events/s=1173987
+mode=routed events/s=1202734
+mode=full events/s=789175
+mode=routed events/s=902967
+mode=full events/s=708381
+mode=raw events/s=1035138
+mode=full events/s=569487
+mode=raw events/s=886637
+mode=routed events/s=915757
+mode=raw events/s=901568
+mode=routed events/s=1010844
+mode=full events/s=670464
+5ms timer concurrency=1 page_ms=617
+5ms timer concurrency=8 page_ms=79
+5ms timer concurrency=32 page_ms=24
+[sys http cpu2]
+Hyper JSON
+1 bots: 47185 req/s, p50/p95/p99 us = 633/961/1267 VmRSS:	    7680 kB
+100 bots: 52042 req/s, p50/p95/p99 us = 584/810/935 VmRSS:	    7796 kB
+1000 bots: 50343 req/s, p50/p95/p99 us = 611/840/947 VmRSS:	    7924 kB
+10000 bots: 49642 req/s, p50/p95/p99 us = 621/852/977 VmRSS:	    8564 kB
+[sys batches cpu2]
+mode=full events/s=784072
+mode=raw events/s=1104740
+mode=routed events/s=1171979
+mode=keys events/s=1639409
+mode=raw events/s=1095643
+mode=routed events/s=1327340
+mode=keys events/s=2137027
+mode=full events/s=888596
+mode=routed events/s=1243175
+mode=keys events/s=1765642
+mode=full events/s=733114
+mode=raw events/s=1000577
+mode=keys events/s=1874666
+mode=full events/s=976747
+mode=raw events/s=1283577
+mode=routed events/s=1190620
+mode=full events/s=775761
+mode=raw events/s=1250064
+mode=routed events/s=1026504
+mode=keys events/s=1569218
+5ms timer concurrency=1 page_ms=633
+5ms timer concurrency=8 page_ms=80
+5ms timer concurrency=32 page_ms=25

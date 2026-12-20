@@ -1,0 +1,17 @@
+/target
+/comparison/target
+
+/dist/
+
+# Local secrets and bot state
+.env
+.env.*
+!.env.example
+*.session
+*.session-*
+*.pem
+*.key
+/bot-offsets/
+*.offset
+*.offset.tmp
+__pycache__/

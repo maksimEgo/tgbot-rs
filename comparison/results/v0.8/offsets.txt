@@ -1,0 +1,5 @@
+round=1 bots=1000 parallel=32 save_us=216536 load_us=51315
+round=2 bots=1000 parallel=32 save_us=193209 load_us=22466
+round=3 bots=1000 parallel=32 save_us=224339 load_us=16775
+round=4 bots=1000 parallel=32 save_us=235760 load_us=27182
+round=5 bots=1000 parallel=32 save_us=207348 load_us=28433

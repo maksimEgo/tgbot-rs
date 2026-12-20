@@ -1,0 +1,36 @@
+   Compiling tgbot-rs v0.2.0 (/code)
+    Finished `bench` profile [optimized] target(s) in 12.46s
+  Executable benches/http.rs (/cache/target/release/build/tgbot-rs/f1af223a3aec1a75/out/http-f1af223a3aec1a75)
+Round 1
+default-http
+1 bots: 47864 req/s, p50/p95/p99 us = 649/824/1006 VmRSS:	    7296 kB
+100 bots: 49211 req/s, p50/p95/p99 us = 621/827/1023 VmRSS:	    7336 kB
+1000 bots: 48413 req/s, p50/p95/p99 us = 624/860/1114 VmRSS:	    7336 kB
+10000 bots: 49115 req/s, p50/p95/p99 us = 623/829/1004 VmRSS:	    7976 kB
+old-http
+1 bots: 47370 req/s, p50/p95/p99 us = 655/854/988 VmRSS:	    7168 kB
+100 bots: 50347 req/s, p50/p95/p99 us = 603/808/1023 VmRSS:	    7152 kB
+1000 bots: 51647 req/s, p50/p95/p99 us = 602/749/976 VmRSS:	    7280 kB
+10000 bots: 50924 req/s, p50/p95/p99 us = 608/770/915 VmRSS:	    9072 kB
+Round 2
+old-http
+1 bots: 47939 req/s, p50/p95/p99 us = 645/840/1043 VmRSS:	    7296 kB
+100 bots: 48392 req/s, p50/p95/p99 us = 621/872/1123 VmRSS:	    7364 kB
+1000 bots: 49280 req/s, p50/p95/p99 us = 617/814/1158 VmRSS:	    7492 kB
+10000 bots: 47403 req/s, p50/p95/p99 us = 633/890/1112 VmRSS:	    9156 kB
+default-http
+1 bots: 45771 req/s, p50/p95/p99 us = 659/945/1133 VmRSS:	    7424 kB
+100 bots: 48880 req/s, p50/p95/p99 us = 623/851/1012 VmRSS:	    7484 kB
+1000 bots: 50181 req/s, p50/p95/p99 us = 612/804/940 VmRSS:	    7484 kB
+10000 bots: 50630 req/s, p50/p95/p99 us = 610/774/940 VmRSS:	    7996 kB
+Round 3
+default-http
+1 bots: 47322 req/s, p50/p95/p99 us = 653/842/1043 VmRSS:	    7296 kB
+100 bots: 46777 req/s, p50/p95/p99 us = 634/903/1239 VmRSS:	    7408 kB
+1000 bots: 50197 req/s, p50/p95/p99 us = 615/770/955 VmRSS:	    7408 kB
+10000 bots: 49369 req/s, p50/p95/p99 us = 620/822/1008 VmRSS:	    7920 kB
+old-http
+1 bots: 43945 req/s, p50/p95/p99 us = 680/978/1156 VmRSS:	    7040 kB
+100 bots: 49059 req/s, p50/p95/p99 us = 629/808/958 VmRSS:	    7160 kB
+1000 bots: 48743 req/s, p50/p95/p99 us = 633/807/1011 VmRSS:	    7160 kB
+10000 bots: 48876 req/s, p50/p95/p99 us = 636/801/916 VmRSS:	    8952 kB

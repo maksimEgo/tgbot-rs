@@ -1,0 +1,14 @@
+text 185 bytes
+tgbot-rs: 5 allocations + 0 reallocations, 1454 B
+frankenstein: 10 allocations + 1 reallocations, 5599 B
+teloxide-core: 42 allocations + 16 reallocations, 4179 B
+tgbot-rs sonic: 5 allocations + 0 reallocations, 1454 B
+tgbot-rs simd incl mutable copy: 11 allocations + 4 reallocations, 5161 B
+borrowed envelope only: 2 allocations + 0 reallocations, 16 B
+photo 354 bytes
+tgbot-rs: 10 allocations + 0 reallocations, 1778 B
+frankenstein: 18 allocations + 3 reallocations, 6899 B
+teloxide-core: 57 allocations + 13 reallocations, 8446 B
+tgbot-rs sonic: 10 allocations + 0 reallocations, 1778 B
+tgbot-rs simd incl mutable copy: 16 allocations + 4 reallocations, 8328 B
+borrowed envelope only: 2 allocations + 0 reallocations, 16 B

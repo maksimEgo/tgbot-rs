@@ -1,0 +1,287 @@
+[sys allocations normal]
+EventKey 40 B, RoutedUpdate 168 B
+first page of 100 keys: 1 allocations, 4000 B
+reused buffer (100 keys per operation): 0 allocations, 0 reallocations, 0 B per operation
+routed (100 events per operation): 1 allocations, 5 reallocations, 21504 B per operation
+routed message: 0 allocations, 0 reallocations, 0 B per operation
+owned: 5 allocations, 0 reallocations, 1454 B per operation
+compact: 2 allocations, 0 reallocations, 16 B per operation
+compact + message: 2 allocations, 0 reallocations, 16 B per operation
+single-pass message: 0 allocations, 0 reallocations, 0 B per operation
+SIMD owned + copy: 6 allocations, 0 reallocations, 2726 B per operation
+[0.4 batches normal]
+mode=full events/s=951218
+mode=raw events/s=1058034
+mode=routed events/s=1286378
+mode=raw events/s=1191601
+mode=routed events/s=1230166
+mode=full events/s=944075
+mode=routed events/s=1485942
+mode=full events/s=782979
+mode=raw events/s=1243394
+mode=full events/s=880656
+mode=raw events/s=1175368
+mode=routed events/s=1361308
+mode=raw events/s=1160549
+mode=routed events/s=1217936
+mode=full events/s=891449
+5ms timer concurrency=1 page_ms=611
+5ms timer concurrency=8 page_ms=79
+5ms timer concurrency=32 page_ms=24
+[sys batches normal]
+mode=full events/s=708905
+mode=raw events/s=1235181
+mode=routed events/s=1223713
+mode=keys events/s=1466271
+mode=raw events/s=971925
+mode=routed events/s=1255288
+mode=keys events/s=1105941
+mode=full events/s=675958
+mode=routed events/s=969775
+mode=keys events/s=1147681
+mode=full events/s=495056
+mode=raw events/s=836678
+mode=keys events/s=1169337
+mode=full events/s=564559
+mode=raw events/s=1080099
+mode=routed events/s=1090002
+mode=full events/s=775471
+mode=raw events/s=1183642
+mode=routed events/s=1013870
+mode=keys events/s=1418035
+5ms timer concurrency=1 page_ms=612
+5ms timer concurrency=8 page_ms=78
+5ms timer concurrency=32 page_ms=24
+[mi batches normal]
+mode=full events/s=801404
+mode=raw events/s=1142643
+mode=routed events/s=1315291
+mode=keys events/s=1484429
+mode=raw events/s=979440
+mode=routed events/s=1129919
+mode=keys events/s=1421164
+mode=full events/s=799582
+mode=routed events/s=1236724
+mode=keys events/s=1224191
+mode=full events/s=701036
+mode=raw events/s=976000
+mode=keys events/s=1390494
+mode=full events/s=729016
+mode=raw events/s=1383498
+mode=routed events/s=1344973
+mode=full events/s=898796
+mode=raw events/s=1208452
+mode=routed events/s=1433220
+mode=keys events/s=1889901
+5ms timer concurrency=1 page_ms=611
+5ms timer concurrency=8 page_ms=79
+5ms timer concurrency=32 page_ms=24
+[0.4 http normal]
+Hyper JSON
+1 bots: 47330 req/s, p50/p95/p99 us = 639/932/1125 VmRSS:	    7808 kB
+100 bots: 47369 req/s, p50/p95/p99 us = 625/960/1469 VmRSS:	    7828 kB
+1000 bots: 51492 req/s, p50/p95/p99 us = 607/808/949 VmRSS:	    7956 kB
+10000 bots: 49292 req/s, p50/p95/p99 us = 622/912/1242 VmRSS:	    8596 kB
+[sys http normal]
+Hyper JSON
+1 bots: 46060 req/s, p50/p95/p99 us = 656/964/1361 VmRSS:	    8064 kB
+100 bots: 53001 req/s, p50/p95/p99 us = 574/799/947 VmRSS:	    7988 kB
+1000 bots: 52051 req/s, p50/p95/p99 us = 584/829/945 VmRSS:	    8116 kB
+10000 bots: 49083 req/s, p50/p95/p99 us = 640/870/994 VmRSS:	    8628 kB
+[mi http normal]
+Hyper JSON
+1 bots: 49480 req/s, p50/p95/p99 us = 636/864/1032 VmRSS:	   15432 kB
+100 bots: 51950 req/s, p50/p95/p99 us = 583/829/961 VmRSS:	   14856 kB
+1000 bots: 52846 req/s, p50/p95/p99 us = 578/805/936 VmRSS:	   14984 kB
+10000 bots: 50153 req/s, p50/p95/p99 us = 609/864/1041 VmRSS:	   16904 kB
+[sys http normal]
+Hyper JSON
+1 bots: 47305 req/s, p50/p95/p99 us = 657/903/1103 VmRSS:	    7808 kB
+100 bots: 50580 req/s, p50/p95/p99 us = 602/858/1004 VmRSS:	    7916 kB
+1000 bots: 46767 req/s, p50/p95/p99 us = 666/921/1112 VmRSS:	    7916 kB
+10000 bots: 48175 req/s, p50/p95/p99 us = 627/922/1342 VmRSS:	    8556 kB
+[mi http normal]
+Hyper JSON
+1 bots: 43807 req/s, p50/p95/p99 us = 676/1166/1763 VmRSS:	   15436 kB
+100 bots: 46849 req/s, p50/p95/p99 us = 662/944/1183 VmRSS:	   14924 kB
+1000 bots: 47275 req/s, p50/p95/p99 us = 660/921/1228 VmRSS:	   14924 kB
+10000 bots: 47191 req/s, p50/p95/p99 us = 669/899/1041 VmRSS:	   21140 kB
+[0.4 http normal]
+Hyper JSON
+1 bots: 51440 req/s, p50/p95/p99 us = 585/842/1114 VmRSS:	    7808 kB
+100 bots: 58759 req/s, p50/p95/p99 us = 528/679/788 VmRSS:	    7900 kB
+1000 bots: 56746 req/s, p50/p95/p99 us = 539/718/854 VmRSS:	    8028 kB
+10000 bots: 57442 req/s, p50/p95/p99 us = 531/708/839 VmRSS:	    8540 kB
+[mi http normal]
+Hyper JSON
+1 bots: 58560 req/s, p50/p95/p99 us = 524/693/858 VmRSS:	   15312 kB
+100 bots: 59445 req/s, p50/p95/p99 us = 525/653/769 VmRSS:	   14672 kB
+1000 bots: 59319 req/s, p50/p95/p99 us = 527/654/771 VmRSS:	   14800 kB
+10000 bots: 57902 req/s, p50/p95/p99 us = 529/692/873 VmRSS:	   16784 kB
+[0.4 http normal]
+Hyper JSON
+1 bots: 53187 req/s, p50/p95/p99 us = 575/787/1032 VmRSS:	    7808 kB
+100 bots: 56529 req/s, p50/p95/p99 us = 539/720/833 VmRSS:	    7920 kB
+1000 bots: 57676 req/s, p50/p95/p99 us = 533/709/846 VmRSS:	    7920 kB
+10000 bots: 59259 req/s, p50/p95/p99 us = 524/651/821 VmRSS:	    8560 kB
+[sys http normal]
+Hyper JSON
+1 bots: 56257 req/s, p50/p95/p99 us = 553/691/861 VmRSS:	    7808 kB
+100 bots: 53951 req/s, p50/p95/p99 us = 538/820/1267 VmRSS:	    7920 kB
+1000 bots: 57933 req/s, p50/p95/p99 us = 531/690/874 VmRSS:	    8048 kB
+10000 bots: 58337 req/s, p50/p95/p99 us = 530/690/851 VmRSS:	    8688 kB
+[0.4 scale normal]
+round 1
+threads=1 pools=1 rps=86450 p50=717 p95=1008 p99=1172
+threads=2 pools=1 rps=132768 p50=449 p95=850 p99=1146
+threads=4 pools=1 rps=265553 p50=228 p95=394 p99=488
+threads=2 pools=2 rps=176583 p50=355 p95=565 p99=692
+threads=4 pools=4 rps=285212 p50=214 p95=357 p99=434
+round 2
+threads=2 pools=1 rps=172957 p50=358 p95=598 p99=774
+threads=4 pools=1 rps=272533 p50=222 p95=381 p99=478
+threads=2 pools=2 rps=170410 p50=364 p95=596 p99=737
+threads=4 pools=4 rps=265789 p50=224 p95=393 p99=580
+threads=1 pools=1 rps=84511 p50=733 p95=1024 p99=1194
+round 3
+threads=4 pools=1 rps=245938 p50=244 p95=435 p99=557
+threads=2 pools=2 rps=161799 p50=377 p95=649 p99=822
+threads=4 pools=4 rps=267133 p50=224 p95=392 p99=518
+threads=1 pools=1 rps=68674 p50=895 p95=1355 p99=1781
+threads=2 pools=1 rps=140739 p50=426 p95=773 p99=991
+round 4
+threads=2 pools=2 rps=174831 p50=354 p95=579 p99=746
+threads=4 pools=4 rps=251474 p50=239 p95=423 p99=564
+threads=1 pools=1 rps=79238 p50=768 p95=1186 p99=1417
+threads=2 pools=1 rps=148004 p50=402 p95=754 p99=1014
+threads=4 pools=1 rps=221793 p50=251 p95=559 p99=977
+round 5
+threads=4 pools=4 rps=280360 p50=217 p95=368 p99=455
+threads=1 pools=1 rps=83535 p50=731 p95=1072 p99=1453
+threads=2 pools=1 rps=172741 p50=357 p95=603 p99=797
+threads=4 pools=1 rps=275567 p50=219 p95=376 p99=466
+threads=2 pools=2 rps=152976 p50=381 p95=774 p99=1135
+[sys scale normal]
+round 1
+threads=1 pools=1 rps=84205 p50=742 p95=1014 p99=1221
+threads=2 pools=1 rps=173923 p50=355 p95=594 p99=750
+threads=4 pools=1 rps=286184 p50=213 p95=363 p99=444
+threads=2 pools=2 rps=181825 p50=343 p95=547 p99=680
+threads=4 pools=4 rps=240180 p50=246 p95=458 p99=638
+round 2
+threads=2 pools=1 rps=150834 p50=402 p95=706 p99=923
+threads=4 pools=1 rps=262371 p50=230 p95=404 p99=505
+threads=2 pools=2 rps=181786 p50=341 p95=550 p99=706
+threads=4 pools=4 rps=270682 p50=220 p95=398 p99=521
+threads=1 pools=1 rps=82343 p50=750 p95=1086 p99=1289
+round 3
+threads=4 pools=1 rps=273514 p50=223 p95=379 p99=483
+threads=2 pools=2 rps=178740 p50=349 p95=558 p99=717
+threads=4 pools=4 rps=270340 p50=223 p95=386 p99=507
+threads=1 pools=1 rps=83176 p50=736 p95=1092 p99=1349
+threads=2 pools=1 rps=177841 p50=348 p95=568 p99=721
+round 4
+threads=2 pools=2 rps=154006 p50=399 p95=674 p99=851
+threads=4 pools=4 rps=273927 p50=220 p95=381 p99=489
+threads=1 pools=1 rps=63229 p50=921 p95=1648 p99=2749
+threads=2 pools=1 rps=145645 p50=405 p95=781 p99=1064
+threads=4 pools=1 rps=252965 p50=236 p95=437 p99=554
+round 5
+threads=4 pools=4 rps=281125 p50=215 p95=367 p99=474
+threads=1 pools=1 rps=79677 p50=756 p95=1193 p99=1679
+threads=2 pools=1 rps=162818 p50=371 p95=667 p99=923
+threads=4 pools=1 rps=278996 p50=218 p95=370 p99=456
+threads=2 pools=2 rps=168588 p50=368 p95=600 p99=739
+[mi scale normal]
+round 1
+threads=1 pools=1 rps=82260 p50=744 p95=1098 p99=1343
+threads=2 pools=1 rps=166415 p50=372 p95=614 p99=774
+threads=4 pools=1 rps=253128 p50=229 p95=444 p99=691
+threads=2 pools=2 rps=165538 p50=372 p95=625 p99=802
+threads=4 pools=4 rps=274449 p50=221 p95=372 p99=483
+round 2
+threads=2 pools=1 rps=177981 p50=350 p95=568 p99=713
+threads=4 pools=1 rps=281088 p50=214 p95=370 p99=457
+threads=2 pools=2 rps=172881 p50=359 p95=591 p99=778
+threads=4 pools=4 rps=287329 p50=211 p95=352 p99=448
+threads=1 pools=1 rps=80660 p50=759 p95=1122 p99=1427
+round 3
+threads=4 pools=1 rps=281183 p50=215 p95=371 p99=459
+threads=2 pools=2 rps=167736 p50=367 p95=622 p99=779
+threads=4 pools=4 rps=284268 p50=214 p95=363 p99=449
+threads=1 pools=1 rps=86280 p50=725 p95=967 p99=1119
+threads=2 pools=1 rps=173117 p50=356 p95=601 p99=796
+round 4
+threads=2 pools=2 rps=155453 p50=379 p95=726 p99=1148
+threads=4 pools=4 rps=281075 p50=215 p95=370 p99=470
+threads=1 pools=1 rps=79856 p50=769 p95=1122 p99=1520
+threads=2 pools=1 rps=171916 p50=362 p95=598 p99=765
+threads=4 pools=1 rps=280645 p50=215 p95=368 p99=455
+round 5
+threads=4 pools=4 rps=253851 p50=237 p95=427 p99=556
+threads=1 pools=1 rps=81546 p50=755 p95=1085 p99=1489
+threads=2 pools=1 rps=172144 p50=362 p95=594 p99=752
+threads=4 pools=1 rps=253255 p50=235 p95=426 p99=617
+threads=2 pools=2 rps=160419 p50=384 p95=644 p99=792
+[mi scale split]
+round 1
+threads=1 pools=1 rps=70560 p50=863 p95=1343 p99=1552
+threads=2 pools=1 rps=150582 p50=403 p95=712 p99=908
+threads=4 pools=1 rps=230326 p50=258 p95=476 p99=630
+threads=2 pools=2 rps=150393 p50=406 p95=702 p99=875
+threads=4 pools=4 rps=276837 p50=218 p95=376 p99=502
+round 2
+threads=2 pools=1 rps=165541 p50=373 p95=633 p99=792
+threads=4 pools=1 rps=281156 p50=216 p95=368 p99=457
+threads=2 pools=2 rps=160759 p50=377 p95=666 p99=878
+threads=4 pools=4 rps=264323 p50=229 p95=396 p99=510
+threads=1 pools=1 rps=74860 p50=827 p95=1190 p99=1405
+round 3
+threads=4 pools=1 rps=255763 p50=234 p95=422 p99=566
+threads=2 pools=2 rps=176554 p50=354 p95=561 p99=708
+threads=4 pools=4 rps=225028 p50=263 p95=485 p99=664
+threads=1 pools=1 rps=71867 p50=807 p95=1425 p99=2013
+threads=2 pools=1 rps=145095 p50=407 p95=777 p99=1031
+round 4
+threads=2 pools=2 rps=140483 p50=430 p95=767 p99=991
+threads=4 pools=4 rps=245687 p50=242 p95=448 p99=593
+threads=1 pools=1 rps=66503 p50=884 p95=1576 p99=2397
+threads=2 pools=1 rps=158951 p50=383 p95=662 p99=823
+threads=4 pools=1 rps=259710 p50=229 p95=417 p99=544
+round 5
+threads=4 pools=4 rps=250549 p50=240 p95=424 p99=542
+threads=1 pools=1 rps=78597 p50=773 p95=1177 p99=1401
+threads=2 pools=1 rps=156509 p50=389 p95=685 p99=910
+threads=4 pools=1 rps=280749 p50=217 p95=374 p99=460
+threads=2 pools=2 rps=171230 p50=359 p95=613 p99=761
+[sys scale split]
+round 1
+threads=1 pools=1 rps=81752 p50=736 p95=1175 p99=1422
+threads=2 pools=1 rps=182846 p50=340 p95=552 p99=701
+threads=4 pools=1 rps=253748 p50=234 p95=430 p99=559
+threads=2 pools=2 rps=158241 p50=379 p95=699 p99=905
+threads=4 pools=4 rps=266894 p50=227 p95=395 p99=516
+round 2
+threads=2 pools=1 rps=174727 p50=353 p95=587 p99=761
+threads=4 pools=1 rps=257771 p50=230 p95=428 p99=565
+threads=2 pools=2 rps=172397 p50=360 p95=595 p99=759
+threads=4 pools=4 rps=275340 p50=219 p95=377 p99=496
+threads=1 pools=1 rps=72980 p50=812 p95=1309 p99=1880
+round 3
+threads=4 pools=1 rps=233873 p50=253 p95=471 p99=645
+threads=2 pools=2 rps=136404 p50=433 p95=835 p99=1147
+threads=4 pools=4 rps=265888 p50=229 p95=386 p99=475
+threads=1 pools=1 rps=77872 p50=761 p95=1270 p99=1643
+threads=2 pools=1 rps=171100 p50=361 p95=606 p99=795
+round 4
+threads=2 pools=2 rps=156419 p50=383 p95=703 p99=946
+threads=4 pools=4 rps=279761 p50=216 p95=371 p99=465
+threads=1 pools=1 rps=75392 p50=810 p95=1232 p99=1451
+threads=2 pools=1 rps=169068 p50=363 p95=618 p99=792
+threads=4 pools=1 rps=246181 p50=239 p95=448 p99=666
+round 5
+threads=4 pools=4 rps=207009 p50=277 p95=573 p99=883
+threads=1 pools=1 rps=73691 p50=837 p95=1240 p99=1443
+threads=2 pools=1 rps=175440 p50=353 p95=581 p99=749
+threads=4 pools=1 rps=236970 p50=252 p95=458 p99=591
+threads=2 pools=2 rps=151197 p50=400 p95=712 p99=920

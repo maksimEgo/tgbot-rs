@@ -1,0 +1,7 @@
+verify:
+  image: rust:1-trixie
+  before_script:
+    - rustup component add rustfmt clippy
+  script:
+    - ./tools/verify
+    - RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps --all-features

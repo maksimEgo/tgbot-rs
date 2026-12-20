@@ -1,0 +1,25 @@
+running 2 tests
+test postgres_roundtrip ... batch=1 round=1 save_us=166985 load_us=208109
+batch=1 round=2 save_us=162477 load_us=205274
+batch=1 round=3 save_us=166281 load_us=207466
+batch=1 round=4 save_us=168040 load_us=206007
+batch=1 round=5 save_us=161824 load_us=206071
+batch=256 round=1 save_us=16334 load_us=2492
+batch=256 round=2 save_us=17112 load_us=1947
+batch=256 round=3 save_us=16048 load_us=2670
+batch=256 round=4 save_us=15966 load_us=2501
+batch=256 round=5 save_us=16777 load_us=1915
+ok
+test redis_roundtrip ... batch=1 round=1 save_us=96407 load_us=96394
+batch=1 round=2 save_us=96249 load_us=96554
+batch=1 round=3 save_us=96774 load_us=97298
+batch=1 round=4 save_us=95659 load_us=95353
+batch=1 round=5 save_us=97729 load_us=98356
+batch=256 round=1 save_us=987 load_us=1025
+batch=256 round=2 save_us=820 load_us=835
+batch=256 round=3 save_us=793 load_us=872
+batch=256 round=4 save_us=783 load_us=910
+batch=256 round=5 save_us=777 load_us=1390
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.95s

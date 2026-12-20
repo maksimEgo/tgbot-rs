@@ -1,0 +1,68 @@
+json 0 5.498 text 185 bytes
+tgbot-rs: 1340 ns
+frankenstein: 1752 ns
+teloxide-core: 3754 ns
+tgbot-rs sonic: 1393 ns
+tgbot-rs simd incl mutable copy: 1215 ns
+borrowed envelope only: 544 ns
+photo 354 bytes
+tgbot-rs: 1966 ns
+frankenstein: 2764 ns
+teloxide-core: 5577 ns
+tgbot-rs sonic: 1995 ns
+tgbot-rs simd incl mutable copy: 1814 ns
+borrowed envelope only: 919 ns
+
+json 1 5.418 text 185 bytes
+tgbot-rs: 1372 ns
+frankenstein: 1682 ns
+teloxide-core: 3418 ns
+tgbot-rs sonic: 1413 ns
+tgbot-rs simd incl mutable copy: 1232 ns
+borrowed envelope only: 513 ns
+photo 354 bytes
+tgbot-rs: 1952 ns
+frankenstein: 2778 ns
+teloxide-core: 5447 ns
+tgbot-rs sonic: 2076 ns
+tgbot-rs simd incl mutable copy: 1837 ns
+borrowed envelope only: 930 ns
+
+json 2 4.394 text 185 bytes
+tgbot-rs: 1264 ns
+frankenstein: 1607 ns
+teloxide-core: 3602 ns
+tgbot-rs sonic: 1126 ns
+tgbot-rs simd incl mutable copy: 995 ns
+borrowed envelope only: 417 ns
+photo 354 bytes
+tgbot-rs: 1433 ns
+frankenstein: 2435 ns
+teloxide-core: 3948 ns
+tgbot-rs sonic: 1379 ns
+tgbot-rs simd incl mutable copy: 1150 ns
+borrowed envelope only: 534 ns
+
+http 0 2.698 1 bots: 45563 req/s, p50/p95/p99 us = 675/893/1063 VmRSS:	    7168 kB
+100 bots: 48613 req/s, p50/p95/p99 us = 621/815/1173 VmRSS:	    7196 kB
+1000 bots: 48898 req/s, p50/p95/p99 us = 622/806/994 VmRSS:	    7324 kB
+10000 bots: 48065 req/s, p50/p95/p99 us = 641/826/958 VmRSS:	    9116 kB
+
+http 1 2.745 1 bots: 45693 req/s, p50/p95/p99 us = 668/909/1105 VmRSS:	    7168 kB
+100 bots: 47258 req/s, p50/p95/p99 us = 635/901/1073 VmRSS:	    7200 kB
+1000 bots: 48926 req/s, p50/p95/p99 us = 625/834/1001 VmRSS:	    7328 kB
+10000 bots: 45795 req/s, p50/p95/p99 us = 653/929/1140 VmRSS:	    9120 kB
+
+http 2 2.769 1 bots: 43865 req/s, p50/p95/p99 us = 683/986/1261 VmRSS:	    7040 kB
+100 bots: 50068 req/s, p50/p95/p99 us = 615/797/917 VmRSS:	    7124 kB
+1000 bots: 45316 req/s, p50/p95/p99 us = 700/876/1068 VmRSS:	    7252 kB
+10000 bots: 47082 req/s, p50/p95/p99 us = 642/884/1098 VmRSS:	    9044 kB
+
+transport 0 0.99 tgbot-rs median 23358 ns/op
+Hyper median 18587 ns/op
+
+transport 1 0.888 tgbot-rs median 25790 ns/op
+Hyper median 18671 ns/op
+
+transport 2 0.95 tgbot-rs median 26224 ns/op
+Hyper median 22033 ns/op

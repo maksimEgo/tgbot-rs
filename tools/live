@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set +x
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if command -v cargo >/dev/null; then
+    runner=(cargo)
+else
+    runner=(./tools/cargo-docker)
+fi
+example=live
+features=()
+case "${1:-}" in
+    "") ;;
+    --hyper) features=(--features hyper); shift ;;
+    --commands) example=roundtrip ;;
+    --message) example=roundtrip; shift ;;
+    --buttons) example=buttons; shift ;;
+    --channel) example=channel; shift ;;
+    *) echo "Unknown test mode" >&2; exit 2 ;;
+esac
+if [[ -t 0 ]]; then
+    read -r -s -p 'Telegram bot token: ' secret
+    printf '\n' >&2
+else
+    IFS= read -r secret || [[ -n "${secret:-}" ]]
+fi
+printf '%s\n' "$secret" | "${runner[@]}" run --locked --quiet "${features[@]}" --example "$example" -- "$@"

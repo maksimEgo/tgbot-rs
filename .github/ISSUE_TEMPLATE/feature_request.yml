@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement to the client, routing or storage adapters.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to build?
+      description: Describe the use case and any current workaround.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Include a Rust example or a link to the relevant Telegram Bot API section.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and trade-offs
+      description: Consider compatibility, delivery semantics, feature flags and runtime cost where relevant.

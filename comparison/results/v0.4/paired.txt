@@ -1,0 +1,36 @@
+0.3
+Hyper JSON
+1 bots: 49894 req/s, p50/p95/p99 us = 598/864/1233 VmRSS:	    7424 kB
+100 bots: 54241 req/s, p50/p95/p99 us = 539/810/1032 VmRSS:	    7480 kB
+1000 bots: 57211 req/s, p50/p95/p99 us = 530/739/855 VmRSS:	    7480 kB
+10000 bots: 57404 req/s, p50/p95/p99 us = 528/721/838 VmRSS:	    8248 kB
+0.4
+Hyper JSON
+1 bots: 52952 req/s, p50/p95/p99 us = 563/797/1033 VmRSS:	    7680 kB
+100 bots: 55006 req/s, p50/p95/p99 us = 538/781/986 VmRSS:	    7936 kB
+1000 bots: 55978 req/s, p50/p95/p99 us = 534/764/914 VmRSS:	    7936 kB
+10000 bots: 58008 req/s, p50/p95/p99 us = 523/732/933 VmRSS:	    8576 kB
+0.4
+Hyper JSON
+1 bots: 53742 req/s, p50/p95/p99 us = 566/767/861 VmRSS:	    7936 kB
+100 bots: 56385 req/s, p50/p95/p99 us = 534/730/893 VmRSS:	    7852 kB
+1000 bots: 57035 req/s, p50/p95/p99 us = 534/712/875 VmRSS:	    7852 kB
+10000 bots: 53814 req/s, p50/p95/p99 us = 553/783/884 VmRSS:	    8620 kB
+0.3
+Hyper JSON
+1 bots: 50784 req/s, p50/p95/p99 us = 594/859/1015 VmRSS:	    7424 kB
+100 bots: 53892 req/s, p50/p95/p99 us = 550/807/1058 VmRSS:	    7556 kB
+1000 bots: 54327 req/s, p50/p95/p99 us = 549/786/995 VmRSS:	    7684 kB
+10000 bots: 57121 req/s, p50/p95/p99 us = 532/727/836 VmRSS:	    8324 kB
+0.3
+Hyper JSON
+1 bots: 51899 req/s, p50/p95/p99 us = 576/857/1064 VmRSS:	    7296 kB
+100 bots: 57841 req/s, p50/p95/p99 us = 526/726/883 VmRSS:	    7420 kB
+1000 bots: 58814 req/s, p50/p95/p99 us = 525/690/821 VmRSS:	    7548 kB
+10000 bots: 56809 req/s, p50/p95/p99 us = 531/728/807 VmRSS:	    8060 kB
+0.4
+Hyper JSON
+1 bots: 54229 req/s, p50/p95/p99 us = 560/771/909 VmRSS:	    7808 kB
+100 bots: 56526 req/s, p50/p95/p99 us = 531/726/1002 VmRSS:	    7828 kB
+1000 bots: 56043 req/s, p50/p95/p99 us = 536/745/876 VmRSS:	    7828 kB
+10000 bots: 55757 req/s, p50/p95/p99 us = 532/754/919 VmRSS:	    8596 kB

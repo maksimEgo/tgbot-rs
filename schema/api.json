@@ -1,0 +1,6468 @@
+{
+  "version": "10.5",
+  "methods": {
+    "getUpdates": {
+      "fields": {
+        "offset": "Integer?",
+        "limit": "Integer?",
+        "timeout": "Integer?",
+        "allowed_updates": "Array of String?"
+      }
+    },
+    "setWebhook": {
+      "returns_true": true,
+      "fields": {
+        "url": "String",
+        "certificate": "InputFile?",
+        "ip_address": "String?",
+        "max_connections": "Integer?",
+        "allowed_updates": "Array of String?",
+        "drop_pending_updates": "Boolean?",
+        "secret_token": "String?"
+      }
+    },
+    "deleteWebhook": {
+      "returns_true": true,
+      "fields": {
+        "drop_pending_updates": "Boolean?"
+      }
+    },
+    "getWebhookInfo": {},
+    "getMe": {},
+    "logOut": {
+      "returns_true": true
+    },
+    "close": {
+      "returns_true": true
+    },
+    "sendMessage": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "text": "String",
+        "parse_mode": "String?",
+        "entities": "Array of MessageEntity?",
+        "link_preview_options": "LinkPreviewOptions?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "forwardMessage": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "from_chat_id": "Integer or String",
+        "video_start_timestamp": "Integer?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "message_id": "Integer"
+      }
+    },
+    "forwardMessages": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "from_chat_id": "Integer or String",
+        "message_ids": "Array of Integer",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?"
+      }
+    },
+    "copyMessage": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "from_chat_id": "Integer or String",
+        "message_id": "Integer",
+        "video_start_timestamp": "Integer?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "copyMessages": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "from_chat_id": "Integer or String",
+        "message_ids": "Array of Integer",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "remove_caption": "Boolean?"
+      }
+    },
+    "sendPhoto": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "photo": "InputFile or String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "has_spoiler": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendLivePhoto": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "live_photo": "InputFile or String",
+        "photo": "InputFile or String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "has_spoiler": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendAudio": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "audio": "InputFile or String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "duration": "Integer?",
+        "performer": "String?",
+        "title": "String?",
+        "thumbnail": "InputFile or String?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendDocument": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "document": "InputFile or String",
+        "thumbnail": "InputFile or String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "disable_content_type_detection": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendVideo": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "video": "InputFile or String",
+        "duration": "Integer?",
+        "width": "Integer?",
+        "height": "Integer?",
+        "thumbnail": "InputFile or String?",
+        "cover": "InputFile or String?",
+        "start_timestamp": "Integer?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "has_spoiler": "Boolean?",
+        "supports_streaming": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendAnimation": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "animation": "InputFile or String",
+        "duration": "Integer?",
+        "width": "Integer?",
+        "height": "Integer?",
+        "thumbnail": "InputFile or String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "has_spoiler": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendVoice": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "voice": "InputFile or String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "duration": "Integer?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendVideoNote": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "video_note": "InputFile or String",
+        "duration": "Integer?",
+        "length": "Integer?",
+        "thumbnail": "InputFile or String?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendWidget": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "html": "String",
+        "width": "Integer?",
+        "height": "Integer?",
+        "public_data": "String?",
+        "chat_data": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "allow_queries": "Boolean?",
+        "is_shared": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendSharedWidget": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "widget_id": "String",
+        "chat_data": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendPaidMedia": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "star_count": "Integer",
+        "media": "Array of InputPaidMedia",
+        "payload": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendMediaGroup": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "media": "Array of InputMediaAudio, InputMediaDocument, InputMediaLivePhoto, InputMediaPhoto and InputMediaVideo",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "reply_parameters": "ReplyParameters?"
+      }
+    },
+    "sendLocation": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "latitude": "Float",
+        "longitude": "Float",
+        "horizontal_accuracy": "Float?",
+        "live_period": "Integer?",
+        "heading": "Integer?",
+        "proximity_alert_radius": "Integer?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendVenue": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "latitude": "Float",
+        "longitude": "Float",
+        "title": "String",
+        "address": "String",
+        "foursquare_id": "String?",
+        "foursquare_type": "String?",
+        "google_place_id": "String?",
+        "google_place_type": "String?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendContact": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "phone_number": "String",
+        "first_name": "String",
+        "last_name": "String?",
+        "vcard": "String?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendPoll": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "question": "String",
+        "question_parse_mode": "String?",
+        "question_entities": "Array of MessageEntity?",
+        "options": "Array of InputPollOption",
+        "is_anonymous": "Boolean?",
+        "type": "String?",
+        "allows_multiple_answers": "Boolean?",
+        "allows_revoting": "Boolean?",
+        "shuffle_options": "Boolean?",
+        "allow_adding_options": "Boolean?",
+        "hide_results_until_closes": "Boolean?",
+        "members_only": "Boolean?",
+        "country_codes": "Array of String?",
+        "correct_option_ids": "Array of Integer?",
+        "explanation": "String?",
+        "explanation_parse_mode": "String?",
+        "explanation_entities": "Array of MessageEntity?",
+        "explanation_media": "InputPollMedia?",
+        "open_period": "Integer?",
+        "close_date": "Integer?",
+        "is_closed": "Boolean?",
+        "description": "String?",
+        "description_parse_mode": "String?",
+        "description_entities": "Array of MessageEntity?",
+        "media": "InputPollMedia?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendChecklist": {
+      "fields": {
+        "business_connection_id": "String",
+        "chat_id": "Integer or String",
+        "checklist": "InputChecklist",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "message_effect_id": "String?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "sendDice": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "emoji": "String?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendMessageDraft": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer",
+        "message_thread_id": "Integer?",
+        "draft_id": "Integer",
+        "text": "String?",
+        "parse_mode": "String?",
+        "entities": "Array of MessageEntity?",
+        "can_stop": "Boolean?",
+        "keep_on_stop": "Boolean?"
+      }
+    },
+    "sendChatAction": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "action": "String"
+      }
+    },
+    "setMessageReaction": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_id": "Integer",
+        "reaction": "Array of ReactionType?",
+        "is_big": "Boolean?"
+      }
+    },
+    "getUserProfilePhotos": {
+      "fields": {
+        "user_id": "Integer",
+        "offset": "Integer?",
+        "limit": "Integer?"
+      }
+    },
+    "getUserProfileAudios": {
+      "fields": {
+        "user_id": "Integer",
+        "offset": "Integer?",
+        "limit": "Integer?"
+      }
+    },
+    "setUserEmojiStatus": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "emoji_status_custom_emoji_id": "String?",
+        "emoji_status_expiration_date": "Integer?"
+      }
+    },
+    "getFile": {
+      "fields": {
+        "file_id": "String"
+      }
+    },
+    "banChatMember": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer",
+        "until_date": "Integer?",
+        "revoke_messages": "Boolean?"
+      }
+    },
+    "unbanChatMember": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer",
+        "only_if_banned": "Boolean?"
+      }
+    },
+    "restrictChatMember": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer",
+        "permissions": "ChatPermissions",
+        "use_independent_chat_permissions": "Boolean?",
+        "until_date": "Integer?"
+      }
+    },
+    "promoteChatMember": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer",
+        "is_anonymous": "Boolean?",
+        "can_manage_chat": "Boolean?",
+        "can_delete_messages": "Boolean?",
+        "can_manage_video_chats": "Boolean?",
+        "can_restrict_members": "Boolean?",
+        "can_promote_members": "Boolean?",
+        "can_change_info": "Boolean?",
+        "can_invite_users": "Boolean?",
+        "can_post_stories": "Boolean?",
+        "can_edit_stories": "Boolean?",
+        "can_delete_stories": "Boolean?",
+        "can_post_messages": "Boolean?",
+        "can_edit_messages": "Boolean?",
+        "can_pin_messages": "Boolean?",
+        "can_manage_topics": "Boolean?",
+        "can_manage_direct_messages": "Boolean?",
+        "can_manage_tags": "Boolean?",
+        "can_send_welcome_messages": "Boolean?"
+      }
+    },
+    "setChatAdministratorCustomTitle": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer",
+        "custom_title": "String"
+      }
+    },
+    "setChatMemberTag": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer",
+        "tag": "String?"
+      }
+    },
+    "banChatSenderChat": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "sender_chat_id": "Integer"
+      }
+    },
+    "unbanChatSenderChat": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "sender_chat_id": "Integer"
+      }
+    },
+    "setChatPermissions": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "permissions": "ChatPermissions",
+        "use_independent_chat_permissions": "Boolean?"
+      }
+    },
+    "exportChatInviteLink": {
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "createChatInviteLink": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "name": "String?",
+        "expire_date": "Integer?",
+        "member_limit": "Integer?",
+        "creates_join_request": "Boolean?"
+      }
+    },
+    "editChatInviteLink": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "invite_link": "String",
+        "name": "String?",
+        "expire_date": "Integer?",
+        "member_limit": "Integer?",
+        "creates_join_request": "Boolean?"
+      }
+    },
+    "createChatSubscriptionInviteLink": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "name": "String?",
+        "subscription_period": "Integer",
+        "subscription_price": "Integer"
+      }
+    },
+    "editChatSubscriptionInviteLink": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "invite_link": "String",
+        "name": "String?"
+      }
+    },
+    "revokeChatInviteLink": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "invite_link": "String"
+      }
+    },
+    "approveChatJoinRequest": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer"
+      }
+    },
+    "declineChatJoinRequest": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer"
+      }
+    },
+    "answerChatJoinRequestQuery": {
+      "returns_true": true,
+      "fields": {
+        "chat_join_request_query_id": "String",
+        "result": "String"
+      }
+    },
+    "sendChatJoinRequestWebApp": {
+      "returns_true": true,
+      "fields": {
+        "chat_join_request_query_id": "String",
+        "web_app_url": "String"
+      }
+    },
+    "setChatPhoto": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "photo": "InputFile"
+      }
+    },
+    "deleteChatPhoto": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "setChatTitle": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "title": "String"
+      }
+    },
+    "setChatDescription": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "description": "String?"
+      }
+    },
+    "pinChatMessage": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String",
+        "message_id": "Integer",
+        "disable_notification": "Boolean?"
+      }
+    },
+    "unpinChatMessage": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String",
+        "message_id": "Integer?"
+      }
+    },
+    "unpinAllChatMessages": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "leaveChat": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "getChat": {
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "getChatAdministrators": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "return_bots": "Boolean?"
+      }
+    },
+    "getChatMemberCount": {
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "getChatMember": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer"
+      }
+    },
+    "getChatShareThemeBackdrops": {},
+    "getUserPersonalChatMessages": {
+      "fields": {
+        "user_id": "Integer",
+        "limit": "Integer"
+      }
+    },
+    "setChatStickerSet": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "sticker_set_name": "String"
+      }
+    },
+    "deleteChatStickerSet": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "getForumTopicIconStickers": {},
+    "createForumTopic": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "name": "String",
+        "icon_color": "Integer?",
+        "icon_custom_emoji_id": "String?"
+      }
+    },
+    "editForumTopic": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer",
+        "name": "String?",
+        "icon_custom_emoji_id": "String?"
+      }
+    },
+    "closeForumTopic": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer"
+      }
+    },
+    "reopenForumTopic": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer"
+      }
+    },
+    "deleteForumTopic": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer"
+      }
+    },
+    "unpinAllForumTopicMessages": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer"
+      }
+    },
+    "editGeneralForumTopic": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "name": "String"
+      }
+    },
+    "closeGeneralForumTopic": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "reopenGeneralForumTopic": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "hideGeneralForumTopic": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "unhideGeneralForumTopic": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "unpinAllGeneralForumTopicMessages": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "answerCallbackQuery": {
+      "returns_true": true,
+      "fields": {
+        "callback_query_id": "String",
+        "text": "String?",
+        "show_alert": "Boolean?",
+        "url": "String?",
+        "cache_time": "Integer?"
+      }
+    },
+    "answerWidgetQuery": {
+      "returns_true": true,
+      "fields": {
+        "widget_query_id": "String",
+        "data": "String?"
+      }
+    },
+    "answerGuestQuery": {
+      "fields": {
+        "guest_query_id": "String",
+        "result": "InlineQueryResult"
+      }
+    },
+    "getUserChatBoosts": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer"
+      }
+    },
+    "getBusinessConnection": {
+      "fields": {
+        "business_connection_id": "String"
+      }
+    },
+    "getManagedBotToken": {
+      "fields": {
+        "user_id": "Integer"
+      }
+    },
+    "replaceManagedBotToken": {
+      "fields": {
+        "user_id": "Integer"
+      }
+    },
+    "getManagedBotAccessSettings": {
+      "fields": {
+        "user_id": "Integer"
+      }
+    },
+    "setManagedBotAccessSettings": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "is_access_restricted": "Boolean",
+        "added_user_ids": "Array of Integer?"
+      }
+    },
+    "setMySettings": {
+      "returns_true": true,
+      "fields": {
+        "supports_inline_queries": "Boolean?",
+        "inline_query_placeholder": "String?",
+        "needs_inline_query_location": "Boolean?",
+        "inline_feedback_share_denominator": "Integer?",
+        "can_join_groups": "Boolean?",
+        "can_read_all_group_messages": "Boolean?",
+        "can_connect_to_business": "Boolean?",
+        "can_manage_bots": "Boolean?",
+        "supports_guest_queries": "Boolean?",
+        "supports_join_request_queries": "Boolean?",
+        "has_topics_enabled": "Boolean?",
+        "allows_users_to_create_topics": "Boolean?",
+        "has_topic_sidebar": "Boolean?",
+        "can_communicate_with_bots": "Boolean?",
+        "callback_query_mode": "String?"
+      }
+    },
+    "setMyCommands": {
+      "returns_true": true,
+      "fields": {
+        "commands": "Array of BotCommand",
+        "scope": "BotCommandScope?",
+        "language_code": "String?"
+      }
+    },
+    "deleteMyCommands": {
+      "returns_true": true,
+      "fields": {
+        "scope": "BotCommandScope?",
+        "language_code": "String?"
+      }
+    },
+    "getMyCommands": {
+      "fields": {
+        "scope": "BotCommandScope?",
+        "language_code": "String?"
+      }
+    },
+    "setMyName": {
+      "returns_true": true,
+      "fields": {
+        "name": "String?",
+        "language_code": "String?"
+      }
+    },
+    "getMyName": {
+      "fields": {
+        "language_code": "String?"
+      }
+    },
+    "setMyDescription": {
+      "returns_true": true,
+      "fields": {
+        "description": "String?",
+        "language_code": "String?"
+      }
+    },
+    "getMyDescription": {
+      "fields": {
+        "language_code": "String?"
+      }
+    },
+    "setMyShortDescription": {
+      "returns_true": true,
+      "fields": {
+        "short_description": "String?",
+        "language_code": "String?"
+      }
+    },
+    "getMyShortDescription": {
+      "fields": {
+        "language_code": "String?"
+      }
+    },
+    "setMyProfilePhoto": {
+      "returns_true": true,
+      "fields": {
+        "photo": "InputProfilePhoto"
+      }
+    },
+    "removeMyProfilePhoto": {
+      "returns_true": true
+    },
+    "setChatMenuButton": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer?",
+        "menu_button": "MenuButton?"
+      }
+    },
+    "getChatMenuButton": {
+      "fields": {
+        "chat_id": "Integer?"
+      }
+    },
+    "setMyDefaultAdministratorRights": {
+      "returns_true": true,
+      "fields": {
+        "rights": "ChatAdministratorRights?",
+        "for_channels": "Boolean?"
+      }
+    },
+    "getMyDefaultAdministratorRights": {
+      "fields": {
+        "for_channels": "Boolean?"
+      }
+    },
+    "getAvailableGifts": {},
+    "sendGift": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer?",
+        "chat_id": "Integer or String?",
+        "gift_id": "String",
+        "pay_for_upgrade": "Boolean?",
+        "text": "String?",
+        "text_parse_mode": "String?",
+        "text_entities": "Array of MessageEntity?"
+      }
+    },
+    "giftPremiumSubscription": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "month_count": "Integer",
+        "star_count": "Integer",
+        "text": "String?",
+        "text_parse_mode": "String?",
+        "text_entities": "Array of MessageEntity?"
+      }
+    },
+    "verifyUser": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "custom_description": "String?",
+        "custom_description_parse_mode": "String?",
+        "custom_description_entities": "Array of MessageEntity?"
+      }
+    },
+    "verifyChat": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "custom_description": "String?",
+        "custom_description_parse_mode": "String?",
+        "custom_description_entities": "Array of MessageEntity?"
+      }
+    },
+    "removeUserVerification": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer"
+      }
+    },
+    "removeChatVerification": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String"
+      }
+    },
+    "readBusinessMessage": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "chat_id": "Integer",
+        "message_id": "Integer"
+      }
+    },
+    "deleteBusinessMessages": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "message_ids": "Array of Integer"
+      }
+    },
+    "setBusinessAccountName": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "first_name": "String",
+        "last_name": "String?"
+      }
+    },
+    "setBusinessAccountUsername": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "username": "String?"
+      }
+    },
+    "setBusinessAccountBio": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "bio": "String?"
+      }
+    },
+    "setBusinessAccountProfilePhoto": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "photo": "InputProfilePhoto",
+        "is_public": "Boolean?"
+      }
+    },
+    "removeBusinessAccountProfilePhoto": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "is_public": "Boolean?"
+      }
+    },
+    "setBusinessAccountGiftSettings": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "show_gift_button": "Boolean",
+        "accepted_gift_types": "AcceptedGiftTypes"
+      }
+    },
+    "getBusinessAccountStarBalance": {
+      "fields": {
+        "business_connection_id": "String"
+      }
+    },
+    "transferBusinessAccountStars": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "star_count": "Integer"
+      }
+    },
+    "getBusinessAccountGifts": {
+      "fields": {
+        "business_connection_id": "String",
+        "exclude_unsaved": "Boolean?",
+        "exclude_saved": "Boolean?",
+        "exclude_unlimited": "Boolean?",
+        "exclude_limited_upgradable": "Boolean?",
+        "exclude_limited_non_upgradable": "Boolean?",
+        "exclude_unique": "Boolean?",
+        "exclude_from_blockchain": "Boolean?",
+        "sort_by_price": "Boolean?",
+        "offset": "String?",
+        "limit": "Integer?"
+      }
+    },
+    "getUserGifts": {
+      "fields": {
+        "user_id": "Integer",
+        "exclude_unlimited": "Boolean?",
+        "exclude_limited_upgradable": "Boolean?",
+        "exclude_limited_non_upgradable": "Boolean?",
+        "exclude_from_blockchain": "Boolean?",
+        "exclude_unique": "Boolean?",
+        "sort_by_price": "Boolean?",
+        "offset": "String?",
+        "limit": "Integer?"
+      }
+    },
+    "getChatGifts": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "exclude_unsaved": "Boolean?",
+        "exclude_saved": "Boolean?",
+        "exclude_unlimited": "Boolean?",
+        "exclude_limited_upgradable": "Boolean?",
+        "exclude_limited_non_upgradable": "Boolean?",
+        "exclude_from_blockchain": "Boolean?",
+        "exclude_unique": "Boolean?",
+        "sort_by_price": "Boolean?",
+        "offset": "String?",
+        "limit": "Integer?"
+      }
+    },
+    "getUniqueGift": {
+      "fields": {
+        "name": "String"
+      }
+    },
+    "convertGiftToStars": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "owned_gift_id": "String"
+      }
+    },
+    "upgradeGift": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "owned_gift_id": "String",
+        "keep_original_details": "Boolean?",
+        "star_count": "Integer?"
+      }
+    },
+    "transferGift": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "owned_gift_id": "String",
+        "new_owner_chat_id": "Integer",
+        "star_count": "Integer?"
+      }
+    },
+    "deleteBusinessAccountGift": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "owned_gift_id": "String"
+      }
+    },
+    "postStory": {
+      "fields": {
+        "business_connection_id": "String",
+        "content": "InputStoryContent",
+        "active_period": "Integer",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "areas": "Array of StoryArea?",
+        "post_to_chat_page": "Boolean?",
+        "protect_content": "Boolean?"
+      }
+    },
+    "repostStory": {
+      "fields": {
+        "business_connection_id": "String",
+        "from_chat_id": "Integer",
+        "from_story_id": "Integer",
+        "active_period": "Integer",
+        "post_to_chat_page": "Boolean?",
+        "protect_content": "Boolean?"
+      }
+    },
+    "editStory": {
+      "fields": {
+        "business_connection_id": "String",
+        "story_id": "Integer",
+        "content": "InputStoryContent",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "areas": "Array of StoryArea?"
+      }
+    },
+    "deleteStory": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String",
+        "story_id": "Integer"
+      }
+    },
+    "answerWebAppQuery": {
+      "fields": {
+        "web_app_query_id": "String",
+        "result": "InlineQueryResult"
+      }
+    },
+    "savePreparedInlineMessage": {
+      "fields": {
+        "user_id": "Integer",
+        "result": "InlineQueryResult",
+        "allow_user_chats": "Boolean?",
+        "allow_bot_chats": "Boolean?",
+        "allow_group_chats": "Boolean?",
+        "allow_channel_chats": "Boolean?"
+      }
+    },
+    "savePreparedKeyboardButton": {
+      "fields": {
+        "user_id": "Integer",
+        "button": "KeyboardButton"
+      }
+    },
+    "editMessageText": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?",
+        "text": "String?",
+        "parse_mode": "String?",
+        "entities": "Array of MessageEntity?",
+        "link_preview_options": "LinkPreviewOptions?",
+        "rich_message": "InputRichMessage?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "editMessageCaption": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "editMessageMedia": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?",
+        "media": "InputMedia",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "editMessageLiveLocation": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?",
+        "latitude": "Float",
+        "longitude": "Float",
+        "live_period": "Integer?",
+        "horizontal_accuracy": "Float?",
+        "heading": "Integer?",
+        "proximity_alert_radius": "Integer?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "stopMessageLiveLocation": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "editMessageChecklist": {
+      "fields": {
+        "business_connection_id": "String",
+        "chat_id": "Integer or String",
+        "message_id": "Integer",
+        "checklist": "InputChecklist",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "editMessageWidgetData": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?",
+        "public_data": "String?",
+        "chat_data": "String?"
+      }
+    },
+    "editSharedWidgetData": {
+      "returns_true": true,
+      "fields": {
+        "widget_id": "String",
+        "public_data": "String",
+        "cache_time": "Integer?"
+      }
+    },
+    "editMessageReplyMarkup": {
+      "returns_true": true,
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "stopPoll": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String",
+        "message_id": "Integer",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "editEphemeralMessageText": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "receiver_user_id": "Integer",
+        "ephemeral_message_id": "Integer",
+        "text": "String?",
+        "parse_mode": "String?",
+        "entities": "Array of MessageEntity?",
+        "rich_message": "InputRichMessage?",
+        "link_preview_options": "LinkPreviewOptions?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "editEphemeralMessageMedia": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "receiver_user_id": "Integer",
+        "ephemeral_message_id": "Integer",
+        "media": "InputMedia",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "editEphemeralMessageCaption": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "receiver_user_id": "Integer",
+        "ephemeral_message_id": "Integer",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "editEphemeralMessageReplyMarkup": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "receiver_user_id": "Integer",
+        "ephemeral_message_id": "Integer",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "approveSuggestedPost": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer",
+        "message_id": "Integer",
+        "send_date": "Integer?"
+      }
+    },
+    "declineSuggestedPost": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer",
+        "message_id": "Integer",
+        "comment": "String?"
+      }
+    },
+    "deleteMessage": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_id": "Integer"
+      }
+    },
+    "deleteMessages": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_ids": "Array of Integer"
+      }
+    },
+    "deleteEphemeralMessage": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "receiver_user_id": "Integer",
+        "ephemeral_message_id": "Integer"
+      }
+    },
+    "deleteMessageReaction": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_id": "Integer",
+        "user_id": "Integer?",
+        "actor_chat_id": "Integer?"
+      }
+    },
+    "deleteAllMessageReactions": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer or String",
+        "user_id": "Integer?",
+        "actor_chat_id": "Integer?"
+      }
+    },
+    "sendSticker": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "sticker": "InputFile or String",
+        "emoji": "String?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "getStickerSet": {
+      "fields": {
+        "name": "String"
+      }
+    },
+    "getCustomEmojiStickers": {
+      "fields": {
+        "custom_emoji_ids": "Array of String"
+      }
+    },
+    "uploadStickerFile": {
+      "fields": {
+        "user_id": "Integer",
+        "sticker": "InputFile",
+        "sticker_format": "String"
+      }
+    },
+    "createNewStickerSet": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "name": "String",
+        "title": "String",
+        "stickers": "Array of InputSticker",
+        "sticker_type": "String?",
+        "needs_repainting": "Boolean?"
+      }
+    },
+    "addStickerToSet": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "name": "String",
+        "sticker": "InputSticker"
+      }
+    },
+    "setStickerPositionInSet": {
+      "returns_true": true,
+      "fields": {
+        "sticker": "String",
+        "position": "Integer"
+      }
+    },
+    "deleteStickerFromSet": {
+      "returns_true": true,
+      "fields": {
+        "sticker": "String"
+      }
+    },
+    "replaceStickerInSet": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "name": "String",
+        "old_sticker": "String",
+        "sticker": "InputSticker"
+      }
+    },
+    "setStickerEmojiList": {
+      "returns_true": true,
+      "fields": {
+        "sticker": "String",
+        "emoji_list": "Array of String"
+      }
+    },
+    "setStickerKeywords": {
+      "returns_true": true,
+      "fields": {
+        "sticker": "String",
+        "keywords": "Array of String?"
+      }
+    },
+    "setStickerMaskPosition": {
+      "returns_true": true,
+      "fields": {
+        "sticker": "String",
+        "mask_position": "MaskPosition?"
+      }
+    },
+    "setStickerSetTitle": {
+      "returns_true": true,
+      "fields": {
+        "name": "String",
+        "title": "String"
+      }
+    },
+    "setStickerSetThumbnail": {
+      "returns_true": true,
+      "fields": {
+        "name": "String",
+        "user_id": "Integer",
+        "thumbnail": "InputFile or String?",
+        "format": "String"
+      }
+    },
+    "setCustomEmojiStickerSetThumbnail": {
+      "returns_true": true,
+      "fields": {
+        "name": "String",
+        "custom_emoji_id": "String?"
+      }
+    },
+    "deleteStickerSet": {
+      "returns_true": true,
+      "fields": {
+        "name": "String"
+      }
+    },
+    "answerInlineQuery": {
+      "returns_true": true,
+      "fields": {
+        "inline_query_id": "String",
+        "results": "Array of InlineQueryResult",
+        "cache_time": "Integer?",
+        "is_personal": "Boolean?",
+        "next_offset": "String?",
+        "button": "InlineQueryResultsButton?"
+      }
+    },
+    "sendInvoice": {
+      "fields": {
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "title": "String",
+        "description": "String",
+        "payload": "String",
+        "provider_token": "String?",
+        "currency": "String",
+        "prices": "Array of LabeledPrice",
+        "max_tip_amount": "Integer?",
+        "suggested_tip_amounts": "Array of Integer?",
+        "start_parameter": "String?",
+        "provider_data": "String?",
+        "photo_url": "String?",
+        "photo_size": "Integer?",
+        "photo_width": "Integer?",
+        "photo_height": "Integer?",
+        "need_name": "Boolean?",
+        "need_phone_number": "Boolean?",
+        "need_email": "Boolean?",
+        "need_shipping_address": "Boolean?",
+        "send_phone_number_to_provider": "Boolean?",
+        "send_email_to_provider": "Boolean?",
+        "is_flexible": "Boolean?",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "createInvoiceLink": {
+      "fields": {
+        "business_connection_id": "String?",
+        "title": "String",
+        "description": "String",
+        "payload": "String",
+        "provider_token": "String?",
+        "currency": "String",
+        "prices": "Array of LabeledPrice",
+        "subscription_period": "Integer?",
+        "max_tip_amount": "Integer?",
+        "suggested_tip_amounts": "Array of Integer?",
+        "provider_data": "String?",
+        "photo_url": "String?",
+        "photo_size": "Integer?",
+        "photo_width": "Integer?",
+        "photo_height": "Integer?",
+        "need_name": "Boolean?",
+        "need_phone_number": "Boolean?",
+        "need_email": "Boolean?",
+        "need_shipping_address": "Boolean?",
+        "send_phone_number_to_provider": "Boolean?",
+        "send_email_to_provider": "Boolean?",
+        "is_flexible": "Boolean?"
+      }
+    },
+    "answerShippingQuery": {
+      "returns_true": true,
+      "fields": {
+        "shipping_query_id": "String",
+        "ok": "Boolean",
+        "shipping_options": "Array of ShippingOption?",
+        "error_message": "String?"
+      }
+    },
+    "answerPreCheckoutQuery": {
+      "returns_true": true,
+      "fields": {
+        "pre_checkout_query_id": "String",
+        "ok": "Boolean",
+        "error_message": "String?"
+      }
+    },
+    "getMyStarBalance": {},
+    "getStarTransactions": {
+      "fields": {
+        "offset": "Integer?",
+        "limit": "Integer?"
+      }
+    },
+    "refundStarPayment": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "telegram_payment_charge_id": "String"
+      }
+    },
+    "editUserStarSubscription": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "telegram_payment_charge_id": "String",
+        "is_canceled": "Boolean"
+      }
+    },
+    "setPassportDataErrors": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "errors": "Array of PassportElementError"
+      }
+    },
+    "sendGame": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String",
+        "message_thread_id": "Integer?",
+        "game_short_name": "String",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "setGameScore": {
+      "returns_true": true,
+      "fields": {
+        "user_id": "Integer",
+        "score": "Integer",
+        "force": "Boolean?",
+        "disable_edit_message": "Boolean?",
+        "chat_id": "Integer?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?"
+      }
+    },
+    "getGameHighScores": {
+      "fields": {
+        "user_id": "Integer",
+        "chat_id": "Integer?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?"
+      }
+    },
+    "sendRichMessage": {
+      "fields": {
+        "business_connection_id": "String?",
+        "chat_id": "Integer or String?",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic_id": "Integer?",
+        "ephemeral_message_parameters": "EphemeralMessageParameters?",
+        "rich_message": "InputRichMessage",
+        "disable_notification": "Boolean?",
+        "protect_content": "Boolean?",
+        "allow_paid_broadcast": "Boolean?",
+        "message_effect_id": "String?",
+        "suggested_post_parameters": "SuggestedPostParameters?",
+        "reply_parameters": "ReplyParameters?",
+        "reply_markup": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply?"
+      }
+    },
+    "sendRichMessageDraft": {
+      "returns_true": true,
+      "fields": {
+        "chat_id": "Integer",
+        "message_thread_id": "Integer?",
+        "draft_id": "Integer",
+        "rich_message": "InputRichMessage",
+        "can_stop": "Boolean?",
+        "keep_on_stop": "Boolean?"
+      }
+    }
+  },
+  "types": {
+    "Update": {
+      "fields": {
+        "update_id": "Integer",
+        "message": "Message?",
+        "edited_message": "Message?",
+        "channel_post": "Message?",
+        "edited_channel_post": "Message?",
+        "business_connection": "BusinessConnection?",
+        "business_message": "Message?",
+        "edited_business_message": "Message?",
+        "deleted_business_messages": "BusinessMessagesDeleted?",
+        "guest_message": "Message?",
+        "message_reaction": "MessageReactionUpdated?",
+        "message_reaction_count": "MessageReactionCountUpdated?",
+        "inline_query": "InlineQuery?",
+        "chosen_inline_result": "ChosenInlineResult?",
+        "callback_query": "CallbackQuery?",
+        "widget_query": "WidgetQuery?",
+        "shared_widget_query": "SharedWidgetQuery?",
+        "shipping_query": "ShippingQuery?",
+        "pre_checkout_query": "PreCheckoutQuery?",
+        "purchased_paid_media": "PaidMediaPurchased?",
+        "poll": "Poll?",
+        "poll_answer": "PollAnswer?",
+        "my_chat_member": "ChatMemberUpdated?",
+        "chat_member": "ChatMemberUpdated?",
+        "chat_join_request": "ChatJoinRequest?",
+        "chat_boost": "ChatBoostUpdated?",
+        "removed_chat_boost": "ChatBoostRemoved?",
+        "managed_bot": "ManagedBotUpdated?",
+        "subscription": "BotSubscriptionUpdated?",
+        "stopped_message_generation": "MessageGenerationStopped?"
+      }
+    },
+    "WebhookInfo": {
+      "fields": {
+        "url": "String",
+        "has_custom_certificate": "Boolean",
+        "pending_update_count": "Integer",
+        "ip_address": "String?",
+        "last_error_date": "Integer?",
+        "last_error_message": "String?",
+        "last_synchronization_error_date": "Integer?",
+        "max_connections": "Integer?",
+        "allowed_updates": "Array of String?"
+      }
+    },
+    "BotFullInfo": {
+      "fields": {
+        "id": "Integer",
+        "is_bot": "True",
+        "first_name": "String",
+        "username": "String?",
+        "active_usernames": "Array of String?",
+        "can_join_groups": "Boolean",
+        "can_read_all_group_messages": "Boolean",
+        "supports_guest_queries": "Boolean",
+        "supports_inline_queries": "Boolean",
+        "inline_query_placeholder": "String?",
+        "needs_inline_query_location": "Boolean",
+        "can_connect_to_business": "Boolean",
+        "has_main_web_app": "Boolean",
+        "has_topics_enabled": "Boolean",
+        "allows_users_to_create_topics": "Boolean",
+        "has_topic_sidebar": "Boolean",
+        "can_manage_bots": "Boolean",
+        "supports_join_request_queries": "Boolean"
+      }
+    },
+    "User": {
+      "fields": {
+        "id": "Integer",
+        "is_bot": "Boolean",
+        "first_name": "String",
+        "last_name": "String?",
+        "username": "String?",
+        "language_code": "String?",
+        "is_premium": "True?",
+        "added_to_attachment_menu": "True?"
+      }
+    },
+    "Chat": {
+      "fields": {
+        "id": "Integer",
+        "type": "String",
+        "title": "String?",
+        "username": "String?",
+        "first_name": "String?",
+        "last_name": "String?",
+        "is_forum": "True?",
+        "is_direct_messages": "True?"
+      }
+    },
+    "ChatFullInfo": {
+      "fields": {
+        "id": "Integer",
+        "type": "String",
+        "title": "String?",
+        "username": "String?",
+        "first_name": "String?",
+        "last_name": "String?",
+        "is_forum": "True?",
+        "is_direct_messages": "True?",
+        "accent_color_id": "Integer",
+        "max_reaction_count": "Integer",
+        "photo": "ChatPhoto?",
+        "active_usernames": "Array of String?",
+        "birthdate": "Birthdate?",
+        "business_intro": "BusinessIntro?",
+        "business_location": "BusinessLocation?",
+        "business_opening_hours": "BusinessOpeningHours?",
+        "personal_chat": "Chat?",
+        "parent_chat": "Chat?",
+        "available_reactions": "Array of ReactionType?",
+        "background_custom_emoji_id": "String?",
+        "profile_accent_color_id": "Integer?",
+        "profile_background_custom_emoji_id": "String?",
+        "emoji_status_custom_emoji_id": "String?",
+        "emoji_status_expiration_date": "Integer?",
+        "bio": "String?",
+        "has_private_forwards": "True?",
+        "has_restricted_voice_and_video_messages": "True?",
+        "join_to_send_messages": "True?",
+        "join_by_request": "True?",
+        "description": "String?",
+        "invite_link": "String?",
+        "pinned_message": "Message?",
+        "permissions": "ChatPermissions?",
+        "accepted_gift_types": "AcceptedGiftTypes",
+        "can_send_paid_media": "True?",
+        "slow_mode_delay": "Integer?",
+        "unrestrict_boost_count": "Integer?",
+        "message_auto_delete_time": "Integer?",
+        "has_aggressive_anti_spam_enabled": "True?",
+        "has_hidden_members": "True?",
+        "has_protected_content": "True?",
+        "has_visible_history": "True?",
+        "sticker_set_name": "String?",
+        "can_set_sticker_set": "True?",
+        "custom_emoji_sticker_set_name": "String?",
+        "linked_chat_id": "Integer?",
+        "location": "ChatLocation?",
+        "rating": "UserRating?",
+        "first_profile_audio": "Audio?",
+        "unique_gift_colors": "UniqueGiftColors?",
+        "paid_message_star_count": "Integer?",
+        "guard_bot": "User?",
+        "community": "Community?",
+        "ton_wallet_card": "TonWalletCard?",
+        "share_theme": "ChatShareTheme?"
+      }
+    },
+    "Message": {
+      "fields": {
+        "message_id": "Integer",
+        "message_thread_id": "Integer?",
+        "direct_messages_topic": "DirectMessagesTopic?",
+        "from": "User?",
+        "sender_chat": "Chat?",
+        "sender_boost_count": "Integer?",
+        "sender_business_bot": "User?",
+        "sender_tag": "String?",
+        "receiver_user": "User?",
+        "ephemeral_message_id": "Integer?",
+        "date": "Integer",
+        "guest_query_id": "String?",
+        "business_connection_id": "String?",
+        "chat": "Chat",
+        "forward_origin": "MessageOrigin?",
+        "is_topic_message": "True?",
+        "is_automatic_forward": "True?",
+        "reply_to_message": "Message?",
+        "external_reply": "ExternalReplyInfo?",
+        "quote": "TextQuote?",
+        "reply_to_story": "Story?",
+        "reply_to_checklist_task_id": "Integer?",
+        "reply_to_poll_option_id": "String?",
+        "via_bot": "User?",
+        "guest_bot_caller_user": "User?",
+        "guest_bot_caller_chat": "Chat?",
+        "edit_date": "Integer?",
+        "has_protected_content": "True?",
+        "is_from_offline": "True?",
+        "is_paid_post": "True?",
+        "media_group_id": "String?",
+        "author_signature": "String?",
+        "paid_star_count": "Integer?",
+        "text": "String?",
+        "entities": "Array of MessageEntity?",
+        "link_preview_options": "LinkPreviewOptions?",
+        "suggested_post_info": "SuggestedPostInfo?",
+        "effect_id": "String?",
+        "rich_message": "RichMessage?",
+        "animation": "Animation?",
+        "audio": "Audio?",
+        "document": "Document?",
+        "live_photo": "LivePhoto?",
+        "paid_media": "PaidMediaInfo?",
+        "photo": "Array of PhotoSize?",
+        "sticker": "Sticker?",
+        "story": "Story?",
+        "video": "Video?",
+        "video_note": "VideoNote?",
+        "voice": "Voice?",
+        "widget": "Widget?",
+        "caption": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "True?",
+        "has_media_spoiler": "True?",
+        "checklist": "Checklist?",
+        "contact": "Contact?",
+        "dice": "Dice?",
+        "game": "Game?",
+        "poll": "Poll?",
+        "venue": "Venue?",
+        "location": "Location?",
+        "new_chat_members": "Array of User?",
+        "left_chat_member": "User?",
+        "chat_owner_left": "ChatOwnerLeft?",
+        "chat_owner_changed": "ChatOwnerChanged?",
+        "new_chat_title": "String?",
+        "new_chat_photo": "Array of PhotoSize?",
+        "delete_chat_photo": "True?",
+        "group_chat_created": "True?",
+        "supergroup_chat_created": "True?",
+        "channel_chat_created": "True?",
+        "message_auto_delete_timer_changed": "MessageAutoDeleteTimerChanged?",
+        "migrate_to_chat_id": "Integer?",
+        "migrate_from_chat_id": "Integer?",
+        "pinned_message": "MaybeInaccessibleMessage?",
+        "invoice": "Invoice?",
+        "successful_payment": "SuccessfulPayment?",
+        "refunded_payment": "RefundedPayment?",
+        "users_shared": "UsersShared?",
+        "chat_shared": "ChatShared?",
+        "gift": "GiftInfo?",
+        "unique_gift": "UniqueGiftInfo?",
+        "gift_upgrade_sent": "GiftInfo?",
+        "connected_website": "String?",
+        "write_access_allowed": "WriteAccessAllowed?",
+        "passport_data": "PassportData?",
+        "proximity_alert_triggered": "ProximityAlertTriggered?",
+        "boost_added": "ChatBoostAdded?",
+        "chat_background_set": "ChatBackground?",
+        "checklist_tasks_done": "ChecklistTasksDone?",
+        "checklist_tasks_added": "ChecklistTasksAdded?",
+        "community_chat_added": "CommunityChatAdded?",
+        "community_chat_joined": "CommunityChatJoined?",
+        "community_chat_removed": "CommunityChatRemoved?",
+        "direct_message_price_changed": "DirectMessagePriceChanged?",
+        "forum_topic_created": "ForumTopicCreated?",
+        "forum_topic_edited": "ForumTopicEdited?",
+        "forum_topic_closed": "ForumTopicClosed?",
+        "forum_topic_reopened": "ForumTopicReopened?",
+        "general_forum_topic_hidden": "GeneralForumTopicHidden?",
+        "general_forum_topic_unhidden": "GeneralForumTopicUnhidden?",
+        "giveaway_created": "GiveawayCreated?",
+        "giveaway": "Giveaway?",
+        "giveaway_winners": "GiveawayWinners?",
+        "giveaway_completed": "GiveawayCompleted?",
+        "managed_bot_created": "ManagedBotCreated?",
+        "paid_message_price_changed": "PaidMessagePriceChanged?",
+        "paid_messages_waived": "PaidMessagesWaived?",
+        "poll_option_added": "PollOptionAdded?",
+        "poll_option_deleted": "PollOptionDeleted?",
+        "suggested_post_approved": "SuggestedPostApproved?",
+        "suggested_post_approval_failed": "SuggestedPostApprovalFailed?",
+        "suggested_post_declined": "SuggestedPostDeclined?",
+        "suggested_post_paid": "SuggestedPostPaid?",
+        "suggested_post_refunded": "SuggestedPostRefunded?",
+        "ton_wallet_transfer": "TonWalletTransfer?",
+        "video_chat_scheduled": "VideoChatScheduled?",
+        "video_chat_started": "VideoChatStarted?",
+        "video_chat_ended": "VideoChatEnded?",
+        "video_chat_participants_invited": "VideoChatParticipantsInvited?",
+        "web_app_data": "WebAppData?",
+        "reply_markup": "InlineKeyboardMarkup?"
+      }
+    },
+    "MessageId": {
+      "fields": {
+        "message_id": "Integer"
+      }
+    },
+    "InaccessibleMessage": {
+      "fields": {
+        "chat": "Chat",
+        "message_id": "Integer",
+        "date": "Integer"
+      }
+    },
+    "MaybeInaccessibleMessage": {
+      "variants": [
+        "Message",
+        "InaccessibleMessage"
+      ]
+    },
+    "MessageEntity": {
+      "fields": {
+        "type": "String",
+        "offset": "Integer",
+        "length": "Integer",
+        "url": "String?",
+        "user": "User?",
+        "language": "String?",
+        "custom_emoji_id": "String?",
+        "unix_time": "Integer?",
+        "date_time_format": "String?"
+      }
+    },
+    "TextQuote": {
+      "fields": {
+        "text": "String",
+        "entities": "Array of MessageEntity?",
+        "rich_texts": "Array of RichText?",
+        "position": "Integer",
+        "is_manual": "True?"
+      }
+    },
+    "ExternalReplyInfo": {
+      "fields": {
+        "origin": "MessageOrigin",
+        "chat": "Chat?",
+        "message_id": "Integer?",
+        "link_preview_options": "LinkPreviewOptions?",
+        "animation": "Animation?",
+        "audio": "Audio?",
+        "document": "Document?",
+        "live_photo": "LivePhoto?",
+        "paid_media": "PaidMediaInfo?",
+        "photo": "Array of PhotoSize?",
+        "sticker": "Sticker?",
+        "story": "Story?",
+        "video": "Video?",
+        "video_note": "VideoNote?",
+        "voice": "Voice?",
+        "widget": "Widget?",
+        "has_media_spoiler": "True?",
+        "checklist": "Checklist?",
+        "contact": "Contact?",
+        "dice": "Dice?",
+        "game": "Game?",
+        "giveaway": "Giveaway?",
+        "giveaway_winners": "GiveawayWinners?",
+        "invoice": "Invoice?",
+        "location": "Location?",
+        "poll": "Poll?",
+        "venue": "Venue?"
+      }
+    },
+    "ReplyParameters": {
+      "fields": {
+        "message_id": "Integer?",
+        "chat_id": "Integer or String?",
+        "ephemeral_message_id": "Integer?",
+        "allow_sending_without_reply": "Boolean?",
+        "quote": "String?",
+        "quote_parse_mode": "String?",
+        "quote_entities": "Array of MessageEntity?",
+        "quote_rich_texts": "Array of RichText?",
+        "quote_position": "Integer?",
+        "checklist_task_id": "Integer?",
+        "poll_option_id": "String?"
+      }
+    },
+    "EphemeralMessageParameters": {
+      "fields": {
+        "receiver_user_id": "Integer?",
+        "callback_query_id": "String?",
+        "replace_callback_query_message": "Boolean?"
+      }
+    },
+    "MessageOrigin": {
+      "variants": [
+        "MessageOriginUser",
+        "MessageOriginHiddenUser",
+        "MessageOriginChat",
+        "MessageOriginChannel"
+      ]
+    },
+    "MessageOriginUser": {
+      "fields": {
+        "type": "String",
+        "date": "Integer",
+        "sender_user": "User"
+      },
+      "tag": [
+        "type",
+        "user"
+      ]
+    },
+    "MessageOriginHiddenUser": {
+      "fields": {
+        "type": "String",
+        "date": "Integer",
+        "sender_user_name": "String"
+      },
+      "tag": [
+        "type",
+        "hidden_user"
+      ]
+    },
+    "MessageOriginChat": {
+      "fields": {
+        "type": "String",
+        "date": "Integer",
+        "sender_chat": "Chat",
+        "author_signature": "String?"
+      },
+      "tag": [
+        "type",
+        "chat"
+      ]
+    },
+    "MessageOriginChannel": {
+      "fields": {
+        "type": "String",
+        "date": "Integer",
+        "chat": "Chat",
+        "message_id": "Integer",
+        "author_signature": "String?"
+      },
+      "tag": [
+        "type",
+        "channel"
+      ]
+    },
+    "PhotoSize": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "width": "Integer",
+        "height": "Integer",
+        "file_size": "Integer?"
+      }
+    },
+    "Animation": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "width": "Integer",
+        "height": "Integer",
+        "duration": "Integer",
+        "thumbnail": "PhotoSize?",
+        "file_name": "String?",
+        "mime_type": "String?",
+        "file_size": "Integer?"
+      }
+    },
+    "Audio": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "duration": "Integer",
+        "performer": "String?",
+        "title": "String?",
+        "file_name": "String?",
+        "mime_type": "String?",
+        "file_size": "Integer?",
+        "thumbnail": "PhotoSize?"
+      }
+    },
+    "Document": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "thumbnail": "PhotoSize?",
+        "file_name": "String?",
+        "mime_type": "String?",
+        "file_size": "Integer?"
+      }
+    },
+    "LivePhoto": {
+      "fields": {
+        "photo": "Array of PhotoSize?",
+        "file_id": "String",
+        "file_unique_id": "String",
+        "width": "Integer",
+        "height": "Integer",
+        "duration": "Integer",
+        "mime_type": "String?",
+        "file_size": "Integer?"
+      }
+    },
+    "Story": {
+      "fields": {
+        "chat": "Chat",
+        "id": "Integer"
+      }
+    },
+    "VideoQuality": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "width": "Integer",
+        "height": "Integer",
+        "codec": "String",
+        "file_size": "Integer?"
+      }
+    },
+    "Video": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "width": "Integer",
+        "height": "Integer",
+        "duration": "Integer",
+        "thumbnail": "PhotoSize?",
+        "cover": "Array of PhotoSize?",
+        "start_timestamp": "Integer?",
+        "qualities": "Array of VideoQuality?",
+        "file_name": "String?",
+        "mime_type": "String?",
+        "file_size": "Integer?"
+      }
+    },
+    "VideoNote": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "length": "Integer",
+        "duration": "Integer",
+        "thumbnail": "PhotoSize?",
+        "file_size": "Integer?"
+      }
+    },
+    "Voice": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "duration": "Integer",
+        "mime_type": "String?",
+        "file_size": "Integer?"
+      }
+    },
+    "Widget": {
+      "fields": {
+        "id": "String?",
+        "width": "Integer?",
+        "height": "Integer?",
+        "html": "String",
+        "public_data": "String?",
+        "chat_data": "String?"
+      }
+    },
+    "PaidMediaInfo": {
+      "fields": {
+        "star_count": "Integer",
+        "paid_media": "Array of PaidMedia"
+      }
+    },
+    "PaidMedia": {
+      "variants": [
+        "PaidMediaLivePhoto",
+        "PaidMediaPhoto",
+        "PaidMediaPreview",
+        "PaidMediaVideo"
+      ]
+    },
+    "PaidMediaLivePhoto": {
+      "fields": {
+        "type": "String",
+        "live_photo": "LivePhoto"
+      },
+      "tag": [
+        "type",
+        "live_photo"
+      ]
+    },
+    "PaidMediaPhoto": {
+      "fields": {
+        "type": "String",
+        "photo": "Array of PhotoSize"
+      },
+      "tag": [
+        "type",
+        "photo"
+      ]
+    },
+    "PaidMediaPreview": {
+      "fields": {
+        "type": "String",
+        "width": "Integer?",
+        "height": "Integer?",
+        "duration": "Integer?"
+      },
+      "tag": [
+        "type",
+        "preview"
+      ]
+    },
+    "PaidMediaVideo": {
+      "fields": {
+        "type": "String",
+        "video": "Video"
+      },
+      "tag": [
+        "type",
+        "video"
+      ]
+    },
+    "Contact": {
+      "fields": {
+        "phone_number": "String",
+        "first_name": "String",
+        "last_name": "String?",
+        "user_id": "Integer?",
+        "vcard": "String?"
+      }
+    },
+    "Dice": {
+      "fields": {
+        "emoji": "String",
+        "value": "Integer"
+      }
+    },
+    "Link": {
+      "fields": {
+        "url": "String"
+      }
+    },
+    "PollMedia": {
+      "fields": {
+        "animation": "Animation?",
+        "audio": "Audio?",
+        "document": "Document?",
+        "link": "Link?",
+        "live_photo": "LivePhoto?",
+        "location": "Location?",
+        "photo": "Array of PhotoSize?",
+        "sticker": "Sticker?",
+        "venue": "Venue?",
+        "video": "Video?"
+      }
+    },
+    "InputPollMedia": {
+      "variants": [
+        "InputMediaAnimation",
+        "InputMediaAudio",
+        "InputMediaDocument",
+        "InputMediaLivePhoto",
+        "InputMediaLocation",
+        "InputMediaPhoto",
+        "InputMediaVenue",
+        "InputMediaVideo"
+      ]
+    },
+    "InputPollOptionMedia": {
+      "variants": [
+        "InputMediaAnimation",
+        "InputMediaLink",
+        "InputMediaLivePhoto",
+        "InputMediaLocation",
+        "InputMediaPhoto",
+        "InputMediaSticker",
+        "InputMediaVenue",
+        "InputMediaVideo"
+      ]
+    },
+    "PollOption": {
+      "fields": {
+        "persistent_id": "String",
+        "text": "String",
+        "text_entities": "Array of MessageEntity?",
+        "media": "PollMedia?",
+        "voter_count": "Integer",
+        "added_by_user": "User?",
+        "added_by_chat": "Chat?",
+        "addition_date": "Integer?"
+      }
+    },
+    "InputPollOption": {
+      "fields": {
+        "text": "String",
+        "text_parse_mode": "String?",
+        "text_entities": "Array of MessageEntity?",
+        "media": "InputPollOptionMedia?"
+      }
+    },
+    "PollAnswer": {
+      "fields": {
+        "poll_id": "String",
+        "voter_chat": "Chat?",
+        "user": "User?",
+        "option_ids": "Array of Integer",
+        "option_persistent_ids": "Array of String"
+      }
+    },
+    "Poll": {
+      "fields": {
+        "id": "String",
+        "question": "String",
+        "question_entities": "Array of MessageEntity?",
+        "options": "Array of PollOption",
+        "total_voter_count": "Integer",
+        "is_closed": "Boolean",
+        "is_anonymous": "Boolean",
+        "type": "String",
+        "allows_multiple_answers": "Boolean",
+        "allows_revoting": "Boolean",
+        "members_only": "Boolean",
+        "country_codes": "Array of String?",
+        "correct_option_ids": "Array of Integer?",
+        "explanation": "String?",
+        "explanation_entities": "Array of MessageEntity?",
+        "explanation_media": "PollMedia?",
+        "open_period": "Integer?",
+        "close_date": "Integer?",
+        "description": "String?",
+        "description_entities": "Array of MessageEntity?",
+        "media": "PollMedia?"
+      }
+    },
+    "ChecklistTask": {
+      "fields": {
+        "id": "Integer",
+        "text": "String",
+        "text_entities": "Array of MessageEntity?",
+        "completed_by_user": "User?",
+        "completed_by_chat": "Chat?",
+        "completion_date": "Integer?"
+      }
+    },
+    "Checklist": {
+      "fields": {
+        "title": "String",
+        "title_entities": "Array of MessageEntity?",
+        "tasks": "Array of ChecklistTask",
+        "others_can_add_tasks": "True?",
+        "others_can_mark_tasks_as_done": "True?"
+      }
+    },
+    "InputChecklistTask": {
+      "fields": {
+        "id": "Integer",
+        "text": "String",
+        "parse_mode": "String?",
+        "text_entities": "Array of MessageEntity?"
+      }
+    },
+    "InputChecklist": {
+      "fields": {
+        "title": "String",
+        "parse_mode": "String?",
+        "title_entities": "Array of MessageEntity?",
+        "tasks": "Array of InputChecklistTask",
+        "others_can_add_tasks": "Boolean?",
+        "others_can_mark_tasks_as_done": "Boolean?"
+      }
+    },
+    "Location": {
+      "fields": {
+        "latitude": "Float",
+        "longitude": "Float",
+        "horizontal_accuracy": "Float?",
+        "live_period": "Integer?",
+        "heading": "Integer?",
+        "proximity_alert_radius": "Integer?"
+      }
+    },
+    "Venue": {
+      "fields": {
+        "location": "Location",
+        "title": "String",
+        "address": "String",
+        "foursquare_id": "String?",
+        "foursquare_type": "String?",
+        "google_place_id": "String?",
+        "google_place_type": "String?"
+      }
+    },
+    "WebAppData": {
+      "fields": {
+        "data": "String",
+        "button_text": "String"
+      }
+    },
+    "ProximityAlertTriggered": {
+      "fields": {
+        "traveler": "User",
+        "watcher": "User",
+        "distance": "Integer"
+      }
+    },
+    "MessageAutoDeleteTimerChanged": {
+      "fields": {
+        "message_auto_delete_time": "Integer"
+      }
+    },
+    "ManagedBotCreated": {
+      "fields": {
+        "bot": "User"
+      }
+    },
+    "ManagedBotUpdated": {
+      "fields": {
+        "user": "User",
+        "bot": "User"
+      }
+    },
+    "BotSubscriptionUpdated": {
+      "fields": {
+        "user": "User",
+        "invoice_payload": "String",
+        "state": "String"
+      }
+    },
+    "MessageGenerationStopped": {
+      "fields": {
+        "chat": "Chat",
+        "message_thread_id": "Integer?",
+        "draft_id": "Integer"
+      }
+    },
+    "PollOptionAdded": {
+      "fields": {
+        "poll_message": "MaybeInaccessibleMessage?",
+        "option_persistent_id": "String",
+        "option_text": "String",
+        "option_text_entities": "Array of MessageEntity?"
+      }
+    },
+    "PollOptionDeleted": {
+      "fields": {
+        "poll_message": "MaybeInaccessibleMessage?",
+        "option_persistent_id": "String",
+        "option_text": "String",
+        "option_text_entities": "Array of MessageEntity?"
+      }
+    },
+    "ChatBoostAdded": {
+      "fields": {
+        "boost_count": "Integer"
+      }
+    },
+    "BackgroundFill": {
+      "variants": [
+        "BackgroundFillSolid",
+        "BackgroundFillGradient",
+        "BackgroundFillFreeformGradient"
+      ]
+    },
+    "BackgroundFillSolid": {
+      "fields": {
+        "type": "String",
+        "color": "Integer"
+      },
+      "tag": [
+        "type",
+        "solid"
+      ]
+    },
+    "BackgroundFillGradient": {
+      "fields": {
+        "type": "String",
+        "top_color": "Integer",
+        "bottom_color": "Integer",
+        "rotation_angle": "Integer"
+      },
+      "tag": [
+        "type",
+        "gradient"
+      ]
+    },
+    "BackgroundFillFreeformGradient": {
+      "fields": {
+        "type": "String",
+        "colors": "Array of Integer"
+      },
+      "tag": [
+        "type",
+        "freeform_gradient"
+      ]
+    },
+    "BackgroundType": {
+      "variants": [
+        "BackgroundTypeFill",
+        "BackgroundTypeWallpaper",
+        "BackgroundTypePattern",
+        "BackgroundTypeChatTheme"
+      ]
+    },
+    "BackgroundTypeFill": {
+      "fields": {
+        "type": "String",
+        "fill": "BackgroundFill",
+        "dark_theme_dimming": "Integer"
+      },
+      "tag": [
+        "type",
+        "fill"
+      ]
+    },
+    "BackgroundTypeWallpaper": {
+      "fields": {
+        "type": "String",
+        "document": "Document",
+        "dark_theme_dimming": "Integer",
+        "is_blurred": "True?",
+        "is_moving": "True?"
+      },
+      "tag": [
+        "type",
+        "wallpaper"
+      ]
+    },
+    "BackgroundTypePattern": {
+      "fields": {
+        "type": "String",
+        "document": "Document",
+        "fill": "BackgroundFill",
+        "intensity": "Integer",
+        "is_inverted": "True?",
+        "is_moving": "True?"
+      },
+      "tag": [
+        "type",
+        "pattern"
+      ]
+    },
+    "BackgroundTypeChatTheme": {
+      "fields": {
+        "type": "String",
+        "theme_name": "String"
+      },
+      "tag": [
+        "type",
+        "chat_theme"
+      ]
+    },
+    "ChatBackground": {
+      "fields": {
+        "type": "BackgroundType"
+      }
+    },
+    "ChecklistTasksDone": {
+      "fields": {
+        "checklist_message": "Message?",
+        "marked_as_done_task_ids": "Array of Integer?",
+        "marked_as_not_done_task_ids": "Array of Integer?"
+      }
+    },
+    "ChecklistTasksAdded": {
+      "fields": {
+        "checklist_message": "Message?",
+        "tasks": "Array of ChecklistTask"
+      }
+    },
+    "CommunityChatAdded": {
+      "fields": {
+        "community": "Community"
+      }
+    },
+    "CommunityChatJoined": {
+      "fields": {
+        "community": "Community"
+      }
+    },
+    "CommunityChatRemoved": {},
+    "ForumTopicCreated": {
+      "fields": {
+        "name": "String",
+        "icon_color": "Integer",
+        "icon_custom_emoji_id": "String?",
+        "is_name_implicit": "True?"
+      }
+    },
+    "ForumTopicClosed": {},
+    "ForumTopicEdited": {
+      "fields": {
+        "name": "String?",
+        "icon_custom_emoji_id": "String?"
+      }
+    },
+    "ForumTopicReopened": {},
+    "GeneralForumTopicHidden": {},
+    "GeneralForumTopicUnhidden": {},
+    "SharedUser": {
+      "fields": {
+        "user_id": "Integer",
+        "first_name": "String?",
+        "last_name": "String?",
+        "username": "String?",
+        "photo": "Array of PhotoSize?"
+      }
+    },
+    "UsersShared": {
+      "fields": {
+        "request_id": "Integer",
+        "users": "Array of SharedUser"
+      }
+    },
+    "ChatShared": {
+      "fields": {
+        "request_id": "Integer",
+        "chat_id": "Integer",
+        "title": "String?",
+        "username": "String?",
+        "photo": "Array of PhotoSize?"
+      }
+    },
+    "WriteAccessAllowed": {
+      "fields": {
+        "from_request": "Boolean?",
+        "web_app_name": "String?",
+        "from_attachment_menu": "Boolean?",
+        "inviter": "User?"
+      }
+    },
+    "VideoChatScheduled": {
+      "fields": {
+        "start_date": "Integer"
+      }
+    },
+    "VideoChatStarted": {},
+    "VideoChatEnded": {
+      "fields": {
+        "duration": "Integer"
+      }
+    },
+    "VideoChatParticipantsInvited": {
+      "fields": {
+        "users": "Array of User"
+      }
+    },
+    "PaidMessagePriceChanged": {
+      "fields": {
+        "paid_message_star_count": "Integer"
+      }
+    },
+    "DirectMessagePriceChanged": {
+      "fields": {
+        "are_direct_messages_enabled": "Boolean",
+        "direct_message_star_count": "Integer?"
+      }
+    },
+    "SuggestedPostApproved": {
+      "fields": {
+        "suggested_post_message": "Message?",
+        "price": "SuggestedPostPrice?",
+        "send_date": "Integer"
+      }
+    },
+    "SuggestedPostApprovalFailed": {
+      "fields": {
+        "suggested_post_message": "Message?",
+        "price": "SuggestedPostPrice"
+      }
+    },
+    "SuggestedPostDeclined": {
+      "fields": {
+        "suggested_post_message": "Message?",
+        "comment": "String?"
+      }
+    },
+    "SuggestedPostPaid": {
+      "fields": {
+        "suggested_post_message": "Message?",
+        "currency": "String",
+        "amount": "Integer?",
+        "star_amount": "StarAmount?"
+      }
+    },
+    "SuggestedPostRefunded": {
+      "fields": {
+        "suggested_post_message": "Message?",
+        "reason": "String"
+      }
+    },
+    "PaidMessagesWaived": {},
+    "TonWalletTransfer": {
+      "fields": {
+        "transaction_id": "String",
+        "peer_address": "String",
+        "amount": "String",
+        "comment": "String?"
+      }
+    },
+    "GiveawayCreated": {
+      "fields": {
+        "prize_star_count": "Integer?"
+      }
+    },
+    "Giveaway": {
+      "fields": {
+        "chats": "Array of Chat",
+        "winners_selection_date": "Integer",
+        "winner_count": "Integer",
+        "only_new_members": "True?",
+        "has_public_winners": "True?",
+        "prize_description": "String?",
+        "country_codes": "Array of String?",
+        "prize_star_count": "Integer?",
+        "premium_subscription_month_count": "Integer?"
+      }
+    },
+    "GiveawayWinners": {
+      "fields": {
+        "chat": "Chat",
+        "giveaway_message_id": "Integer",
+        "winners_selection_date": "Integer",
+        "winner_count": "Integer",
+        "winners": "Array of User",
+        "additional_chat_count": "Integer?",
+        "prize_star_count": "Integer?",
+        "premium_subscription_month_count": "Integer?",
+        "unclaimed_prize_count": "Integer?",
+        "only_new_members": "True?",
+        "was_refunded": "True?",
+        "prize_description": "String?"
+      }
+    },
+    "GiveawayCompleted": {
+      "fields": {
+        "winner_count": "Integer",
+        "unclaimed_prize_count": "Integer?",
+        "giveaway_message": "Message?",
+        "is_star_giveaway": "True?"
+      }
+    },
+    "LinkPreviewOptions": {
+      "fields": {
+        "is_disabled": "Boolean?",
+        "url": "String?",
+        "prefer_small_media": "Boolean?",
+        "prefer_large_media": "Boolean?",
+        "show_above_text": "Boolean?"
+      }
+    },
+    "SuggestedPostPrice": {
+      "fields": {
+        "currency": "String",
+        "amount": "Integer"
+      }
+    },
+    "SuggestedPostInfo": {
+      "fields": {
+        "state": "String",
+        "price": "SuggestedPostPrice?",
+        "send_date": "Integer?"
+      }
+    },
+    "SuggestedPostParameters": {
+      "fields": {
+        "price": "SuggestedPostPrice?",
+        "send_date": "Integer?"
+      }
+    },
+    "DirectMessagesTopic": {
+      "fields": {
+        "topic_id": "Integer",
+        "user": "User?"
+      }
+    },
+    "UserProfilePhotos": {
+      "fields": {
+        "total_count": "Integer",
+        "photos": "Array of Array of PhotoSize"
+      }
+    },
+    "UserProfileAudios": {
+      "fields": {
+        "total_count": "Integer",
+        "audios": "Array of Audio"
+      }
+    },
+    "File": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "file_size": "Integer?",
+        "file_path": "String?"
+      }
+    },
+    "WebAppInfo": {
+      "fields": {
+        "url": "String"
+      }
+    },
+    "ReplyKeyboardMarkup": {
+      "fields": {
+        "keyboard": "Array of Array of KeyboardButton",
+        "is_persistent": "Boolean?",
+        "resize_keyboard": "Boolean?",
+        "one_time_keyboard": "Boolean?",
+        "input_field_placeholder": "String?",
+        "selective": "Boolean?",
+        "force_reply": "Boolean?"
+      }
+    },
+    "KeyboardButton": {
+      "fields": {
+        "text": "String",
+        "icon_custom_emoji_id": "String?",
+        "style": "String?",
+        "request_users": "KeyboardButtonRequestUsers?",
+        "request_chat": "KeyboardButtonRequestChat?",
+        "request_managed_bot": "KeyboardButtonRequestManagedBot?",
+        "request_contact": "Boolean?",
+        "request_location": "Boolean?",
+        "request_poll": "KeyboardButtonPollType?",
+        "web_app": "WebAppInfo?"
+      }
+    },
+    "KeyboardButtonRequestUsers": {
+      "fields": {
+        "request_id": "Integer",
+        "user_is_bot": "Boolean?",
+        "user_is_premium": "Boolean?",
+        "max_quantity": "Integer?",
+        "request_name": "Boolean?",
+        "request_username": "Boolean?",
+        "request_photo": "Boolean?"
+      }
+    },
+    "KeyboardButtonRequestChat": {
+      "fields": {
+        "request_id": "Integer",
+        "chat_is_channel": "Boolean",
+        "chat_is_forum": "Boolean?",
+        "chat_has_username": "Boolean?",
+        "chat_is_created": "Boolean?",
+        "user_administrator_rights": "ChatAdministratorRights?",
+        "bot_administrator_rights": "ChatAdministratorRights?",
+        "bot_is_member": "Boolean?",
+        "request_title": "Boolean?",
+        "request_username": "Boolean?",
+        "request_photo": "Boolean?"
+      }
+    },
+    "KeyboardButtonRequestManagedBot": {
+      "fields": {
+        "request_id": "Integer",
+        "suggested_name": "String?",
+        "suggested_username": "String?"
+      }
+    },
+    "KeyboardButtonPollType": {
+      "fields": {
+        "type": "String?"
+      }
+    },
+    "ReplyKeyboardRemove": {
+      "fields": {
+        "remove_keyboard": "True",
+        "selective": "Boolean?"
+      }
+    },
+    "InlineKeyboardMarkup": {
+      "fields": {
+        "inline_keyboard": "Array of Array of InlineKeyboardButton",
+        "force_reply": "Boolean?"
+      }
+    },
+    "InlineKeyboardButton": {
+      "fields": {
+        "text": "String",
+        "icon_custom_emoji_id": "String?",
+        "style": "String?",
+        "url": "String?",
+        "callback_data": "String?",
+        "web_app": "WebAppInfo?",
+        "login_url": "LoginUrl?",
+        "switch_inline_query": "String?",
+        "switch_inline_query_current_chat": "String?",
+        "switch_inline_query_chosen_chat": "SwitchInlineQueryChosenChat?",
+        "copy_text": "CopyTextButton?",
+        "callback_game": "CallbackGame?",
+        "pay": "Boolean?",
+        "disabled": "DisabledButton?"
+      }
+    },
+    "LoginUrl": {
+      "fields": {
+        "url": "String",
+        "forward_text": "String?",
+        "bot_username": "String?",
+        "request_write_access": "Boolean?"
+      }
+    },
+    "SwitchInlineQueryChosenChat": {
+      "fields": {
+        "query": "String?",
+        "allow_user_chats": "Boolean?",
+        "allow_bot_chats": "Boolean?",
+        "allow_group_chats": "Boolean?",
+        "allow_channel_chats": "Boolean?"
+      }
+    },
+    "CopyTextButton": {
+      "fields": {
+        "text": "String"
+      }
+    },
+    "DisabledButton": {},
+    "CallbackQuery": {
+      "fields": {
+        "id": "String",
+        "from": "User",
+        "message": "MaybeInaccessibleMessage?",
+        "inline_message_id": "String?",
+        "chat_instance": "String",
+        "data": "String?",
+        "game_short_name": "String?"
+      }
+    },
+    "WidgetQueryType": {
+      "variants": [
+        "WidgetQueryTypeData",
+        "WidgetQueryTypeSignData",
+        "WidgetQueryTypeSentTransaction"
+      ]
+    },
+    "WidgetQueryTypeData": {
+      "fields": {
+        "type": "String",
+        "wallet_card": "TonWalletCard?"
+      },
+      "tag": [
+        "type",
+        "data"
+      ]
+    },
+    "WidgetQueryTypeSignData": {
+      "fields": {
+        "type": "String",
+        "wallet": "WidgetQueryWallet",
+        "sign_data": "String"
+      },
+      "tag": [
+        "type",
+        "sign_data"
+      ]
+    },
+    "WidgetQueryTypeSentTransaction": {
+      "fields": {
+        "type": "String",
+        "wallet": "WidgetQueryWallet",
+        "msg_hash": "String"
+      },
+      "tag": [
+        "type",
+        "sent_transaction"
+      ]
+    },
+    "WidgetQueryWallet": {
+      "fields": {
+        "address": "String",
+        "amount": "String",
+        "public_key": "String?",
+        "state_init": "String?"
+      }
+    },
+    "WidgetQuery": {
+      "fields": {
+        "id": "String",
+        "from": "User",
+        "chat": "Chat?",
+        "message_id": "Integer?",
+        "inline_message_id": "String?",
+        "chat_instance": "String",
+        "chat_type": "String?",
+        "type": "WidgetQueryType",
+        "data": "String",
+        "widget_id": "String?"
+      }
+    },
+    "SharedWidgetQuery": {
+      "fields": {
+        "id": "String",
+        "from": "User",
+        "type": "WidgetQueryType",
+        "data": "String",
+        "widget_id": "String"
+      }
+    },
+    "ForceReply": {
+      "fields": {
+        "force_reply": "True",
+        "input_field_placeholder": "String?",
+        "selective": "Boolean?"
+      }
+    },
+    "Community": {
+      "fields": {
+        "id": "Integer",
+        "name": "String"
+      }
+    },
+    "ChatPhoto": {
+      "fields": {
+        "small_file_id": "String",
+        "small_file_unique_id": "String",
+        "big_file_id": "String",
+        "big_file_unique_id": "String"
+      }
+    },
+    "ChatInviteLink": {
+      "fields": {
+        "invite_link": "String",
+        "creator": "User",
+        "creates_join_request": "Boolean",
+        "is_primary": "Boolean",
+        "is_revoked": "Boolean",
+        "name": "String?",
+        "expire_date": "Integer?",
+        "member_limit": "Integer?",
+        "pending_join_request_count": "Integer?",
+        "subscription_period": "Integer?",
+        "subscription_price": "Integer?"
+      }
+    },
+    "ChatAdministratorRights": {
+      "fields": {
+        "is_anonymous": "Boolean",
+        "can_manage_chat": "Boolean",
+        "can_delete_messages": "Boolean",
+        "can_manage_video_chats": "Boolean",
+        "can_restrict_members": "Boolean",
+        "can_promote_members": "Boolean",
+        "can_change_info": "Boolean",
+        "can_invite_users": "Boolean",
+        "can_post_stories": "Boolean",
+        "can_edit_stories": "Boolean",
+        "can_delete_stories": "Boolean",
+        "can_post_messages": "Boolean?",
+        "can_edit_messages": "Boolean?",
+        "can_pin_messages": "Boolean?",
+        "can_manage_topics": "Boolean?",
+        "can_manage_direct_messages": "Boolean?",
+        "can_manage_tags": "Boolean?",
+        "can_send_welcome_messages": "Boolean"
+      }
+    },
+    "ChatMemberUpdated": {
+      "fields": {
+        "chat": "Chat",
+        "from": "User",
+        "date": "Integer",
+        "old_chat_member": "ChatMember",
+        "new_chat_member": "ChatMember",
+        "invite_link": "ChatInviteLink?",
+        "via_join_request": "Boolean?",
+        "via_chat_folder_invite_link": "Boolean?"
+      }
+    },
+    "ChatMember": {
+      "variants": [
+        "ChatMemberOwner",
+        "ChatMemberAdministrator",
+        "ChatMemberMember",
+        "ChatMemberRestricted",
+        "ChatMemberLeft",
+        "ChatMemberBanned"
+      ]
+    },
+    "ChatMemberOwner": {
+      "fields": {
+        "status": "String",
+        "user": "User",
+        "is_anonymous": "Boolean",
+        "custom_title": "String?"
+      },
+      "tag": [
+        "status",
+        "creator"
+      ]
+    },
+    "ChatMemberAdministrator": {
+      "fields": {
+        "status": "String",
+        "user": "User",
+        "can_be_edited": "Boolean",
+        "is_anonymous": "Boolean",
+        "can_manage_chat": "Boolean",
+        "can_delete_messages": "Boolean",
+        "can_manage_video_chats": "Boolean",
+        "can_restrict_members": "Boolean",
+        "can_promote_members": "Boolean",
+        "can_change_info": "Boolean",
+        "can_invite_users": "Boolean",
+        "can_post_stories": "Boolean",
+        "can_edit_stories": "Boolean",
+        "can_delete_stories": "Boolean",
+        "can_post_messages": "Boolean?",
+        "can_edit_messages": "Boolean?",
+        "can_pin_messages": "Boolean?",
+        "can_manage_topics": "Boolean?",
+        "can_manage_direct_messages": "Boolean?",
+        "can_manage_tags": "Boolean?",
+        "can_send_welcome_messages": "Boolean",
+        "custom_title": "String?"
+      },
+      "tag": [
+        "status",
+        "administrator"
+      ]
+    },
+    "ChatMemberMember": {
+      "fields": {
+        "status": "String",
+        "tag": "String?",
+        "user": "User",
+        "until_date": "Integer?"
+      },
+      "tag": [
+        "status",
+        "member"
+      ]
+    },
+    "ChatMemberRestricted": {
+      "fields": {
+        "status": "String",
+        "tag": "String?",
+        "user": "User",
+        "is_member": "Boolean",
+        "can_send_messages": "Boolean",
+        "can_send_audios": "Boolean",
+        "can_send_documents": "Boolean",
+        "can_send_photos": "Boolean",
+        "can_send_videos": "Boolean",
+        "can_send_video_notes": "Boolean",
+        "can_send_voice_notes": "Boolean",
+        "can_send_polls": "Boolean",
+        "can_send_other_messages": "Boolean",
+        "can_add_web_page_previews": "Boolean",
+        "can_react_to_messages": "Boolean",
+        "can_edit_tag": "Boolean",
+        "can_change_info": "Boolean",
+        "can_invite_users": "Boolean",
+        "can_pin_messages": "Boolean",
+        "can_manage_topics": "Boolean",
+        "until_date": "Integer"
+      },
+      "tag": [
+        "status",
+        "restricted"
+      ]
+    },
+    "ChatMemberLeft": {
+      "fields": {
+        "status": "String",
+        "user": "User"
+      },
+      "tag": [
+        "status",
+        "left"
+      ]
+    },
+    "ChatMemberBanned": {
+      "fields": {
+        "status": "String",
+        "user": "User",
+        "until_date": "Integer"
+      },
+      "tag": [
+        "status",
+        "kicked"
+      ]
+    },
+    "ChatJoinRequest": {
+      "fields": {
+        "chat": "Chat",
+        "from": "User",
+        "user_chat_id": "Integer",
+        "date": "Integer",
+        "bio": "String?",
+        "invite_link": "ChatInviteLink?",
+        "query_id": "String?"
+      }
+    },
+    "ChatPermissions": {
+      "fields": {
+        "can_send_messages": "Boolean?",
+        "can_send_audios": "Boolean?",
+        "can_send_documents": "Boolean?",
+        "can_send_photos": "Boolean?",
+        "can_send_videos": "Boolean?",
+        "can_send_video_notes": "Boolean?",
+        "can_send_voice_notes": "Boolean?",
+        "can_send_polls": "Boolean?",
+        "can_send_other_messages": "Boolean?",
+        "can_add_web_page_previews": "Boolean?",
+        "can_react_to_messages": "Boolean?",
+        "can_edit_tag": "Boolean?",
+        "can_change_info": "Boolean?",
+        "can_invite_users": "Boolean?",
+        "can_pin_messages": "Boolean?",
+        "can_manage_topics": "Boolean?"
+      }
+    },
+    "Birthdate": {
+      "fields": {
+        "day": "Integer",
+        "month": "Integer",
+        "year": "Integer?"
+      }
+    },
+    "BusinessIntro": {
+      "fields": {
+        "title": "String?",
+        "message": "String?",
+        "sticker": "Sticker?"
+      }
+    },
+    "BusinessLocation": {
+      "fields": {
+        "address": "String",
+        "location": "Location?"
+      }
+    },
+    "BusinessOpeningHoursInterval": {
+      "fields": {
+        "opening_minute": "Integer",
+        "closing_minute": "Integer"
+      }
+    },
+    "BusinessOpeningHours": {
+      "fields": {
+        "time_zone_name": "String",
+        "opening_hours": "Array of BusinessOpeningHoursInterval"
+      }
+    },
+    "UserRating": {
+      "fields": {
+        "level": "Integer",
+        "rating": "Integer",
+        "current_level_rating": "Integer",
+        "next_level_rating": "Integer?"
+      }
+    },
+    "AreaPosition": {
+      "fields": {
+        "x_percentage": "Float",
+        "y_percentage": "Float",
+        "width_percentage": "Float",
+        "height_percentage": "Float",
+        "rotation_angle": "Float",
+        "corner_radius_percentage": "Float"
+      }
+    },
+    "TonNft": {
+      "fields": {
+        "address": "String",
+        "collection_address": "String?",
+        "index": "String",
+        "name": "String",
+        "description": "String",
+        "attributes": "Array of TonNftAttribute?",
+        "gift": "UniqueGift?"
+      }
+    },
+    "TonNftAttribute": {
+      "fields": {
+        "trait_type": "String",
+        "value": "String"
+      }
+    },
+    "TonWalletCardSticker": {
+      "fields": {
+        "position": "AreaPosition",
+        "nft": "TonNft"
+      }
+    },
+    "TonWalletCard": {
+      "fields": {
+        "address": "String",
+        "amount": "String",
+        "stickers": "Array of TonWalletCardSticker",
+        "background_nft_address": "String?"
+      }
+    },
+    "EmojiType": {
+      "variants": [
+        "EmojiTypeEmoji",
+        "EmojiTypeCustomEmoji"
+      ]
+    },
+    "EmojiTypeEmoji": {
+      "fields": {
+        "type": "String",
+        "emoji": "String"
+      },
+      "tag": [
+        "type",
+        "emoji"
+      ]
+    },
+    "EmojiTypeCustomEmoji": {
+      "fields": {
+        "type": "String",
+        "custom_emoji_id": "String"
+      },
+      "tag": [
+        "type",
+        "custom_emoji"
+      ]
+    },
+    "ChatShareTheme": {
+      "variants": [
+        "ChatShareThemeEmoji",
+        "ChatShareThemeUniqueGift"
+      ]
+    },
+    "ChatShareThemeEmoji": {
+      "fields": {
+        "type": "String",
+        "emojis": "Array of EmojiType",
+        "background_backdrop_id": "Integer?"
+      },
+      "tag": [
+        "type",
+        "emoji"
+      ]
+    },
+    "ChatShareThemeUniqueGift": {
+      "fields": {
+        "type": "String",
+        "gift": "UniqueGift"
+      },
+      "tag": [
+        "type",
+        "unique_gift"
+      ]
+    },
+    "ChatShareThemeBackdrops": {
+      "fields": {
+        "backdrops": "Array of ChatShareThemeBackdrop"
+      }
+    },
+    "ChatShareThemeBackdrop": {
+      "fields": {
+        "id": "Integer",
+        "name": "String",
+        "colors": "UniqueGiftBackdropColors"
+      }
+    },
+    "LocationAddress": {
+      "fields": {
+        "country_code": "String",
+        "state": "String?",
+        "city": "String?",
+        "street": "String?"
+      }
+    },
+    "StoryAreaType": {
+      "variants": [
+        "StoryAreaTypeLocation",
+        "StoryAreaTypeSuggestedReaction",
+        "StoryAreaTypeLink",
+        "StoryAreaTypeWeather",
+        "StoryAreaTypeUniqueGift"
+      ]
+    },
+    "StoryAreaTypeLocation": {
+      "fields": {
+        "type": "String",
+        "latitude": "Float",
+        "longitude": "Float",
+        "address": "LocationAddress?"
+      },
+      "tag": [
+        "type",
+        "location"
+      ]
+    },
+    "StoryAreaTypeSuggestedReaction": {
+      "fields": {
+        "type": "String",
+        "reaction_type": "ReactionType",
+        "is_dark": "Boolean?",
+        "is_flipped": "Boolean?"
+      },
+      "tag": [
+        "type",
+        "suggested_reaction"
+      ]
+    },
+    "StoryAreaTypeLink": {
+      "fields": {
+        "type": "String",
+        "url": "String"
+      },
+      "tag": [
+        "type",
+        "link"
+      ]
+    },
+    "StoryAreaTypeWeather": {
+      "fields": {
+        "type": "String",
+        "temperature": "Float",
+        "emoji": "String",
+        "background_color": "Integer"
+      },
+      "tag": [
+        "type",
+        "weather"
+      ]
+    },
+    "StoryAreaTypeUniqueGift": {
+      "fields": {
+        "type": "String",
+        "name": "String"
+      },
+      "tag": [
+        "type",
+        "unique_gift"
+      ]
+    },
+    "StoryArea": {
+      "fields": {
+        "position": "AreaPosition",
+        "type": "StoryAreaType"
+      }
+    },
+    "ChatLocation": {
+      "fields": {
+        "location": "Location",
+        "address": "String"
+      }
+    },
+    "ReactionType": {
+      "variants": [
+        "ReactionTypeEmoji",
+        "ReactionTypeCustomEmoji",
+        "ReactionTypePaid"
+      ]
+    },
+    "ReactionTypeEmoji": {
+      "fields": {
+        "type": "String",
+        "emoji": "String"
+      },
+      "tag": [
+        "type",
+        "emoji"
+      ]
+    },
+    "ReactionTypeCustomEmoji": {
+      "fields": {
+        "type": "String",
+        "custom_emoji_id": "String"
+      },
+      "tag": [
+        "type",
+        "custom_emoji"
+      ]
+    },
+    "ReactionTypePaid": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "paid"
+      ]
+    },
+    "ReactionCount": {
+      "fields": {
+        "type": "ReactionType",
+        "total_count": "Integer"
+      }
+    },
+    "MessageReactionUpdated": {
+      "fields": {
+        "chat": "Chat",
+        "message_id": "Integer",
+        "user": "User?",
+        "actor_chat": "Chat?",
+        "date": "Integer",
+        "old_reaction": "Array of ReactionType",
+        "new_reaction": "Array of ReactionType"
+      }
+    },
+    "MessageReactionCountUpdated": {
+      "fields": {
+        "chat": "Chat",
+        "message_id": "Integer",
+        "date": "Integer",
+        "reactions": "Array of ReactionCount"
+      }
+    },
+    "ForumTopic": {
+      "fields": {
+        "message_thread_id": "Integer",
+        "name": "String",
+        "icon_color": "Integer",
+        "icon_custom_emoji_id": "String?",
+        "is_name_implicit": "True?"
+      }
+    },
+    "GiftBackground": {
+      "fields": {
+        "center_color": "Integer",
+        "edge_color": "Integer",
+        "text_color": "Integer"
+      }
+    },
+    "Gift": {
+      "fields": {
+        "id": "String",
+        "sticker": "Sticker",
+        "star_count": "Integer",
+        "upgrade_star_count": "Integer?",
+        "is_premium": "True?",
+        "has_colors": "True?",
+        "total_count": "Integer?",
+        "remaining_count": "Integer?",
+        "personal_total_count": "Integer?",
+        "personal_remaining_count": "Integer?",
+        "background": "GiftBackground?",
+        "unique_gift_variant_count": "Integer?",
+        "publisher_chat": "Chat?"
+      }
+    },
+    "Gifts": {
+      "fields": {
+        "gifts": "Array of Gift"
+      }
+    },
+    "UniqueGiftModel": {
+      "fields": {
+        "name": "String",
+        "sticker": "Sticker",
+        "rarity_per_mille": "Integer",
+        "rarity": "String?"
+      }
+    },
+    "UniqueGiftSymbol": {
+      "fields": {
+        "name": "String",
+        "sticker": "Sticker",
+        "rarity_per_mille": "Integer"
+      }
+    },
+    "UniqueGiftBackdropColors": {
+      "fields": {
+        "center_color": "Integer",
+        "edge_color": "Integer",
+        "symbol_color": "Integer",
+        "text_color": "Integer"
+      }
+    },
+    "UniqueGiftBackdrop": {
+      "fields": {
+        "name": "String",
+        "colors": "UniqueGiftBackdropColors",
+        "rarity_per_mille": "Integer"
+      }
+    },
+    "UniqueGiftColors": {
+      "fields": {
+        "model_custom_emoji_id": "String",
+        "symbol_custom_emoji_id": "String",
+        "light_theme_main_color": "Integer",
+        "light_theme_other_colors": "Array of Integer",
+        "dark_theme_main_color": "Integer",
+        "dark_theme_other_colors": "Array of Integer"
+      }
+    },
+    "UniqueGift": {
+      "fields": {
+        "gift_id": "String",
+        "base_name": "String",
+        "name": "String",
+        "number": "Integer",
+        "model": "UniqueGiftModel",
+        "symbol": "UniqueGiftSymbol",
+        "backdrop": "UniqueGiftBackdrop",
+        "is_premium": "True?",
+        "is_burned": "True?",
+        "is_from_blockchain": "True?",
+        "colors": "UniqueGiftColors?",
+        "publisher_chat": "Chat?"
+      }
+    },
+    "GiftInfo": {
+      "fields": {
+        "gift": "Gift",
+        "owned_gift_id": "String?",
+        "convert_star_count": "Integer?",
+        "prepaid_upgrade_star_count": "Integer?",
+        "is_upgrade_separate": "True?",
+        "can_be_upgraded": "True?",
+        "text": "String?",
+        "entities": "Array of MessageEntity?",
+        "is_private": "True?",
+        "unique_gift_number": "Integer?"
+      }
+    },
+    "UniqueGiftInfo": {
+      "fields": {
+        "gift": "UniqueGift",
+        "origin": "String",
+        "text": "String?",
+        "entities": "Array of MessageEntity?",
+        "is_private": "True?",
+        "last_resale_currency": "String?",
+        "last_resale_amount": "Integer?",
+        "owned_gift_id": "String?",
+        "transfer_star_count": "Integer?",
+        "next_transfer_date": "Integer?"
+      }
+    },
+    "OwnedGift": {
+      "variants": [
+        "OwnedGiftRegular",
+        "OwnedGiftUnique"
+      ]
+    },
+    "OwnedGiftRegular": {
+      "fields": {
+        "type": "String",
+        "gift": "Gift",
+        "owned_gift_id": "String?",
+        "sender_user": "User?",
+        "send_date": "Integer",
+        "text": "String?",
+        "entities": "Array of MessageEntity?",
+        "is_private": "True?",
+        "is_saved": "True?",
+        "can_be_upgraded": "True?",
+        "was_refunded": "True?",
+        "convert_star_count": "Integer?",
+        "prepaid_upgrade_star_count": "Integer?",
+        "is_upgrade_separate": "True?",
+        "unique_gift_number": "Integer?"
+      },
+      "tag": [
+        "type",
+        "regular"
+      ]
+    },
+    "OwnedGiftUnique": {
+      "fields": {
+        "type": "String",
+        "gift": "UniqueGift",
+        "owned_gift_id": "String?",
+        "sender_user": "User?",
+        "send_date": "Integer",
+        "is_saved": "True?",
+        "can_be_transferred": "True?",
+        "transfer_star_count": "Integer?",
+        "next_transfer_date": "Integer?"
+      },
+      "tag": [
+        "type",
+        "unique"
+      ]
+    },
+    "OwnedGifts": {
+      "fields": {
+        "total_count": "Integer",
+        "gifts": "Array of OwnedGift",
+        "next_offset": "String?"
+      }
+    },
+    "BotAccessSettings": {
+      "fields": {
+        "is_access_restricted": "Boolean",
+        "added_users": "Array of User?"
+      }
+    },
+    "AcceptedGiftTypes": {
+      "fields": {
+        "unlimited_gifts": "Boolean",
+        "limited_gifts": "Boolean",
+        "unique_gifts": "Boolean",
+        "premium_subscription": "Boolean",
+        "gifts_from_channels": "Boolean"
+      }
+    },
+    "StarAmount": {
+      "fields": {
+        "amount": "Integer",
+        "nanostar_amount": "Integer?"
+      }
+    },
+    "BotCommand": {
+      "fields": {
+        "command": "String",
+        "description": "String",
+        "is_ephemeral": "Boolean?"
+      }
+    },
+    "BotCommandScope": {
+      "variants": [
+        "BotCommandScopeDefault",
+        "BotCommandScopeAllPrivateChats",
+        "BotCommandScopeAllGroupChats",
+        "BotCommandScopeAllChatAdministrators",
+        "BotCommandScopeChat",
+        "BotCommandScopeChatAdministrators",
+        "BotCommandScopeChatMember"
+      ]
+    },
+    "BotCommandScopeDefault": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "default"
+      ]
+    },
+    "BotCommandScopeAllPrivateChats": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "all_private_chats"
+      ]
+    },
+    "BotCommandScopeAllGroupChats": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "all_group_chats"
+      ]
+    },
+    "BotCommandScopeAllChatAdministrators": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "all_chat_administrators"
+      ]
+    },
+    "BotCommandScopeChat": {
+      "fields": {
+        "type": "String",
+        "chat_id": "Integer or String"
+      },
+      "tag": [
+        "type",
+        "chat"
+      ]
+    },
+    "BotCommandScopeChatAdministrators": {
+      "fields": {
+        "type": "String",
+        "chat_id": "Integer or String"
+      },
+      "tag": [
+        "type",
+        "chat_administrators"
+      ]
+    },
+    "BotCommandScopeChatMember": {
+      "fields": {
+        "type": "String",
+        "chat_id": "Integer or String",
+        "user_id": "Integer"
+      },
+      "tag": [
+        "type",
+        "chat_member"
+      ]
+    },
+    "BotName": {
+      "fields": {
+        "name": "String"
+      }
+    },
+    "BotDescription": {
+      "fields": {
+        "description": "String"
+      }
+    },
+    "BotShortDescription": {
+      "fields": {
+        "short_description": "String"
+      }
+    },
+    "MenuButton": {
+      "variants": [
+        "MenuButtonCommands",
+        "MenuButtonWebApp",
+        "MenuButtonDefault"
+      ]
+    },
+    "MenuButtonCommands": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "commands"
+      ]
+    },
+    "MenuButtonWebApp": {
+      "fields": {
+        "type": "String",
+        "text": "String",
+        "web_app": "WebAppInfo"
+      },
+      "tag": [
+        "type",
+        "web_app"
+      ]
+    },
+    "MenuButtonDefault": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "default"
+      ]
+    },
+    "ChatBoostSource": {
+      "variants": [
+        "ChatBoostSourcePremium",
+        "ChatBoostSourceGiftCode",
+        "ChatBoostSourceGiveaway"
+      ]
+    },
+    "ChatBoostSourcePremium": {
+      "fields": {
+        "source": "String",
+        "user": "User"
+      },
+      "tag": [
+        "source",
+        "premium"
+      ]
+    },
+    "ChatBoostSourceGiftCode": {
+      "fields": {
+        "source": "String",
+        "user": "User"
+      },
+      "tag": [
+        "source",
+        "gift_code"
+      ]
+    },
+    "ChatBoostSourceGiveaway": {
+      "fields": {
+        "source": "String",
+        "giveaway_message_id": "Integer",
+        "user": "User?",
+        "prize_star_count": "Integer?",
+        "is_unclaimed": "True?"
+      },
+      "tag": [
+        "source",
+        "giveaway"
+      ]
+    },
+    "ChatBoost": {
+      "fields": {
+        "boost_id": "String",
+        "add_date": "Integer",
+        "expiration_date": "Integer",
+        "source": "ChatBoostSource"
+      }
+    },
+    "ChatBoostUpdated": {
+      "fields": {
+        "chat": "Chat",
+        "boost": "ChatBoost"
+      }
+    },
+    "ChatBoostRemoved": {
+      "fields": {
+        "chat": "Chat",
+        "boost_id": "String",
+        "remove_date": "Integer",
+        "source": "ChatBoostSource"
+      }
+    },
+    "ChatOwnerLeft": {
+      "fields": {
+        "new_owner": "User?"
+      }
+    },
+    "ChatOwnerChanged": {
+      "fields": {
+        "new_owner": "User"
+      }
+    },
+    "UserChatBoosts": {
+      "fields": {
+        "boosts": "Array of ChatBoost"
+      }
+    },
+    "BusinessBotRights": {
+      "fields": {
+        "can_reply": "True?",
+        "can_read_messages": "True?",
+        "can_delete_sent_messages": "True?",
+        "can_delete_all_messages": "True?",
+        "can_edit_name": "True?",
+        "can_edit_bio": "True?",
+        "can_edit_profile_photo": "True?",
+        "can_edit_username": "True?",
+        "can_change_gift_settings": "True?",
+        "can_view_gifts_and_stars": "True?",
+        "can_convert_gifts_to_stars": "True?",
+        "can_transfer_and_upgrade_gifts": "True?",
+        "can_transfer_stars": "True?",
+        "can_manage_stories": "True?"
+      }
+    },
+    "BusinessConnection": {
+      "fields": {
+        "id": "String",
+        "user": "User",
+        "user_chat_id": "Integer",
+        "date": "Integer",
+        "rights": "BusinessBotRights?",
+        "is_enabled": "Boolean"
+      }
+    },
+    "BusinessMessagesDeleted": {
+      "fields": {
+        "business_connection_id": "String",
+        "chat": "Chat",
+        "message_ids": "Array of Integer"
+      }
+    },
+    "SentWebAppMessage": {
+      "fields": {
+        "inline_message_id": "String?"
+      }
+    },
+    "SentGuestMessage": {
+      "fields": {
+        "inline_message_id": "String"
+      }
+    },
+    "PreparedInlineMessage": {
+      "fields": {
+        "id": "String",
+        "expiration_date": "Integer"
+      }
+    },
+    "PreparedKeyboardButton": {
+      "fields": {
+        "id": "String"
+      }
+    },
+    "ResponseParameters": {
+      "fields": {
+        "migrate_to_chat_id": "Integer?",
+        "retry_after": "Integer?"
+      }
+    },
+    "InputMedia": {
+      "variants": [
+        "InputMediaAnimation",
+        "InputMediaAudio",
+        "InputMediaDocument",
+        "InputMediaLivePhoto",
+        "InputMediaPhoto",
+        "InputMediaVideo"
+      ]
+    },
+    "InputMediaAnimation": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "thumbnail": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "width": "Integer?",
+        "height": "Integer?",
+        "duration": "Integer?",
+        "has_spoiler": "Boolean?"
+      },
+      "tag": [
+        "type",
+        "animation"
+      ]
+    },
+    "InputMediaAudio": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "thumbnail": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "duration": "Integer?",
+        "performer": "String?",
+        "title": "String?"
+      },
+      "tag": [
+        "type",
+        "audio"
+      ]
+    },
+    "InputMediaDocument": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "thumbnail": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "disable_content_type_detection": "Boolean?"
+      },
+      "tag": [
+        "type",
+        "document"
+      ]
+    },
+    "InputMediaLink": {
+      "fields": {
+        "type": "String",
+        "url": "String"
+      },
+      "tag": [
+        "type",
+        "link"
+      ]
+    },
+    "InputMediaLivePhoto": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "photo": "String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "has_spoiler": "Boolean?"
+      },
+      "tag": [
+        "type",
+        "live_photo"
+      ]
+    },
+    "InputMediaLocation": {
+      "fields": {
+        "type": "String",
+        "latitude": "Float",
+        "longitude": "Float",
+        "horizontal_accuracy": "Float?"
+      },
+      "tag": [
+        "type",
+        "location"
+      ]
+    },
+    "InputMediaPhoto": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "has_spoiler": "Boolean?"
+      },
+      "tag": [
+        "type",
+        "photo"
+      ]
+    },
+    "InputMediaSticker": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "emoji": "String?"
+      },
+      "tag": [
+        "type",
+        "sticker"
+      ]
+    },
+    "InputMediaVenue": {
+      "fields": {
+        "type": "String",
+        "latitude": "Float",
+        "longitude": "Float",
+        "title": "String",
+        "address": "String",
+        "foursquare_id": "String?",
+        "foursquare_type": "String?",
+        "google_place_id": "String?",
+        "google_place_type": "String?"
+      },
+      "tag": [
+        "type",
+        "venue"
+      ]
+    },
+    "InputMediaVideo": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "thumbnail": "String?",
+        "cover": "String?",
+        "start_timestamp": "Integer?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "width": "Integer?",
+        "height": "Integer?",
+        "duration": "Integer?",
+        "supports_streaming": "Boolean?",
+        "has_spoiler": "Boolean?"
+      },
+      "tag": [
+        "type",
+        "video"
+      ]
+    },
+    "InputMediaVoiceNote": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "duration": "Integer?"
+      }
+    },
+    "InputFile": {},
+    "InputPaidMedia": {
+      "variants": [
+        "InputPaidMediaLivePhoto",
+        "InputPaidMediaPhoto",
+        "InputPaidMediaVideo"
+      ]
+    },
+    "InputPaidMediaLivePhoto": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "photo": "String"
+      },
+      "tag": [
+        "type",
+        "live_photo"
+      ]
+    },
+    "InputPaidMediaPhoto": {
+      "fields": {
+        "type": "String",
+        "media": "String"
+      },
+      "tag": [
+        "type",
+        "photo"
+      ]
+    },
+    "InputPaidMediaVideo": {
+      "fields": {
+        "type": "String",
+        "media": "String",
+        "thumbnail": "String?",
+        "cover": "String?",
+        "start_timestamp": "Integer?",
+        "width": "Integer?",
+        "height": "Integer?",
+        "duration": "Integer?",
+        "supports_streaming": "Boolean?"
+      },
+      "tag": [
+        "type",
+        "video"
+      ]
+    },
+    "InputProfilePhoto": {
+      "variants": [
+        "InputProfilePhotoStatic",
+        "InputProfilePhotoAnimated"
+      ]
+    },
+    "InputProfilePhotoStatic": {
+      "fields": {
+        "type": "String",
+        "photo": "String"
+      },
+      "tag": [
+        "type",
+        "static"
+      ]
+    },
+    "InputProfilePhotoAnimated": {
+      "fields": {
+        "type": "String",
+        "animation": "String",
+        "main_frame_timestamp": "Float?"
+      },
+      "tag": [
+        "type",
+        "animated"
+      ]
+    },
+    "InputStoryContent": {
+      "variants": [
+        "InputStoryContentPhoto",
+        "InputStoryContentVideo"
+      ]
+    },
+    "InputStoryContentPhoto": {
+      "fields": {
+        "type": "String",
+        "photo": "String"
+      },
+      "tag": [
+        "type",
+        "photo"
+      ]
+    },
+    "InputStoryContentVideo": {
+      "fields": {
+        "type": "String",
+        "video": "String",
+        "duration": "Float?",
+        "cover_frame_timestamp": "Float?",
+        "is_animation": "Boolean?"
+      },
+      "tag": [
+        "type",
+        "video"
+      ]
+    },
+    "Sticker": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "type": "String",
+        "width": "Integer",
+        "height": "Integer",
+        "is_animated": "Boolean",
+        "is_video": "Boolean",
+        "thumbnail": "PhotoSize?",
+        "emoji": "String?",
+        "set_name": "String?",
+        "premium_animation": "File?",
+        "mask_position": "MaskPosition?",
+        "custom_emoji_id": "String?",
+        "needs_repainting": "True?",
+        "file_size": "Integer?"
+      }
+    },
+    "StickerSet": {
+      "fields": {
+        "name": "String",
+        "title": "String",
+        "sticker_type": "String",
+        "stickers": "Array of Sticker",
+        "thumbnail": "PhotoSize?"
+      }
+    },
+    "MaskPosition": {
+      "fields": {
+        "point": "String",
+        "x_shift": "Float",
+        "y_shift": "Float",
+        "scale": "Float"
+      }
+    },
+    "InputSticker": {
+      "fields": {
+        "sticker": "String",
+        "format": "String",
+        "emoji_list": "Array of String",
+        "mask_position": "MaskPosition?",
+        "keywords": "Array of String?"
+      }
+    },
+    "InlineQuery": {
+      "fields": {
+        "id": "String",
+        "from": "User",
+        "query": "String",
+        "offset": "String",
+        "chat_type": "String?",
+        "location": "Location?"
+      }
+    },
+    "InlineQueryResultsButton": {
+      "fields": {
+        "text": "String",
+        "web_app": "WebAppInfo?",
+        "start_parameter": "String?"
+      }
+    },
+    "InlineQueryResult": {
+      "variants": [
+        "InlineQueryResultCachedAudio",
+        "InlineQueryResultCachedDocument",
+        "InlineQueryResultCachedGif",
+        "InlineQueryResultCachedMpeg4Gif",
+        "InlineQueryResultCachedPhoto",
+        "InlineQueryResultCachedSticker",
+        "InlineQueryResultCachedVideo",
+        "InlineQueryResultCachedVoice",
+        "InlineQueryResultArticle",
+        "InlineQueryResultAudio",
+        "InlineQueryResultContact",
+        "InlineQueryResultGame",
+        "InlineQueryResultDocument",
+        "InlineQueryResultGif",
+        "InlineQueryResultLocation",
+        "InlineQueryResultMpeg4Gif",
+        "InlineQueryResultPhoto",
+        "InlineQueryResultVenue",
+        "InlineQueryResultVideo",
+        "InlineQueryResultVoice"
+      ]
+    },
+    "InlineQueryResultArticle": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "title": "String",
+        "input_message_content": "InputMessageContent",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "url": "String?",
+        "description": "String?",
+        "thumbnail_url": "String?",
+        "thumbnail_width": "Integer?",
+        "thumbnail_height": "Integer?"
+      },
+      "tag": [
+        "type",
+        "article"
+      ]
+    },
+    "InlineQueryResultPhoto": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "photo_url": "String",
+        "thumbnail_url": "String",
+        "photo_width": "Integer?",
+        "photo_height": "Integer?",
+        "title": "String?",
+        "description": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "photo"
+      ]
+    },
+    "InlineQueryResultGif": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "gif_url": "String",
+        "gif_width": "Integer?",
+        "gif_height": "Integer?",
+        "gif_duration": "Integer?",
+        "thumbnail_url": "String",
+        "thumbnail_mime_type": "String?",
+        "title": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "gif"
+      ]
+    },
+    "InlineQueryResultMpeg4Gif": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "mpeg4_url": "String",
+        "mpeg4_width": "Integer?",
+        "mpeg4_height": "Integer?",
+        "mpeg4_duration": "Integer?",
+        "thumbnail_url": "String",
+        "thumbnail_mime_type": "String?",
+        "title": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "mpeg4_gif"
+      ]
+    },
+    "InlineQueryResultVideo": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "video_url": "String",
+        "mime_type": "String",
+        "thumbnail_url": "String",
+        "title": "String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "video_width": "Integer?",
+        "video_height": "Integer?",
+        "video_duration": "Integer?",
+        "description": "String?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "video"
+      ]
+    },
+    "InlineQueryResultAudio": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "audio_url": "String",
+        "title": "String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "performer": "String?",
+        "audio_duration": "Integer?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "audio"
+      ]
+    },
+    "InlineQueryResultVoice": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "voice_url": "String",
+        "title": "String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "voice_duration": "Integer?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "voice"
+      ]
+    },
+    "InlineQueryResultDocument": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "title": "String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "document_url": "String",
+        "mime_type": "String",
+        "description": "String?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?",
+        "thumbnail_url": "String?",
+        "thumbnail_width": "Integer?",
+        "thumbnail_height": "Integer?"
+      },
+      "tag": [
+        "type",
+        "document"
+      ]
+    },
+    "InlineQueryResultLocation": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "latitude": "Float",
+        "longitude": "Float",
+        "title": "String",
+        "horizontal_accuracy": "Float?",
+        "live_period": "Integer?",
+        "heading": "Integer?",
+        "proximity_alert_radius": "Integer?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?",
+        "thumbnail_url": "String?",
+        "thumbnail_width": "Integer?",
+        "thumbnail_height": "Integer?"
+      },
+      "tag": [
+        "type",
+        "location"
+      ]
+    },
+    "InlineQueryResultVenue": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "latitude": "Float",
+        "longitude": "Float",
+        "title": "String",
+        "address": "String",
+        "foursquare_id": "String?",
+        "foursquare_type": "String?",
+        "google_place_id": "String?",
+        "google_place_type": "String?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?",
+        "thumbnail_url": "String?",
+        "thumbnail_width": "Integer?",
+        "thumbnail_height": "Integer?"
+      },
+      "tag": [
+        "type",
+        "venue"
+      ]
+    },
+    "InlineQueryResultContact": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "phone_number": "String",
+        "first_name": "String",
+        "last_name": "String?",
+        "vcard": "String?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?",
+        "thumbnail_url": "String?",
+        "thumbnail_width": "Integer?",
+        "thumbnail_height": "Integer?"
+      },
+      "tag": [
+        "type",
+        "contact"
+      ]
+    },
+    "InlineQueryResultGame": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "game_short_name": "String",
+        "reply_markup": "InlineKeyboardMarkup?"
+      },
+      "tag": [
+        "type",
+        "game"
+      ]
+    },
+    "InlineQueryResultCachedPhoto": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "photo_file_id": "String",
+        "title": "String?",
+        "description": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "photo"
+      ]
+    },
+    "InlineQueryResultCachedGif": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "gif_file_id": "String",
+        "title": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "gif"
+      ]
+    },
+    "InlineQueryResultCachedMpeg4Gif": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "mpeg4_file_id": "String",
+        "title": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "mpeg4_gif"
+      ]
+    },
+    "InlineQueryResultCachedSticker": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "sticker_file_id": "String",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "sticker"
+      ]
+    },
+    "InlineQueryResultCachedDocument": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "title": "String",
+        "document_file_id": "String",
+        "description": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "document"
+      ]
+    },
+    "InlineQueryResultCachedVideo": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "video_file_id": "String",
+        "title": "String",
+        "description": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "video"
+      ]
+    },
+    "InlineQueryResultCachedVoice": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "voice_file_id": "String",
+        "title": "String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "voice"
+      ]
+    },
+    "InlineQueryResultCachedAudio": {
+      "fields": {
+        "type": "String",
+        "id": "String",
+        "audio_file_id": "String",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "reply_markup": "InlineKeyboardMarkup?",
+        "input_message_content": "InputMessageContent?"
+      },
+      "tag": [
+        "type",
+        "audio"
+      ]
+    },
+    "InputMessageContent": {
+      "variants": [
+        "InputTextMessageContent",
+        "InputRichMessageContent",
+        "InputLocationMessageContent",
+        "InputVenueMessageContent",
+        "InputContactMessageContent",
+        "InputInvoiceMessageContent",
+        "InputWidgetMessageContent",
+        "InputSharedWidgetMessageContent"
+      ]
+    },
+    "InputTextMessageContent": {
+      "fields": {
+        "message_text": "String",
+        "parse_mode": "String?",
+        "entities": "Array of MessageEntity?",
+        "link_preview_options": "LinkPreviewOptions?"
+      }
+    },
+    "InputRichMessageContent": {
+      "fields": {
+        "rich_message": "InputRichMessage"
+      }
+    },
+    "InputLocationMessageContent": {
+      "fields": {
+        "latitude": "Float",
+        "longitude": "Float",
+        "horizontal_accuracy": "Float?",
+        "live_period": "Integer?",
+        "heading": "Integer?",
+        "proximity_alert_radius": "Integer?"
+      }
+    },
+    "InputVenueMessageContent": {
+      "fields": {
+        "latitude": "Float",
+        "longitude": "Float",
+        "title": "String",
+        "address": "String",
+        "foursquare_id": "String?",
+        "foursquare_type": "String?",
+        "google_place_id": "String?",
+        "google_place_type": "String?"
+      }
+    },
+    "InputContactMessageContent": {
+      "fields": {
+        "phone_number": "String",
+        "first_name": "String",
+        "last_name": "String?",
+        "vcard": "String?"
+      }
+    },
+    "InputInvoiceMessageContent": {
+      "fields": {
+        "title": "String",
+        "description": "String",
+        "payload": "String",
+        "provider_token": "String?",
+        "currency": "String",
+        "prices": "Array of LabeledPrice",
+        "max_tip_amount": "Integer?",
+        "suggested_tip_amounts": "Array of Integer?",
+        "provider_data": "String?",
+        "photo_url": "String?",
+        "photo_size": "Integer?",
+        "photo_width": "Integer?",
+        "photo_height": "Integer?",
+        "need_name": "Boolean?",
+        "need_phone_number": "Boolean?",
+        "need_email": "Boolean?",
+        "need_shipping_address": "Boolean?",
+        "send_phone_number_to_provider": "Boolean?",
+        "send_email_to_provider": "Boolean?",
+        "is_flexible": "Boolean?"
+      }
+    },
+    "InputWidgetMessageContent": {
+      "fields": {
+        "html": "String",
+        "width": "Integer?",
+        "height": "Integer?",
+        "public_data": "String?",
+        "chat_data": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?",
+        "allow_queries": "Boolean?",
+        "is_shared": "Boolean?"
+      }
+    },
+    "InputSharedWidgetMessageContent": {
+      "fields": {
+        "widget_id": "String",
+        "chat_data": "String?",
+        "caption": "String?",
+        "parse_mode": "String?",
+        "caption_entities": "Array of MessageEntity?",
+        "show_caption_above_media": "Boolean?"
+      }
+    },
+    "ChosenInlineResult": {
+      "fields": {
+        "result_id": "String",
+        "from": "User",
+        "location": "Location?",
+        "inline_message_id": "String?",
+        "query": "String"
+      }
+    },
+    "LabeledPrice": {
+      "fields": {
+        "label": "String",
+        "amount": "Integer"
+      }
+    },
+    "Invoice": {
+      "fields": {
+        "title": "String",
+        "description": "String",
+        "start_parameter": "String",
+        "currency": "String",
+        "total_amount": "Integer"
+      }
+    },
+    "ShippingAddress": {
+      "fields": {
+        "country_code": "String",
+        "state": "String",
+        "city": "String",
+        "street_line1": "String",
+        "street_line2": "String",
+        "post_code": "String"
+      }
+    },
+    "OrderInfo": {
+      "fields": {
+        "name": "String?",
+        "phone_number": "String?",
+        "email": "String?",
+        "shipping_address": "ShippingAddress?"
+      }
+    },
+    "ShippingOption": {
+      "fields": {
+        "id": "String",
+        "title": "String",
+        "prices": "Array of LabeledPrice"
+      }
+    },
+    "SuccessfulPayment": {
+      "fields": {
+        "currency": "String",
+        "total_amount": "Integer",
+        "invoice_payload": "String",
+        "subscription_expiration_date": "Integer?",
+        "is_recurring": "True?",
+        "is_first_recurring": "True?",
+        "shipping_option_id": "String?",
+        "order_info": "OrderInfo?",
+        "telegram_payment_charge_id": "String",
+        "provider_payment_charge_id": "String"
+      }
+    },
+    "RefundedPayment": {
+      "fields": {
+        "currency": "String",
+        "total_amount": "Integer",
+        "invoice_payload": "String",
+        "telegram_payment_charge_id": "String",
+        "provider_payment_charge_id": "String?"
+      }
+    },
+    "ShippingQuery": {
+      "fields": {
+        "id": "String",
+        "from": "User",
+        "invoice_payload": "String",
+        "shipping_address": "ShippingAddress"
+      }
+    },
+    "PreCheckoutQuery": {
+      "fields": {
+        "id": "String",
+        "from": "User",
+        "currency": "String",
+        "total_amount": "Integer",
+        "invoice_payload": "String",
+        "shipping_option_id": "String?",
+        "order_info": "OrderInfo?"
+      }
+    },
+    "PaidMediaPurchased": {
+      "fields": {
+        "from": "User",
+        "paid_media_payload": "String"
+      }
+    },
+    "RevenueWithdrawalState": {
+      "variants": [
+        "RevenueWithdrawalStatePending",
+        "RevenueWithdrawalStateSucceeded",
+        "RevenueWithdrawalStateFailed"
+      ]
+    },
+    "RevenueWithdrawalStatePending": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "pending"
+      ]
+    },
+    "RevenueWithdrawalStateSucceeded": {
+      "fields": {
+        "type": "String",
+        "date": "Integer",
+        "url": "String"
+      },
+      "tag": [
+        "type",
+        "succeeded"
+      ]
+    },
+    "RevenueWithdrawalStateFailed": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "failed"
+      ]
+    },
+    "AffiliateInfo": {
+      "fields": {
+        "affiliate_user": "User?",
+        "affiliate_chat": "Chat?",
+        "commission_per_mille": "Integer",
+        "amount": "Integer",
+        "nanostar_amount": "Integer?"
+      }
+    },
+    "TransactionPartner": {
+      "variants": [
+        "TransactionPartnerUser",
+        "TransactionPartnerChat",
+        "TransactionPartnerAffiliateProgram",
+        "TransactionPartnerFragment",
+        "TransactionPartnerTelegramAds",
+        "TransactionPartnerTelegramApi",
+        "TransactionPartnerOther"
+      ]
+    },
+    "TransactionPartnerUser": {
+      "fields": {
+        "type": "String",
+        "transaction_type": "String",
+        "user": "User",
+        "affiliate": "AffiliateInfo?",
+        "invoice_payload": "String?",
+        "subscription_period": "Integer?",
+        "paid_media": "Array of PaidMedia?",
+        "paid_media_payload": "String?",
+        "gift": "Gift?",
+        "premium_subscription_duration": "Integer?"
+      },
+      "tag": [
+        "type",
+        "user"
+      ]
+    },
+    "TransactionPartnerChat": {
+      "fields": {
+        "type": "String",
+        "chat": "Chat",
+        "gift": "Gift?"
+      },
+      "tag": [
+        "type",
+        "chat"
+      ]
+    },
+    "TransactionPartnerAffiliateProgram": {
+      "fields": {
+        "type": "String",
+        "sponsor_user": "User?",
+        "commission_per_mille": "Integer"
+      },
+      "tag": [
+        "type",
+        "affiliate_program"
+      ]
+    },
+    "TransactionPartnerFragment": {
+      "fields": {
+        "type": "String",
+        "withdrawal_state": "RevenueWithdrawalState?"
+      },
+      "tag": [
+        "type",
+        "fragment"
+      ]
+    },
+    "TransactionPartnerTelegramAds": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "telegram_ads"
+      ]
+    },
+    "TransactionPartnerTelegramApi": {
+      "fields": {
+        "type": "String",
+        "request_count": "Integer"
+      },
+      "tag": [
+        "type",
+        "telegram_api"
+      ]
+    },
+    "TransactionPartnerOther": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "other"
+      ]
+    },
+    "StarTransaction": {
+      "fields": {
+        "id": "String",
+        "amount": "Integer",
+        "nanostar_amount": "Integer?",
+        "date": "Integer",
+        "source": "TransactionPartner?",
+        "receiver": "TransactionPartner?"
+      }
+    },
+    "StarTransactions": {
+      "fields": {
+        "transactions": "Array of StarTransaction"
+      }
+    },
+    "PassportData": {
+      "fields": {
+        "data": "Array of EncryptedPassportElement",
+        "credentials": "EncryptedCredentials"
+      }
+    },
+    "PassportFile": {
+      "fields": {
+        "file_id": "String",
+        "file_unique_id": "String",
+        "file_size": "Integer",
+        "file_date": "Integer"
+      }
+    },
+    "EncryptedPassportElement": {
+      "fields": {
+        "type": "String",
+        "data": "String?",
+        "phone_number": "String?",
+        "email": "String?",
+        "files": "Array of PassportFile?",
+        "front_side": "PassportFile?",
+        "reverse_side": "PassportFile?",
+        "selfie": "PassportFile?",
+        "translation": "Array of PassportFile?",
+        "hash": "String"
+      }
+    },
+    "EncryptedCredentials": {
+      "fields": {
+        "data": "String",
+        "hash": "String",
+        "secret": "String"
+      }
+    },
+    "PassportElementError": {
+      "variants": [
+        "PassportElementErrorDataField",
+        "PassportElementErrorFrontSide",
+        "PassportElementErrorReverseSide",
+        "PassportElementErrorSelfie",
+        "PassportElementErrorFile",
+        "PassportElementErrorFiles",
+        "PassportElementErrorTranslationFile",
+        "PassportElementErrorTranslationFiles",
+        "PassportElementErrorUnspecified"
+      ]
+    },
+    "PassportElementErrorDataField": {
+      "fields": {
+        "source": "String",
+        "type": "String",
+        "field_name": "String",
+        "data_hash": "String",
+        "message": "String"
+      },
+      "tag": [
+        "source",
+        "data"
+      ]
+    },
+    "PassportElementErrorFrontSide": {
+      "fields": {
+        "source": "String",
+        "type": "String",
+        "file_hash": "String",
+        "message": "String"
+      },
+      "tag": [
+        "source",
+        "front_side"
+      ]
+    },
+    "PassportElementErrorReverseSide": {
+      "fields": {
+        "source": "String",
+        "type": "String",
+        "file_hash": "String",
+        "message": "String"
+      },
+      "tag": [
+        "source",
+        "reverse_side"
+      ]
+    },
+    "PassportElementErrorSelfie": {
+      "fields": {
+        "source": "String",
+        "type": "String",
+        "file_hash": "String",
+        "message": "String"
+      },
+      "tag": [
+        "source",
+        "selfie"
+      ]
+    },
+    "PassportElementErrorFile": {
+      "fields": {
+        "source": "String",
+        "type": "String",
+        "file_hash": "String",
+        "message": "String"
+      },
+      "tag": [
+        "source",
+        "file"
+      ]
+    },
+    "PassportElementErrorFiles": {
+      "fields": {
+        "source": "String",
+        "type": "String",
+        "file_hashes": "Array of String",
+        "message": "String"
+      },
+      "tag": [
+        "source",
+        "files"
+      ]
+    },
+    "PassportElementErrorTranslationFile": {
+      "fields": {
+        "source": "String",
+        "type": "String",
+        "file_hash": "String",
+        "message": "String"
+      },
+      "tag": [
+        "source",
+        "translation_file"
+      ]
+    },
+    "PassportElementErrorTranslationFiles": {
+      "fields": {
+        "source": "String",
+        "type": "String",
+        "file_hashes": "Array of String",
+        "message": "String"
+      },
+      "tag": [
+        "source",
+        "translation_files"
+      ]
+    },
+    "PassportElementErrorUnspecified": {
+      "fields": {
+        "source": "String",
+        "type": "String",
+        "element_hash": "String",
+        "message": "String"
+      },
+      "tag": [
+        "source",
+        "unspecified"
+      ]
+    },
+    "Game": {
+      "fields": {
+        "title": "String",
+        "description": "String",
+        "photo": "Array of PhotoSize",
+        "text": "String?",
+        "text_entities": "Array of MessageEntity?",
+        "animation": "Animation?"
+      }
+    },
+    "CallbackGame": {},
+    "GameHighScore": {
+      "fields": {
+        "position": "Integer",
+        "user": "User",
+        "score": "Integer"
+      }
+    },
+    "RichMessage": {
+      "fields": {
+        "blocks": "Array of RichBlock",
+        "is_rtl": "Boolean?"
+      }
+    },
+    "InputRichMessage": {
+      "fields": {
+        "blocks": "Array of InputRichBlock?",
+        "html": "String?",
+        "markdown": "String?",
+        "media": "Array of InputRichMessageMedia?",
+        "is_rtl": "Boolean?",
+        "skip_entity_detection": "Boolean?"
+      }
+    },
+    "InputRichMessageMedia": {
+      "fields": {
+        "id": "String",
+        "media": "InputMediaAnimation or InputMediaAudio or InputMediaDocument or InputMediaPhoto or InputMediaVideo or InputMediaVoiceNote"
+      }
+    },
+    "RichMessageButton": {
+      "fields": {
+        "text": "RichText",
+        "style": "String?",
+        "url": "String?",
+        "callback_data": "String?",
+        "web_app": "WebAppInfo?",
+        "login_url": "LoginUrl?",
+        "switch_inline_query": "String?",
+        "switch_inline_query_current_chat": "String?",
+        "switch_inline_query_chosen_chat": "SwitchInlineQueryChosenChat?",
+        "copy_text": "CopyTextButton?",
+        "disabled": "DisabledButton?"
+      }
+    },
+    "RichText": {
+      "variants": [
+        "RichTextBold",
+        "RichTextItalic",
+        "RichTextUnderline",
+        "RichTextStrikethrough",
+        "RichTextSpoiler",
+        "RichTextDateTime",
+        "RichTextTextMention",
+        "RichTextSubscript",
+        "RichTextSuperscript",
+        "RichTextMarked",
+        "RichTextCode",
+        "RichTextCustomEmoji",
+        "RichTextMathematicalExpression",
+        "RichTextUrl",
+        "RichTextEmailAddress",
+        "RichTextPhoneNumber",
+        "RichTextBankCardNumber",
+        "RichTextTonAddress",
+        "RichTextMention",
+        "RichTextHashtag",
+        "RichTextCashtag",
+        "RichTextBotCommand",
+        "RichTextButton",
+        "RichTextAnchor",
+        "RichTextAnchorLink",
+        "RichTextReference",
+        "RichTextReferenceLink"
+      ]
+    },
+    "RichTextBold": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "bold"
+      ]
+    },
+    "RichTextItalic": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "italic"
+      ]
+    },
+    "RichTextUnderline": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "underline"
+      ]
+    },
+    "RichTextStrikethrough": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "strikethrough"
+      ]
+    },
+    "RichTextSpoiler": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "spoiler"
+      ]
+    },
+    "RichTextDateTime": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "unix_time": "Integer",
+        "date_time_format": "String"
+      },
+      "tag": [
+        "type",
+        "date_time"
+      ]
+    },
+    "RichTextTextMention": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "user": "User"
+      },
+      "tag": [
+        "type",
+        "text_mention"
+      ]
+    },
+    "RichTextSubscript": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "subscript"
+      ]
+    },
+    "RichTextSuperscript": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "superscript"
+      ]
+    },
+    "RichTextMarked": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "marked"
+      ]
+    },
+    "RichTextCode": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "code"
+      ]
+    },
+    "RichTextCustomEmoji": {
+      "fields": {
+        "type": "String",
+        "custom_emoji_id": "String",
+        "alternative_text": "String"
+      },
+      "tag": [
+        "type",
+        "custom_emoji"
+      ]
+    },
+    "RichTextMathematicalExpression": {
+      "fields": {
+        "type": "String",
+        "expression": "String"
+      },
+      "tag": [
+        "type",
+        "mathematical_expression"
+      ]
+    },
+    "RichTextUrl": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "url": "String"
+      },
+      "tag": [
+        "type",
+        "url"
+      ]
+    },
+    "RichTextEmailAddress": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "email_address": "String"
+      },
+      "tag": [
+        "type",
+        "email_address"
+      ]
+    },
+    "RichTextPhoneNumber": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "phone_number": "String"
+      },
+      "tag": [
+        "type",
+        "phone_number"
+      ]
+    },
+    "RichTextBankCardNumber": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "bank_card_number": "String"
+      },
+      "tag": [
+        "type",
+        "bank_card_number"
+      ]
+    },
+    "RichTextTonAddress": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "address": "String"
+      },
+      "tag": [
+        "type",
+        "ton_address"
+      ]
+    },
+    "RichTextMention": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "username": "String"
+      },
+      "tag": [
+        "type",
+        "mention"
+      ]
+    },
+    "RichTextHashtag": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "hashtag": "String"
+      },
+      "tag": [
+        "type",
+        "hashtag"
+      ]
+    },
+    "RichTextCashtag": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "cashtag": "String"
+      },
+      "tag": [
+        "type",
+        "cashtag"
+      ]
+    },
+    "RichTextBotCommand": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "bot_command": "String"
+      },
+      "tag": [
+        "type",
+        "bot_command"
+      ]
+    },
+    "RichTextButton": {
+      "fields": {
+        "type": "String",
+        "button": "RichMessageButton"
+      },
+      "tag": [
+        "type",
+        "button"
+      ]
+    },
+    "RichTextAnchor": {
+      "fields": {
+        "type": "String",
+        "name": "String"
+      },
+      "tag": [
+        "type",
+        "anchor"
+      ]
+    },
+    "RichTextAnchorLink": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "anchor_name": "String"
+      },
+      "tag": [
+        "type",
+        "anchor_link"
+      ]
+    },
+    "RichTextReference": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "name": "String"
+      },
+      "tag": [
+        "type",
+        "reference"
+      ]
+    },
+    "RichTextReferenceLink": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "reference_name": "String"
+      },
+      "tag": [
+        "type",
+        "reference_link"
+      ]
+    },
+    "RichBlockCaption": {
+      "fields": {
+        "text": "RichText",
+        "credit": "RichText?"
+      }
+    },
+    "RichBlockTableCell": {
+      "fields": {
+        "text": "RichText?",
+        "is_header": "True?",
+        "colspan": "Integer?",
+        "rowspan": "Integer?",
+        "align": "String",
+        "valign": "String"
+      }
+    },
+    "RichBlockListItem": {
+      "fields": {
+        "label": "String",
+        "blocks": "Array of RichBlock",
+        "has_checkbox": "True?",
+        "is_checked": "True?",
+        "value": "Integer?",
+        "type": "String?"
+      }
+    },
+    "RichBlock": {
+      "variants": [
+        "RichBlockParagraph",
+        "RichBlockSectionHeading",
+        "RichBlockPreformatted",
+        "RichBlockFooter",
+        "RichBlockDivider",
+        "RichBlockMathematicalExpression",
+        "RichBlockAnchor",
+        "RichBlockList",
+        "RichBlockBlockQuotation",
+        "RichBlockExpandableBlockQuotation",
+        "RichBlockPullQuotation",
+        "RichBlockCollage",
+        "RichBlockSlideshow",
+        "RichBlockTable",
+        "RichBlockDetails",
+        "RichBlockMap",
+        "RichBlockButtons",
+        "RichBlockAnimation",
+        "RichBlockAudio",
+        "RichBlockDocument",
+        "RichBlockPhoto",
+        "RichBlockVideo",
+        "RichBlockVoiceNote",
+        "RichBlockThinking"
+      ]
+    },
+    "RichBlockParagraph": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "paragraph"
+      ]
+    },
+    "RichBlockSectionHeading": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "size": "Integer"
+      },
+      "tag": [
+        "type",
+        "heading"
+      ]
+    },
+    "RichBlockPreformatted": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "language": "String?"
+      },
+      "tag": [
+        "type",
+        "pre"
+      ]
+    },
+    "RichBlockFooter": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "footer"
+      ]
+    },
+    "RichBlockDivider": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "divider"
+      ]
+    },
+    "RichBlockMathematicalExpression": {
+      "fields": {
+        "type": "String",
+        "expression": "String"
+      },
+      "tag": [
+        "type",
+        "mathematical_expression"
+      ]
+    },
+    "RichBlockAnchor": {
+      "fields": {
+        "type": "String",
+        "name": "String"
+      },
+      "tag": [
+        "type",
+        "anchor"
+      ]
+    },
+    "RichBlockList": {
+      "fields": {
+        "type": "String",
+        "items": "Array of RichBlockListItem"
+      },
+      "tag": [
+        "type",
+        "list"
+      ]
+    },
+    "RichBlockBlockQuotation": {
+      "fields": {
+        "type": "String",
+        "blocks": "Array of RichBlock",
+        "credit": "RichText?"
+      },
+      "tag": [
+        "type",
+        "blockquote"
+      ]
+    },
+    "RichBlockExpandableBlockQuotation": {
+      "fields": {
+        "type": "String",
+        "blocks": "Array of RichBlock",
+        "credit": "RichText?"
+      },
+      "tag": [
+        "type",
+        "expandable_blockquote"
+      ]
+    },
+    "RichBlockPullQuotation": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "credit": "RichText?"
+      },
+      "tag": [
+        "type",
+        "pullquote"
+      ]
+    },
+    "RichBlockCollage": {
+      "fields": {
+        "type": "String",
+        "blocks": "Array of RichBlock",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "collage"
+      ]
+    },
+    "RichBlockSlideshow": {
+      "fields": {
+        "type": "String",
+        "blocks": "Array of RichBlock",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "slideshow"
+      ]
+    },
+    "RichBlockTable": {
+      "fields": {
+        "type": "String",
+        "cells": "Array of Array of RichBlockTableCell",
+        "is_bordered": "True?",
+        "is_striped": "True?",
+        "is_compact": "True?",
+        "caption": "RichText?"
+      },
+      "tag": [
+        "type",
+        "table"
+      ]
+    },
+    "RichBlockDetails": {
+      "fields": {
+        "type": "String",
+        "summary": "RichText",
+        "blocks": "Array of RichBlock",
+        "is_open": "True?"
+      },
+      "tag": [
+        "type",
+        "details"
+      ]
+    },
+    "RichBlockMap": {
+      "fields": {
+        "type": "String",
+        "location": "Location",
+        "zoom": "Integer",
+        "width": "Integer",
+        "height": "Integer",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "map"
+      ]
+    },
+    "RichBlockButtons": {
+      "fields": {
+        "type": "String",
+        "buttons": "Array of RichMessageButton",
+        "align": "String?"
+      },
+      "tag": [
+        "type",
+        "buttons"
+      ]
+    },
+    "RichBlockAnimation": {
+      "fields": {
+        "type": "String",
+        "animation": "Animation",
+        "has_spoiler": "True?",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "animation"
+      ]
+    },
+    "RichBlockAudio": {
+      "fields": {
+        "type": "String",
+        "audio": "Audio",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "audio"
+      ]
+    },
+    "RichBlockDocument": {
+      "fields": {
+        "type": "String",
+        "document": "Document",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "document"
+      ]
+    },
+    "RichBlockPhoto": {
+      "fields": {
+        "type": "String",
+        "photo": "Array of PhotoSize",
+        "has_spoiler": "True?",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "photo"
+      ]
+    },
+    "RichBlockVideo": {
+      "fields": {
+        "type": "String",
+        "video": "Video",
+        "has_spoiler": "True?",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "video"
+      ]
+    },
+    "RichBlockVoiceNote": {
+      "fields": {
+        "type": "String",
+        "voice_note": "Voice",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "voice_note"
+      ]
+    },
+    "RichBlockThinking": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "thinking"
+      ]
+    },
+    "InputRichBlockListItem": {
+      "fields": {
+        "blocks": "Array of InputRichBlock",
+        "has_checkbox": "True?",
+        "is_checked": "True?",
+        "value": "Integer?",
+        "type": "String?"
+      }
+    },
+    "InputRichBlock": {
+      "variants": [
+        "InputRichBlockParagraph",
+        "InputRichBlockSectionHeading",
+        "InputRichBlockPreformatted",
+        "InputRichBlockFooter",
+        "InputRichBlockDivider",
+        "InputRichBlockMathematicalExpression",
+        "InputRichBlockAnchor",
+        "InputRichBlockList",
+        "InputRichBlockBlockQuotation",
+        "InputRichBlockExpandableBlockQuotation",
+        "InputRichBlockPullQuotation",
+        "InputRichBlockCollage",
+        "InputRichBlockSlideshow",
+        "InputRichBlockTable",
+        "InputRichBlockDetails",
+        "InputRichBlockMap",
+        "InputRichBlockButtons",
+        "InputRichBlockAnimation",
+        "InputRichBlockAudio",
+        "InputRichBlockDocument",
+        "InputRichBlockPhoto",
+        "InputRichBlockVideo",
+        "InputRichBlockVoiceNote",
+        "InputRichBlockThinking"
+      ]
+    },
+    "InputRichBlockParagraph": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "paragraph"
+      ]
+    },
+    "InputRichBlockSectionHeading": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "size": "Integer"
+      },
+      "tag": [
+        "type",
+        "heading"
+      ]
+    },
+    "InputRichBlockPreformatted": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "language": "String?"
+      },
+      "tag": [
+        "type",
+        "pre"
+      ]
+    },
+    "InputRichBlockFooter": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "footer"
+      ]
+    },
+    "InputRichBlockDivider": {
+      "fields": {
+        "type": "String"
+      },
+      "tag": [
+        "type",
+        "divider"
+      ]
+    },
+    "InputRichBlockMathematicalExpression": {
+      "fields": {
+        "type": "String",
+        "expression": "String"
+      },
+      "tag": [
+        "type",
+        "mathematical_expression"
+      ]
+    },
+    "InputRichBlockAnchor": {
+      "fields": {
+        "type": "String",
+        "name": "String"
+      },
+      "tag": [
+        "type",
+        "anchor"
+      ]
+    },
+    "InputRichBlockList": {
+      "fields": {
+        "type": "String",
+        "items": "Array of InputRichBlockListItem"
+      },
+      "tag": [
+        "type",
+        "list"
+      ]
+    },
+    "InputRichBlockBlockQuotation": {
+      "fields": {
+        "type": "String",
+        "blocks": "Array of InputRichBlock",
+        "credit": "RichText?"
+      },
+      "tag": [
+        "type",
+        "blockquote"
+      ]
+    },
+    "InputRichBlockExpandableBlockQuotation": {
+      "fields": {
+        "type": "String",
+        "blocks": "Array of InputRichBlock",
+        "credit": "RichText?"
+      },
+      "tag": [
+        "type",
+        "expandable_blockquote"
+      ]
+    },
+    "InputRichBlockPullQuotation": {
+      "fields": {
+        "type": "String",
+        "text": "RichText",
+        "credit": "RichText?"
+      },
+      "tag": [
+        "type",
+        "pullquote"
+      ]
+    },
+    "InputRichBlockCollage": {
+      "fields": {
+        "type": "String",
+        "blocks": "Array of InputRichBlock",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "collage"
+      ]
+    },
+    "InputRichBlockSlideshow": {
+      "fields": {
+        "type": "String",
+        "blocks": "Array of InputRichBlock",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "slideshow"
+      ]
+    },
+    "InputRichBlockTable": {
+      "fields": {
+        "type": "String",
+        "cells": "Array of Array of RichBlockTableCell",
+        "is_bordered": "True?",
+        "is_striped": "True?",
+        "is_compact": "True?",
+        "caption": "RichText?"
+      },
+      "tag": [
+        "type",
+        "table"
+      ]
+    },
+    "InputRichBlockDetails": {
+      "fields": {
+        "type": "String",
+        "summary": "RichText",
+        "blocks": "Array of InputRichBlock",
+        "is_open": "True?"
+      },
+      "tag": [
+        "type",
+        "details"
+      ]
+    },
+    "InputRichBlockMap": {
+      "fields": {
+        "type": "String",
+        "location": "Location",
+        "zoom": "Integer?",
+        "width": "Integer?",
+        "height": "Integer?",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "map"
+      ]
+    },
+    "InputRichBlockButtons": {
+      "fields": {
+        "type": "String",
+        "buttons": "Array of RichMessageButton",
+        "align": "String?"
+      },
+      "tag": [
+        "type",
+        "buttons"
+      ]
+    },
+    "InputRichBlockAnimation": {
+      "fields": {
+        "type": "String",
+        "animation": "InputMediaAnimation",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "animation"
+      ]
+    },
+    "InputRichBlockAudio": {
+      "fields": {
+        "type": "String",
+        "audio": "InputMediaAudio",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "audio"
+      ]
+    },
+    "InputRichBlockDocument": {
+      "fields": {
+        "type": "String",
+        "document": "InputMediaDocument",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "document"
+      ]
+    },
+    "InputRichBlockPhoto": {
+      "fields": {
+        "type": "String",
+        "photo": "InputMediaPhoto",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "photo"
+      ]
+    },
+    "InputRichBlockVideo": {
+      "fields": {
+        "type": "String",
+        "video": "InputMediaVideo",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "video"
+      ]
+    },
+    "InputRichBlockVoiceNote": {
+      "fields": {
+        "type": "String",
+        "voice_note": "InputMediaVoiceNote",
+        "caption": "RichBlockCaption?"
+      },
+      "tag": [
+        "type",
+        "voice_note"
+      ]
+    },
+    "InputRichBlockThinking": {
+      "fields": {
+        "type": "String",
+        "text": "RichText"
+      },
+      "tag": [
+        "type",
+        "thinking"
+      ]
+    }
+  }
+}
