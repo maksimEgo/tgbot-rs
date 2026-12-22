@@ -26,25 +26,41 @@ impl Router {
         updates: Vec<Update>,
         offset: &mut Option<i64>,
     ) -> Result<usize, Error> {
-        self.process_page(updates, |u| self.dispatch(u), |next| *offset = Some(next))
-            .await
+        self.process_page(
+            updates,
+            |u| self.dispatch(u),
+            std::convert::identity,
+            |next, _| {
+                *offset = Some(next);
+                std::future::ready(Ok(()))
+            },
+        )
+        .await
     }
 
-    pub(crate) async fn process_page<F: Future<Output = Result<(), Error>>>(
+    pub(crate) async fn process_page<
+        E,
+        C: Future<Output = Result<(), E>>,
+        F: Future<Output = Result<(), Error>>,
+    >(
         &self,
         updates: Vec<Update>,
         dispatch: impl Fn(Update) -> F,
-        mut commit: impl FnMut(i64),
-    ) -> Result<usize, Error> {
+        dispatch_error: impl Fn(Error) -> E,
+        mut commit: impl FnMut(i64, usize) -> C,
+    ) -> Result<usize, E> {
         let count = updates.len();
         if count > 100 {
-            return Err(Error::InvalidResponse);
+            return Err(dispatch_error(Error::InvalidResponse));
         }
         if self.concurrency == 1 || count <= 1 {
             for u in updates {
-                let next = u.update_id.checked_add(1).ok_or(Error::InvalidResponse)?;
-                dispatch(u).await?;
-                commit(next);
+                let next = u
+                    .update_id
+                    .checked_add(1)
+                    .ok_or_else(|| dispatch_error(Error::InvalidResponse))?;
+                dispatch(u).await.map_err(&dispatch_error)?;
+                commit(next, 1).await?;
             }
             return Ok(count);
         }
@@ -81,14 +97,17 @@ impl Router {
             let Some(result) = active.next().await else {
                 break;
             };
-            let (key, index, next) = result?;
+            let (key, index, next) = result.map_err(&dispatch_error)?;
             if !queues[&key].is_empty() {
                 ready.push_back(key);
             }
             completed[index] = Some(next);
+            let start = frontier;
             while frontier < count && completed[frontier].is_some() {
-                commit(completed[frontier].unwrap());
                 frontier += 1;
+            }
+            if frontier > start {
+                commit(completed[frontier - 1].unwrap(), frontier - start).await?;
             }
         }
         Ok(count)

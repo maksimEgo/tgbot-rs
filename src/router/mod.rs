@@ -13,6 +13,7 @@ use tokio::sync::Semaphore;
 type Task = Pin<Box<dyn Future<Output = Result<(), Error>> + Send>>;
 type Action = Arc<dyn Fn(Context) -> Task + Send + Sync>;
 type Layer = Arc<dyn Fn(Context, Next) -> Task + Send + Sync>;
+type ErrorHandler = Arc<dyn Fn(i64, Error) -> Task + Send + Sync>;
 type Predicate = Arc<dyn Fn(&Context) -> bool + Send + Sync>;
 
 #[derive(Clone, Default)]
@@ -26,6 +27,7 @@ struct Routes {
     commands: HashMap<String, (usize, Action)>,
     callbacks: HashMap<String, (usize, Action)>,
     fallback: Option<Action>,
+    on_error: Option<ErrorHandler>,
 }
 
 impl Routes {
@@ -237,6 +239,19 @@ impl Router {
         Arc::make_mut(&mut self.routes).fallback = Some(action(handler));
         self
     }
+    /// Handle a middleware or route error once, with the update ID.
+    /// Return Ok(()) to acknowledge the update or Err to propagate the failure.
+    /// By default errors propagate. A later registration replaces the previous one.
+    pub fn on_error<F, Fut>(mut self, handler: F) -> Self
+    where
+        F: Fn(i64, Error) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        Arc::make_mut(&mut self.routes).on_error =
+            Some(Arc::new(move |id, err| Box::pin(handler(id, err))));
+        self
+    }
+
     /// Run one update, serialized in lock arrival order by chat, or by user
     /// if there is no chat. Unmatched updates are acknowledged by default.
     pub async fn dispatch(&self, update: Update) -> Result<(), Error> {
@@ -265,12 +280,17 @@ impl Router {
         if !self.routes.filters.iter().all(|allow| allow(&ctx)) {
             return Ok(());
         }
-        Next {
+        let id = ctx.update.update_id;
+        let result = Next {
             routes: self.routes.clone(),
             index: 0,
         }
         .run(ctx)
-        .await
+        .await;
+        match (result, &self.routes.on_error) {
+            (Err(error), Some(handler)) => handler(id, error).await,
+            (result, _) => result,
+        }
     }
 
     /// Mount the router behind the standard webhook secret and request limits.

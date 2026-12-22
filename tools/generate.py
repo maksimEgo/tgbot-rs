@@ -77,7 +77,8 @@ def union(name, variants):
             #[serde(untagged)]
             pub enum RichText {Plain(String), Array(Vec<RichText>), Formatted(RichTextFormat)}'''
         name = 'RichTextFormat'
-    if name in ('InlineQueryResult','InputMessageContent','ReplyMarkup'):
+    tagged = name not in ('InlineQueryResult','InputMessageContent','ReplyMarkup')
+    if not tagged:
         # Venue is a strict superset of location.
         variants = sorted(variants, key=lambda v: 'Location' in v)
         yield '#[derive(serde::Serialize,serde::Deserialize)] #[serde(untagged)]'
@@ -89,14 +90,18 @@ def union(name, variants):
         if 'tag' in types[v] and name != 'InlineQueryResult':
             yield '#[serde(rename="' + types[v]['tag'][1] + '")]'
         yield f'{v}(Box<{v}>),'
+    if tagged:
+        yield '/// Unrecognized tag. The original payload is unavailable for serialization.'
+        yield '#[serde(other)] Unknown,'
     yield '}'
     for v in variants:
         yield f'impl From<{v}> for {name} {{fn from(value:{v})->Self{{Self::{v}(Box::new(value))}}}}'
-    if name not in ('InlineQueryResult','InputMessageContent','ReplyMarkup'):
+    if tagged:
         yield f'impl serde::Serialize for {name} {{'
         yield 'fn serialize<S:serde::Serializer>(&self,s:S)->Result<S::Ok,S::Error>{ match self {'
         for v in variants:
             yield f'Self::{v}(obj)=>obj.serialize(s),'
+        yield 'Self::Unknown => Err(serde::ser::Error::custom("cannot serialize unknown {0} variant")),'.format(name)
         yield '}}}'
 
 

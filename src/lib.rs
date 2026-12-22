@@ -149,8 +149,9 @@ struct Pool {
     connect: Duration,
     #[cfg(feature = "hyper")]
     direct: Option<direct::Direct>,
-    #[cfg(feature = "hyper")]
     timeout: Duration,
+    #[cfg(feature = "files")]
+    file_idle: Duration,
 }
 
 impl Client {
@@ -194,7 +195,6 @@ impl Client {
             .redirect(reqwest::redirect::Policy::none())
             .retry(reqwest::retry::never())
             .connect_timeout(connect)
-            .timeout(timeout)
             .build()
             .map_err(transport)?;
         Ok(Self {
@@ -206,10 +206,21 @@ impl Client {
                 connect,
                 #[cfg(feature = "hyper")]
                 direct: None,
-                #[cfg(feature = "hyper")]
                 timeout,
+                #[cfg(feature = "files")]
+                file_idle: timeout,
             }),
         })
+    }
+
+    /// Set the maximum wait for file transfer progress. Defaults to the JSON timeout.
+    #[cfg(feature = "files")]
+    pub fn with_file_idle_timeout(mut self, idle: Duration) -> Result<Self, Error> {
+        if idle.is_zero() {
+            return Err(Error::Invalid("file idle timeout"));
+        }
+        Arc::make_mut(&mut self.pool).file_idle = idle;
+        Ok(self)
     }
 
     /// Use a direct pooled Hyper HTTP/1.1 client for JSON, including long polling.
@@ -455,16 +466,14 @@ impl Bot {
         body: Bytes,
         timeout: Option<Duration>,
     ) -> Result<(reqwest::StatusCode, Bytes), Error> {
-        let mut builder = self
+        let builder = self
             .pool
             .http
             .post(url)
             .header(reqwest::header::CONTENT_TYPE, "application/json")
-            .body(body);
-        if let Some(duration) = timeout {
-            builder = builder.timeout(duration);
-        }
-        self.finish(builder).await
+            .body(body)
+            .timeout(timeout.unwrap_or(self.pool.timeout));
+        self.finish(builder, || {}).await
     }
 
     #[cfg(feature = "files")]
@@ -476,8 +485,10 @@ impl Bot {
     async fn finish(
         &self,
         builder: reqwest::RequestBuilder,
+        progress: impl Fn(),
     ) -> Result<(reqwest::StatusCode, Bytes), Error> {
         let mut response = builder.send().await.map_err(transport)?;
+        progress();
         let status = response.status();
         if response
             .content_length()
@@ -490,11 +501,13 @@ impl Bot {
             .await
             .map_err(transport)?
             .unwrap_or_default();
+        progress();
         if first.len() > self.pool.max_response {
             return Err(Error::TooLarge);
         }
         let mut extra = Vec::new();
         while let Some(chunk) = response.chunk().await.map_err(transport)? {
+            progress();
             if extra.is_empty() {
                 extra.extend_from_slice(&first);
             }

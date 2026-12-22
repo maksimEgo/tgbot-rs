@@ -113,3 +113,22 @@ fn validate_invites_and_polling() {
     );
     assert!(SendMediaGroup::new(42.into(), vec![]).validate().is_err());
 }
+
+#[test]
+fn unknown_discriminators_keep_typed_pages_readable() {
+    let mut page: Vec<Update> = serde_json::from_value(json!([
+        {"update_id":1,"message":{"message_id":2,"date":3,"chat":{"id":4,"type":"private"},
+          "forward_origin":{"type":"future","payload":{"new":true}}}},
+        {"update_id":2}
+    ]))
+    .unwrap();
+    assert_eq!(page.pop().unwrap().update_id, 2);
+    assert!(matches!(
+        page.pop().unwrap().message.unwrap().forward_origin,
+        Some(MessageOrigin::Unknown)
+    ));
+    let member: ChatMember = from_value(json!({"status":"future"})).unwrap();
+    assert!(matches!(member, ChatMember::Unknown));
+    assert!(to_value(member).is_err());
+    assert!(from_value::<ChatMember>(json!({"status":"kicked"})).is_err());
+}

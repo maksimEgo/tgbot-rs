@@ -230,9 +230,13 @@ mod http {
             serve(router.webhook(tgbot_rs::webhook::Webhook::new("secret", 1024, 3).unwrap()))
                 .await;
         let client = reqwest::Client::new();
+        let mut topic = msg(2, 11, "/start");
+        topic["message"]["message_thread_id"] = json!(123);
+        topic["message"]["business_connection_id"] = json!("shop");
+        topic["message"]["forward_origin"] = json!({"type":"future"});
         for (secret, event, code) in [
             ("wrong", msg(1, 11, "/start"), 401),
-            ("secret", msg(2, 11, "/start"), 200),
+            ("secret", topic, 200),
             ("secret", callback(3, "ok"), 200),
             ("secret", join(4), 500),
             ("secret", json!({}), 400),
@@ -251,7 +255,7 @@ mod http {
             [
                 (
                     "sendMessage".to_string(),
-                    json!({"chat_id":11,"text":"welcome"})
+                    json!({"chat_id":11,"text":"welcome","message_thread_id":123,"business_connection_id":"shop"})
                 ),
                 (
                     "answerCallbackQuery".to_string(),
@@ -279,6 +283,27 @@ mod http {
             let bot = Client::with_endpoint(&url).unwrap().bot("42:test").unwrap();
             let poller = Poller::new(bot.clone(), GetUpdates::default().offset(10)).unwrap();
             (bot, poller)
+        }
+
+        #[tokio::test]
+        async fn error_handler_decides_which_updates_to_acknowledge() {
+            let (bot, mut poller) = page(vec![msg(10, 11, "a"), msg(11, 11, "b")]).await;
+            let router = bot
+                .router()
+                .fallback(reject)
+                .on_error(|id, err| async move {
+                    assert!(matches!(err, Error::InvalidResponse));
+                    if id == 10 {
+                        Ok(())
+                    } else {
+                        Err(Error::Http(503))
+                    }
+                });
+            assert!(matches!(
+                poller.batch_router(&router).await,
+                Err(Error::Http(503))
+            ));
+            assert_eq!(poller.offset(), Some(11));
         }
 
         #[tokio::test]

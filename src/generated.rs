@@ -216,6 +216,9 @@ pub mod types {
         InputMediaPhoto(Box<InputMediaPhoto>),
         #[serde(rename = "video")]
         InputMediaVideo(Box<InputMediaVideo>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<InputMediaAudio> for AlbumMedia {
         fn from(value: InputMediaAudio) -> Self {
@@ -250,6 +253,9 @@ pub mod types {
                 Self::InputMediaLivePhoto(obj) => obj.serialize(s),
                 Self::InputMediaPhoto(obj) => obj.serialize(s),
                 Self::InputMediaVideo(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown AlbumMedia variant",
+                )),
             }
         }
     }
@@ -267,6 +273,9 @@ pub mod types {
         #[serde(rename = "video")]
         InputMediaVideo(Box<InputMediaVideo>),
         InputMediaVoiceNote(Box<InputMediaVoiceNote>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<InputMediaAnimation> for RichMedia {
         fn from(value: InputMediaAnimation) -> Self {
@@ -307,6 +316,9 @@ pub mod types {
                 Self::InputMediaPhoto(obj) => obj.serialize(s),
                 Self::InputMediaVideo(obj) => obj.serialize(s),
                 Self::InputMediaVoiceNote(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown RichMedia variant",
+                )),
             }
         }
     }
@@ -1060,6 +1072,9 @@ pub mod types {
         MessageOriginChat(Box<MessageOriginChat>),
         #[serde(rename = "channel")]
         MessageOriginChannel(Box<MessageOriginChannel>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<MessageOriginUser> for MessageOrigin {
         fn from(value: MessageOriginUser) -> Self {
@@ -1088,6 +1103,9 @@ pub mod types {
                 Self::MessageOriginHiddenUser(obj) => obj.serialize(s),
                 Self::MessageOriginChat(obj) => obj.serialize(s),
                 Self::MessageOriginChannel(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown MessageOrigin variant",
+                )),
             }
         }
     }
@@ -1295,6 +1313,9 @@ pub mod types {
         PaidMediaPreview(Box<PaidMediaPreview>),
         #[serde(rename = "video")]
         PaidMediaVideo(Box<PaidMediaVideo>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<PaidMediaLivePhoto> for PaidMedia {
         fn from(value: PaidMediaLivePhoto) -> Self {
@@ -1323,6 +1344,9 @@ pub mod types {
                 Self::PaidMediaPhoto(obj) => obj.serialize(s),
                 Self::PaidMediaPreview(obj) => obj.serialize(s),
                 Self::PaidMediaVideo(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown PaidMedia variant",
+                )),
             }
         }
     }
@@ -1422,6 +1446,9 @@ pub mod types {
         InputMediaVenue(Box<InputMediaVenue>),
         #[serde(rename = "video")]
         InputMediaVideo(Box<InputMediaVideo>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<InputMediaAnimation> for InputPollMedia {
         fn from(value: InputMediaAnimation) -> Self {
@@ -1474,6 +1501,9 @@ pub mod types {
                 Self::InputMediaPhoto(obj) => obj.serialize(s),
                 Self::InputMediaVenue(obj) => obj.serialize(s),
                 Self::InputMediaVideo(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown InputPollMedia variant",
+                )),
             }
         }
     }
@@ -1497,6 +1527,9 @@ pub mod types {
         InputMediaVenue(Box<InputMediaVenue>),
         #[serde(rename = "video")]
         InputMediaVideo(Box<InputMediaVideo>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<InputMediaAnimation> for InputPollOptionMedia {
         fn from(value: InputMediaAnimation) -> Self {
@@ -1549,6 +1582,9 @@ pub mod types {
                 Self::InputMediaSticker(obj) => obj.serialize(s),
                 Self::InputMediaVenue(obj) => obj.serialize(s),
                 Self::InputMediaVideo(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown InputPollOptionMedia variant",
+                )),
             }
         }
     }
@@ -1862,6 +1898,9 @@ pub mod types {
         BackgroundFillGradient(Box<BackgroundFillGradient>),
         #[serde(rename = "freeform_gradient")]
         BackgroundFillFreeformGradient(Box<BackgroundFillFreeformGradient>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<BackgroundFillSolid> for BackgroundFill {
         fn from(value: BackgroundFillSolid) -> Self {
@@ -1884,6 +1923,9 @@ pub mod types {
                 Self::BackgroundFillSolid(obj) => obj.serialize(s),
                 Self::BackgroundFillGradient(obj) => obj.serialize(s),
                 Self::BackgroundFillFreeformGradient(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown BackgroundFill variant",
+                )),
             }
         }
     }
@@ -1919,6 +1961,9 @@ pub mod types {
         BackgroundTypePattern(Box<BackgroundTypePattern>),
         #[serde(rename = "chat_theme")]
         BackgroundTypeChatTheme(Box<BackgroundTypeChatTheme>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<BackgroundTypeFill> for BackgroundType {
         fn from(value: BackgroundTypeFill) -> Self {
@@ -1947,6 +1992,9 @@ pub mod types {
                 Self::BackgroundTypeWallpaper(obj) => obj.serialize(s),
                 Self::BackgroundTypePattern(obj) => obj.serialize(s),
                 Self::BackgroundTypeChatTheme(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown BackgroundType variant",
+                )),
             }
         }
     }
@@ -2897,6 +2945,9 @@ pub mod types {
         WidgetQueryTypeSignData(Box<WidgetQueryTypeSignData>),
         #[serde(rename = "sent_transaction")]
         WidgetQueryTypeSentTransaction(Box<WidgetQueryTypeSentTransaction>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<WidgetQueryTypeData> for WidgetQueryType {
         fn from(value: WidgetQueryTypeData) -> Self {
@@ -2919,6 +2970,9 @@ pub mod types {
                 Self::WidgetQueryTypeData(obj) => obj.serialize(s),
                 Self::WidgetQueryTypeSignData(obj) => obj.serialize(s),
                 Self::WidgetQueryTypeSentTransaction(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown WidgetQueryType variant",
+                )),
             }
         }
     }
@@ -3103,6 +3157,9 @@ pub mod types {
         ChatMemberLeft(Box<ChatMemberLeft>),
         #[serde(rename = "kicked")]
         ChatMemberBanned(Box<ChatMemberBanned>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<ChatMemberOwner> for ChatMember {
         fn from(value: ChatMemberOwner) -> Self {
@@ -3143,6 +3200,9 @@ pub mod types {
                 Self::ChatMemberRestricted(obj) => obj.serialize(s),
                 Self::ChatMemberLeft(obj) => obj.serialize(s),
                 Self::ChatMemberBanned(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown ChatMember variant",
+                )),
             }
         }
     }
@@ -3468,6 +3528,9 @@ pub mod types {
         EmojiTypeEmoji(Box<EmojiTypeEmoji>),
         #[serde(rename = "custom_emoji")]
         EmojiTypeCustomEmoji(Box<EmojiTypeCustomEmoji>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<EmojiTypeEmoji> for EmojiType {
         fn from(value: EmojiTypeEmoji) -> Self {
@@ -3484,6 +3547,9 @@ pub mod types {
             match self {
                 Self::EmojiTypeEmoji(obj) => obj.serialize(s),
                 Self::EmojiTypeCustomEmoji(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown EmojiType variant",
+                )),
             }
         }
     }
@@ -3507,6 +3573,9 @@ pub mod types {
         ChatShareThemeEmoji(Box<ChatShareThemeEmoji>),
         #[serde(rename = "unique_gift")]
         ChatShareThemeUniqueGift(Box<ChatShareThemeUniqueGift>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<ChatShareThemeEmoji> for ChatShareTheme {
         fn from(value: ChatShareThemeEmoji) -> Self {
@@ -3523,6 +3592,9 @@ pub mod types {
             match self {
                 Self::ChatShareThemeEmoji(obj) => obj.serialize(s),
                 Self::ChatShareThemeUniqueGift(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown ChatShareTheme variant",
+                )),
             }
         }
     }
@@ -3577,6 +3649,9 @@ pub mod types {
         StoryAreaTypeWeather(Box<StoryAreaTypeWeather>),
         #[serde(rename = "unique_gift")]
         StoryAreaTypeUniqueGift(Box<StoryAreaTypeUniqueGift>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<StoryAreaTypeLocation> for StoryAreaType {
         fn from(value: StoryAreaTypeLocation) -> Self {
@@ -3611,6 +3686,9 @@ pub mod types {
                 Self::StoryAreaTypeLink(obj) => obj.serialize(s),
                 Self::StoryAreaTypeWeather(obj) => obj.serialize(s),
                 Self::StoryAreaTypeUniqueGift(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown StoryAreaType variant",
+                )),
             }
         }
     }
@@ -3675,6 +3753,9 @@ pub mod types {
         ReactionTypeCustomEmoji(Box<ReactionTypeCustomEmoji>),
         #[serde(rename = "paid")]
         ReactionTypePaid(Box<ReactionTypePaid>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<ReactionTypeEmoji> for ReactionType {
         fn from(value: ReactionTypeEmoji) -> Self {
@@ -3697,6 +3778,9 @@ pub mod types {
                 Self::ReactionTypeEmoji(obj) => obj.serialize(s),
                 Self::ReactionTypeCustomEmoji(obj) => obj.serialize(s),
                 Self::ReactionTypePaid(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown ReactionType variant",
+                )),
             }
         }
     }
@@ -3918,6 +4002,9 @@ pub mod types {
         OwnedGiftRegular(Box<OwnedGiftRegular>),
         #[serde(rename = "unique")]
         OwnedGiftUnique(Box<OwnedGiftUnique>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<OwnedGiftRegular> for OwnedGift {
         fn from(value: OwnedGiftRegular) -> Self {
@@ -3934,6 +4021,9 @@ pub mod types {
             match self {
                 Self::OwnedGiftRegular(obj) => obj.serialize(s),
                 Self::OwnedGiftUnique(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown OwnedGift variant",
+                )),
             }
         }
     }
@@ -4058,6 +4148,9 @@ pub mod types {
         BotCommandScopeChatAdministrators(Box<BotCommandScopeChatAdministrators>),
         #[serde(rename = "chat_member")]
         BotCommandScopeChatMember(Box<BotCommandScopeChatMember>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<BotCommandScopeDefault> for BotCommandScope {
         fn from(value: BotCommandScopeDefault) -> Self {
@@ -4104,6 +4197,9 @@ pub mod types {
                 Self::BotCommandScopeChat(obj) => obj.serialize(s),
                 Self::BotCommandScopeChatAdministrators(obj) => obj.serialize(s),
                 Self::BotCommandScopeChatMember(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown BotCommandScope variant",
+                )),
             }
         }
     }
@@ -4182,6 +4278,9 @@ pub mod types {
         MenuButtonWebApp(Box<MenuButtonWebApp>),
         #[serde(rename = "default")]
         MenuButtonDefault(Box<MenuButtonDefault>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<MenuButtonCommands> for MenuButton {
         fn from(value: MenuButtonCommands) -> Self {
@@ -4204,6 +4303,9 @@ pub mod types {
                 Self::MenuButtonCommands(obj) => obj.serialize(s),
                 Self::MenuButtonWebApp(obj) => obj.serialize(s),
                 Self::MenuButtonDefault(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown MenuButton variant",
+                )),
             }
         }
     }
@@ -4237,6 +4339,9 @@ pub mod types {
         ChatBoostSourceGiftCode(Box<ChatBoostSourceGiftCode>),
         #[serde(rename = "giveaway")]
         ChatBoostSourceGiveaway(Box<ChatBoostSourceGiveaway>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<ChatBoostSourcePremium> for ChatBoostSource {
         fn from(value: ChatBoostSourcePremium) -> Self {
@@ -4259,6 +4364,9 @@ pub mod types {
                 Self::ChatBoostSourcePremium(obj) => obj.serialize(s),
                 Self::ChatBoostSourceGiftCode(obj) => obj.serialize(s),
                 Self::ChatBoostSourceGiveaway(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown ChatBoostSource variant",
+                )),
             }
         }
     }
@@ -4420,6 +4528,9 @@ pub mod types {
         InputMediaPhoto(Box<InputMediaPhoto>),
         #[serde(rename = "video")]
         InputMediaVideo(Box<InputMediaVideo>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<InputMediaAnimation> for InputMedia {
         fn from(value: InputMediaAnimation) -> Self {
@@ -4460,6 +4571,9 @@ pub mod types {
                 Self::InputMediaLivePhoto(obj) => obj.serialize(s),
                 Self::InputMediaPhoto(obj) => obj.serialize(s),
                 Self::InputMediaVideo(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown InputMedia variant",
+                )),
             }
         }
     }
@@ -5048,6 +5162,9 @@ pub mod types {
         InputPaidMediaPhoto(Box<InputPaidMediaPhoto>),
         #[serde(rename = "video")]
         InputPaidMediaVideo(Box<InputPaidMediaVideo>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<InputPaidMediaLivePhoto> for InputPaidMedia {
         fn from(value: InputPaidMediaLivePhoto) -> Self {
@@ -5070,6 +5187,9 @@ pub mod types {
                 Self::InputPaidMediaLivePhoto(obj) => obj.serialize(s),
                 Self::InputPaidMediaPhoto(obj) => obj.serialize(s),
                 Self::InputPaidMediaVideo(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown InputPaidMedia variant",
+                )),
             }
         }
     }
@@ -5173,6 +5293,9 @@ pub mod types {
         InputProfilePhotoStatic(Box<InputProfilePhotoStatic>),
         #[serde(rename = "animated")]
         InputProfilePhotoAnimated(Box<InputProfilePhotoAnimated>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<InputProfilePhotoStatic> for InputProfilePhoto {
         fn from(value: InputProfilePhotoStatic) -> Self {
@@ -5189,6 +5312,9 @@ pub mod types {
             match self {
                 Self::InputProfilePhotoStatic(obj) => obj.serialize(s),
                 Self::InputProfilePhotoAnimated(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown InputProfilePhoto variant",
+                )),
             }
         }
     }
@@ -5232,6 +5358,9 @@ pub mod types {
         InputStoryContentPhoto(Box<InputStoryContentPhoto>),
         #[serde(rename = "video")]
         InputStoryContentVideo(Box<InputStoryContentVideo>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<InputStoryContentPhoto> for InputStoryContent {
         fn from(value: InputStoryContentPhoto) -> Self {
@@ -5248,6 +5377,9 @@ pub mod types {
             match self {
                 Self::InputStoryContentPhoto(obj) => obj.serialize(s),
                 Self::InputStoryContentVideo(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown InputStoryContent variant",
+                )),
             }
         }
     }
@@ -7875,6 +8007,9 @@ pub mod types {
         RevenueWithdrawalStateSucceeded(Box<RevenueWithdrawalStateSucceeded>),
         #[serde(rename = "failed")]
         RevenueWithdrawalStateFailed(Box<RevenueWithdrawalStateFailed>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<RevenueWithdrawalStatePending> for RevenueWithdrawalState {
         fn from(value: RevenueWithdrawalStatePending) -> Self {
@@ -7897,6 +8032,9 @@ pub mod types {
                 Self::RevenueWithdrawalStatePending(obj) => obj.serialize(s),
                 Self::RevenueWithdrawalStateSucceeded(obj) => obj.serialize(s),
                 Self::RevenueWithdrawalStateFailed(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown RevenueWithdrawalState variant",
+                )),
             }
         }
     }
@@ -7945,6 +8083,9 @@ pub mod types {
         TransactionPartnerTelegramApi(Box<TransactionPartnerTelegramApi>),
         #[serde(rename = "other")]
         TransactionPartnerOther(Box<TransactionPartnerOther>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<TransactionPartnerUser> for TransactionPartner {
         fn from(value: TransactionPartnerUser) -> Self {
@@ -7991,6 +8132,9 @@ pub mod types {
                 Self::TransactionPartnerTelegramAds(obj) => obj.serialize(s),
                 Self::TransactionPartnerTelegramApi(obj) => obj.serialize(s),
                 Self::TransactionPartnerOther(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown TransactionPartner variant",
+                )),
             }
         }
     }
@@ -8135,6 +8279,9 @@ pub mod types {
         PassportElementErrorTranslationFiles(Box<PassportElementErrorTranslationFiles>),
         #[serde(rename = "unspecified")]
         PassportElementErrorUnspecified(Box<PassportElementErrorUnspecified>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<PassportElementErrorDataField> for PassportElementError {
         fn from(value: PassportElementErrorDataField) -> Self {
@@ -8193,6 +8340,9 @@ pub mod types {
                 Self::PassportElementErrorTranslationFile(obj) => obj.serialize(s),
                 Self::PassportElementErrorTranslationFiles(obj) => obj.serialize(s),
                 Self::PassportElementErrorUnspecified(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown PassportElementError variant",
+                )),
             }
         }
     }
@@ -8448,6 +8598,9 @@ pub mod types {
         RichTextReference(Box<RichTextReference>),
         #[serde(rename = "reference_link")]
         RichTextReferenceLink(Box<RichTextReferenceLink>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<RichTextBold> for RichTextFormat {
         fn from(value: RichTextBold) -> Self {
@@ -8614,6 +8767,9 @@ pub mod types {
                 Self::RichTextAnchorLink(obj) => obj.serialize(s),
                 Self::RichTextReference(obj) => obj.serialize(s),
                 Self::RichTextReferenceLink(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown RichTextFormat variant",
+                )),
             }
         }
     }
@@ -8882,6 +9038,9 @@ pub mod types {
         RichBlockVoiceNote(Box<RichBlockVoiceNote>),
         #[serde(rename = "thinking")]
         RichBlockThinking(Box<RichBlockThinking>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<RichBlockParagraph> for RichBlock {
         fn from(value: RichBlockParagraph) -> Self {
@@ -9030,6 +9189,9 @@ pub mod types {
                 Self::RichBlockVideo(obj) => obj.serialize(s),
                 Self::RichBlockVoiceNote(obj) => obj.serialize(s),
                 Self::RichBlockThinking(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown RichBlock variant",
+                )),
             }
         }
     }
@@ -9320,6 +9482,9 @@ pub mod types {
         InputRichBlockVoiceNote(Box<InputRichBlockVoiceNote>),
         #[serde(rename = "thinking")]
         InputRichBlockThinking(Box<InputRichBlockThinking>),
+        /// Unrecognized tag. The original payload is unavailable for serialization.
+        #[serde(other)]
+        Unknown,
     }
     impl From<InputRichBlockParagraph> for InputRichBlock {
         fn from(value: InputRichBlockParagraph) -> Self {
@@ -9468,6 +9633,9 @@ pub mod types {
                 Self::InputRichBlockVideo(obj) => obj.serialize(s),
                 Self::InputRichBlockVoiceNote(obj) => obj.serialize(s),
                 Self::InputRichBlockThinking(obj) => obj.serialize(s),
+                Self::Unknown => Err(serde::ser::Error::custom(
+                    "cannot serialize unknown InputRichBlock variant",
+                )),
             }
         }
     }

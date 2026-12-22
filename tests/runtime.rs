@@ -417,14 +417,18 @@ async fn rejected_before_transport() {
 async fn overloaded_webhook_rejects_excess_before_dispatch() {
     let started = Arc::new(tokio::sync::Notify::new());
     let release = Arc::new(tokio::sync::Notify::new());
+    let finished = Arc::new(tokio::sync::Notify::new());
     let router = Webhook::new("secret", 64, 1).unwrap().router({
+        let completed = finished.clone();
         let ready = started.clone();
         let done = release.clone();
         move |_| {
             let done = done.clone();
+            let completed = completed.clone();
             ready.notify_one();
             async move {
                 done.notified().await;
+                completed.notify_one();
                 Ok(())
             }
         }
@@ -442,13 +446,17 @@ async fn overloaded_webhook_rejects_excess_before_dispatch() {
     tokio::time::timeout(Duration::from_secs(3), started.notified())
         .await
         .unwrap();
+    first.abort();
+    let _ = first.await;
     let second = tokio::time::timeout(Duration::from_secs(3), send())
         .await
         .unwrap()
         .unwrap();
     assert_eq!(second.status(), StatusCode::SERVICE_UNAVAILABLE);
     release.notify_one();
-    assert_eq!(first.await.unwrap().unwrap().status(), StatusCode::OK);
+    tokio::time::timeout(Duration::from_secs(3), finished.notified())
+        .await
+        .unwrap();
 }
 
 async fn mixed_poller() -> Poller {
@@ -628,4 +636,113 @@ async fn keys_stop_at_failed_event() {
         4
     );
     assert_eq!(p.offset(), Some(26));
+}
+
+#[tokio::test]
+async fn terminal_flood_wait_applies_to_clones() {
+    for (retries, max) in [(0, 10), (1, 1)] {
+        let app = Router::new().route(
+            "/bot123:test/getChatMemberCount",
+            post(|| async { r#"{"ok":false,"error_code":429,"parameters":{"retry_after":5}}"# }),
+        );
+        let limited = LimitedBot::new(
+            bot(app).await,
+            Policy {
+                concurrency: 1,
+                bot_interval: Duration::ZERO,
+                chat_interval: Duration::ZERO,
+                retries,
+                max_retry_after: Duration::from_secs(max),
+            },
+        )
+        .unwrap();
+        assert!(matches!(
+            limited
+                .execute(None, GetChatMemberCount::new(1.into()))
+                .await,
+            Err(Error::Api { code: 429, .. })
+        ));
+        assert!(
+            tokio::time::timeout(
+                Duration::from_millis(100),
+                limited
+                    .clone()
+                    .execute(None, GetChatMemberCount::new(2.into()))
+            )
+            .await
+            .is_err()
+        );
+    }
+}
+
+#[tokio::test]
+async fn polling_retries_flood_without_delay() {
+    let n = Arc::new(AtomicUsize::new(0));
+    let app = Router::new().route(
+        "/bot123:test/getUpdates",
+        post(move || {
+            let call = n.fetch_add(1, Ordering::Relaxed);
+            async move {
+                if call == 0 {
+                    r#"{"ok":false,"error_code":429}"#
+                } else {
+                    r#"{"ok":false,"error_code":401}"#
+                }
+            }
+        }),
+    );
+    let mut poller = Poller::new(bot(app).await, GetUpdates::default()).unwrap();
+    let start = tokio::time::Instant::now();
+    assert!(matches!(
+        poller.run(|_| async { Ok(()) }).await,
+        Err(Error::Api { code: 401, .. })
+    ));
+    assert!(start.elapsed() >= Duration::from_secs(1));
+}
+
+#[tokio::test]
+async fn file_progress_resets_idle_timeout() {
+    use tokio::io::AsyncWriteExt;
+    let app = Router::new()
+        .route("/bot123:test/sendDocument",post(|_:Bytes|async {
+            r#"{"ok":true,"result":{"message_id":2,"date":1,"chat":{"id":42,"type":"private"}}}"#
+        }))
+        .route("/file/bot123:test/slow",get(||async {
+            axum::body::Body::from_stream(futures_util::stream::unfold(0, |n| async move {
+                if n == 8 {return None;}
+                tokio::time::sleep(Duration::from_millis(60)).await;
+                Some((Ok::<_,std::io::Error>(Bytes::from_static(b"x")), n+1))
+            }))
+        }));
+    let bot = Client::configured(
+        &serve(app).await,
+        Duration::from_secs(2),
+        Duration::from_millis(100),
+        4096,
+    )
+    .unwrap()
+    .with_file_idle_timeout(Duration::from_millis(300))
+    .unwrap()
+    .bot("123:test")
+    .unwrap();
+    assert_eq!(bot.download("slow", &mut Vec::new(), 8).await.unwrap(), 8);
+    let req = SendDocument::new(InputFile::attach("doc")).chat_id(42_i64);
+    let (mut tx, rx) = tokio::io::duplex(1);
+    tokio::spawn(async move {
+        for _ in 0..8 {
+            tokio::time::sleep(Duration::from_millis(60)).await;
+            tx.write_all(b"x").await.unwrap();
+        }
+    });
+    bot.multipart(&req, [Upload::reader("doc", "file", rx, Some(8))])
+        .await
+        .unwrap();
+    bot.multipart(&req, [Upload::bytes("doc", "large", vec![0; 300_000])])
+        .await
+        .unwrap();
+    let (_tx, stalled) = tokio::io::duplex(1);
+    assert!(
+        matches!(bot.multipart(req,[Upload::reader("doc","file",stalled,None)]).await,
+        Err(Error::Io(e)) if e.kind() == std::io::ErrorKind::TimedOut)
+    );
 }

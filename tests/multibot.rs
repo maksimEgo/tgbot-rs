@@ -349,6 +349,9 @@ mod http {
             },
         )
         .await;
+        let dir = Temp::new("abort");
+        let files = Arc::new(FileOffsets::new(&dir.0));
+        m.set_offset_store(files.clone()).unwrap();
         for id in 1..=12 {
             m.add(&format!("{id}:test"), |b| {
                 b.router()
@@ -374,6 +377,46 @@ mod http {
                 .iter()
                 .all(|s| s.state == State::Aborted && s.offset == Some(11))
         );
+        for id in 1..=12 {
+            assert_eq!(files.load(id).await.unwrap(), Some(11));
+        }
+    }
+
+    #[tokio::test]
+    async fn panic_keeps_durable_prefix() {
+        let dir = Temp::new("panic");
+        let files = Arc::new(FileOffsets::new(&dir.0));
+        let app = Router::new().route("/{bot}/getUpdates", post(|| async { PAGE }));
+        let mut m = server(app, Config::default()).await;
+        m.set_offset_store(files.clone()).unwrap();
+        m.add("1:test", |b| {
+            b.router()
+                .with_concurrency(1)
+                .unwrap()
+                .fallback(|ctx| async move {
+                    assert_eq!(ctx.update.update_id, 10);
+                    Ok(())
+                })
+        })
+        .unwrap();
+        let failed = until(&m, 1, |s| s.state == State::Failed(Failure::Panic)).await;
+        assert_eq!((failed.offset, failed.committed), (Some(11), 1));
+        assert_eq!(files.load(1).await.unwrap(), Some(11));
+    }
+
+    #[tokio::test]
+    async fn flood_without_delay_backs_off() {
+        let app = Router::new().route(
+            "/{bot}/getUpdates",
+            post(|| async { r#"{"ok":false,"error_code":429}"# }),
+        );
+        let mut m = server(app, Config::default()).await;
+        m.add("1:test", Bot::router).unwrap();
+        let s = until(&m, 1, |s| s.retries == 1).await;
+        assert!(
+            matches!(s.state, State::Backoff { reason: Failure::Api(429), delay } if delay >= Duration::from_secs(1))
+        );
+        m.shutdown().await;
     }
 
     #[tokio::test]
@@ -601,12 +644,14 @@ mod http {
         .unwrap();
         let failed = until(&m, 1, |s| s.state == State::Failed(Failure::OffsetSave)).await;
         assert_eq!((failed.offset, failed.committed), (Some(10), 0));
+        assert_eq!(handled.load(Ordering::Relaxed), 1);
         assert_eq!(calls.load(Ordering::Relaxed), 1);
         assert_eq!(files.load(1).await.unwrap(), Some(10));
         fs::remove_dir(dir.0.join("1.offset.tmp")).unwrap();
         m.restart(1).await.unwrap();
         let retried = until(&m, 1, |s| s.offset == Some(12)).await;
-        assert!(retried.duplicates >= 2);
+        // The first failed checkpoint stops delivery before the second update.
+        assert!(retried.duplicates >= 1);
         assert_eq!(handled.load(Ordering::Relaxed), 2);
         assert_eq!(files.load(1).await.unwrap(), Some(12));
         m.shutdown().await;

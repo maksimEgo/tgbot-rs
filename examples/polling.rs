@@ -15,8 +15,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 if let Some(msg) = update.message
                     && msg.chat.r#type == "private"
                     && let Some(text) = msg.text
+                    && let Err(err) = bot.send_message(msg.chat.id, text).await
                 {
-                    bot.send_message(msg.chat.id, text).await?;
+                    eprintln!("Echo failed for update {}: {err}", update.update_id);
                 }
                 Ok(())
             }

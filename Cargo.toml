@@ -1,6 +1,6 @@
 [package]
 name = "tgbot-rs"
-version = "0.9.0"
+version = "0.9.1"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/maksimEgo/tgbot-rs"
@@ -17,9 +17,9 @@ mimalloc = ["dep:mimalloc"]
 simd = ["dep:simd-json"]
 hyper = ["dep:http-body","dep:hyper-util", "dep:http-body-util", "dep:http", "dep:hyper-rustls", "dep:rustls", "dep:tower", "tokio/time"]
 default = ["files", "polling", "webhook", "limits"]
-files = ["dep:tokio-util", "dep:mime_guess", "reqwest/multipart", "reqwest/stream", "tokio/fs", "tokio/io-util"]
+files = ["dep:futures-util", "dep:http-body-util", "tokio/time", "tokio/sync", "tokio/macros", "dep:tokio-util", "dep:mime_guess", "reqwest/multipart", "reqwest/stream", "tokio/fs", "tokio/io-util"]
 polling = ["tokio/time","dep:futures-util"]
-webhook = ["dep:axum", "dep:subtle", "tokio/sync"]
+webhook = ["dep:axum", "dep:subtle", "tokio/sync", "tokio/rt"]
 limits = ["tokio/sync", "tokio/time"]
 
 [dependencies]

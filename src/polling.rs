@@ -284,26 +284,38 @@ impl Poller {
                     }
                     return Ok(updates);
                 }
-                Err(Error::Api {
-                    code: 429,
-                    retry_after: Some(seconds),
-                    ..
-                }) if (0..=86400).contains(&seconds) => {
-                    tokio::time::sleep(Duration::from_secs(seconds.max(1) as u64)).await;
+                Err(err) => {
+                    let delay = retry_delay(&err, &mut backoff, Duration::ZERO).ok_or(err)?;
+                    tokio::time::sleep(delay).await;
                 }
-                Err(
-                    Error::Transport(_)
-                    | Error::Io(_)
-                    | Error::Http(500..=599)
-                    | Error::Api {
-                        code: 500..=599, ..
-                    },
-                ) => {
-                    tokio::time::sleep(Duration::from_secs(backoff)).await;
-                    backoff = (backoff * 2).min(30);
-                }
-                Err(e) => return Err(e),
             }
         }
+    }
+}
+
+/// Respect explicit flood waits. Apply exponential backoff only to transient failures.
+pub(crate) fn retry_delay(err: &Error, backoff: &mut u64, jitter: Duration) -> Option<Duration> {
+    match err {
+        Error::Api {
+            code: 429,
+            retry_after: Some(seconds),
+            ..
+        } if (0..=86400).contains(seconds) => Some(Duration::from_secs((*seconds).max(1) as u64)),
+        Error::Transport(_)
+        | Error::Io(_)
+        | Error::Http(429 | 500..=599)
+        | Error::Api {
+            code: 429,
+            retry_after: None,
+            ..
+        }
+        | Error::Api {
+            code: 500..=599, ..
+        } => {
+            let delay = Duration::from_secs(*backoff) + jitter;
+            *backoff = (*backoff * 2).min(30);
+            Some(delay)
+        }
+        _ => None,
     }
 }

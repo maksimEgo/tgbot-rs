@@ -34,7 +34,7 @@ async fn check(ctx: Context, channel: i64) -> Result<(), Error> {
         ) => true,
         Ok(ChatMember::ChatMemberRestricted(member)) => member.is_member,
         Ok(ChatMember::ChatMemberLeft(_) | ChatMember::ChatMemberBanned(_)) => false,
-        Err(_) => {
+        Ok(ChatMember::Unknown) | Err(_) => {
             ctx.answer_callback(Some("Не удалось проверить подписку. Попробуйте позже."))
                 .await?;
             return Ok(());
@@ -51,6 +51,10 @@ async fn check(ctx: Context, channel: i64) -> Result<(), Error> {
 
 pub fn subscription(bot: Bot, channel: i64) -> Router {
     bot.router()
+        .on_error(|id, err| async move {
+            eprintln!("Не удалось ответить на обновление {id}: {err}");
+            Ok(())
+        })
         .filter(|ctx| ctx.user().is_some_and(|u| !u.is_bot) && ctx.user_id() == ctx.chat_id())
         .on_command("start", start)
         .on_callback_data("check", move |ctx| check(ctx, channel))

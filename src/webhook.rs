@@ -54,6 +54,8 @@ impl Webhook {
     }
 
     /// Use UpdateView on the borrowed body, or persist it before acknowledging.
+    /// Once the body is accepted, disconnects leave the task and its slot active
+    /// until completion. Telegram may retry, so make side effects idempotent.
     pub fn raw_router<F, Fut>(self, handler: F) -> Router
     where
         F: Fn(Bytes) -> Fut + Send + Sync + 'static,
@@ -74,13 +76,18 @@ impl Webhook {
                     if !bool::from(config.secret.as_bytes().ct_eq(token.as_bytes())) {
                         return StatusCode::UNAUTHORIZED;
                     }
-                    let Ok(_permit) = config.slots.try_acquire() else {
+                    let Ok(permit) = config.slots.clone().try_acquire_owned() else {
                         return StatusCode::SERVICE_UNAVAILABLE;
                     };
                     let Ok(body) = to_bytes(request.into_body(), config.limit).await else {
                         return StatusCode::PAYLOAD_TOO_LARGE;
                     };
-                    handler(body).await
+                    tokio::spawn(async move {
+                        let _permit = permit;
+                        handler(body).await
+                    })
+                    .await
+                    .unwrap_or(StatusCode::INTERNAL_SERVER_ERROR)
                 }
             }),
         )

@@ -1,8 +1,12 @@
 //! Multipart requests and bounded streaming downloads.
 use crate::{Bot, Error, Request, transport};
+use http_body_util::BodyExt;
 use reqwest::multipart::{Form, Part};
-use std::path::Path;
+use std::{path::Path, sync::Arc};
 use tokio::io::{AsyncWrite, AsyncWriteExt};
+use tokio::{sync::Notify, time::timeout};
+
+const CHUNK: usize = 128 * 1024;
 
 /// A named multipart part. Reference it with InputFile::attach or attach://name.
 pub struct Upload {
@@ -11,9 +15,22 @@ pub struct Upload {
 }
 impl Upload {
     pub fn bytes(name: &str, filename: &str, bytes: Vec<u8>) -> Self {
+        let part = if bytes.len() <= CHUNK {
+            Part::bytes(bytes)
+        } else {
+            // Expose progress without copying large in-memory uploads.
+            let length = bytes.len() as u64;
+            let mut data = bytes::Bytes::from(bytes);
+            let chunks = std::iter::from_fn(move || {
+                (!data.is_empty())
+                    .then(|| Ok::<_, std::io::Error>(data.split_to(CHUNK.min(data.len()))))
+            });
+            let body = reqwest::Body::wrap_stream(futures_util::stream::iter(chunks));
+            Part::stream_with_length(body, length)
+        };
         Self {
             name: name.into(),
-            part: Part::bytes(bytes).file_name(filename.to_owned()),
+            part: part.file_name(filename.to_owned()),
         }
     }
     /// Opens the file asynchronously. The HTTP client streams its contents.
@@ -35,8 +52,7 @@ impl Upload {
         R: tokio::io::AsyncRead + Send + 'static,
     {
         // Amortize blocking pool handoffs on disk reads; small uploads use less space.
-        const CHUNK: u64 = 128 * 1024;
-        let capacity = length.unwrap_or(CHUNK).clamp(1, CHUNK) as usize;
+        let capacity = length.unwrap_or(CHUNK as u64).clamp(1, CHUNK as u64) as usize;
         let body = reqwest::Body::wrap_stream(tokio_util::io::ReaderStream::with_capacity(
             reader, capacity,
         ));
@@ -93,7 +109,31 @@ impl Bot {
             }
             form = form.text(field, text);
         }
-        let (status, bytes) = self.finish(self.post::<R>()?.multipart(form)).await?;
+        // Observe multipart frames after reqwest computes the boundary and length.
+        let mut request = self
+            .post::<R>()?
+            .multipart(form)
+            .build()
+            .map_err(transport)?;
+        let progress = Arc::new(Notify::new());
+        if let Some(body) = request.body_mut().take() {
+            let signal = progress.clone();
+            *request.body_mut() = Some(reqwest::Body::wrap(body.map_frame(move |frame| {
+                signal.notify_one();
+                frame
+            })));
+        }
+        let builder = reqwest::RequestBuilder::from_parts(self.pool.http.clone(), request);
+        let transfer = self.finish(builder, || progress.notify_one());
+        tokio::pin!(transfer);
+        let (status, bytes) = loop {
+            tokio::select! {
+                result = &mut transfer => break result?,
+                result = timeout(self.pool.file_idle, progress.notified()) => {
+                    result.map_err(std::io::Error::from)?;
+                }
+            }
+        };
         crate::decode(status, &bytes)
     }
 
@@ -145,13 +185,17 @@ impl Bot {
             return Err(Error::Invalid("relative Telegram file_path required"));
         }
         let (root, token) = self.base.rsplit_once("/bot").ok_or(Error::Endpoint)?;
-        let mut response = self
-            .pool
-            .http
-            .get(format!("{root}/file/bot{token}{path}"))
-            .send()
-            .await
-            .map_err(transport)?;
+        let idle = self.pool.file_idle;
+        let mut response = timeout(
+            idle,
+            self.pool
+                .http
+                .get(format!("{root}/file/bot{token}{path}"))
+                .send(),
+        )
+        .await
+        .map_err(std::io::Error::from)?
+        .map_err(transport)?;
         if !response.status().is_success() {
             return Err(Error::Http(response.status().as_u16()));
         }
@@ -164,7 +208,11 @@ impl Bot {
             return Err(Error::FileSize { expected, actual });
         }
         let mut written = 0;
-        while let Some(bytes) = response.chunk().await.map_err(transport)? {
+        while let Some(bytes) = timeout(idle, response.chunk())
+            .await
+            .map_err(std::io::Error::from)?
+            .map_err(transport)?
+        {
             if bytes.len() as u64 > limit - written {
                 return Err(Error::TooLarge);
             }

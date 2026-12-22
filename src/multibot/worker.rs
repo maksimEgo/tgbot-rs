@@ -208,41 +208,33 @@ async fn run(
                 if !updates.is_empty() {
                     status.send_modify(|s| s.state = State::Handling);
                     // Once admitted, finish the page even if the stop signal arrives.
-                    let mut prefix = None;
-                    let mut count = 0;
+                    // Persist each advance before polling more handlers. A panic or
+                    // forced stop later in the page cannot undo an earlier checkpoint.
+                    let checkpoint = store.as_ref();
                     let result = delivery
                         .router
                         .process_page(
                             updates,
                             |u| delivery.dispatch(u, status),
-                            |next| {
-                                if store.is_some() {
-                                    prefix = Some(next);
-                                    count += 1;
-                                } else {
-                                    poller.resume_at(Some(next));
-                                    status.send_modify(|s| {
-                                        s.offset = Some(next);
-                                        s.committed += 1;
-                                    });
+                            |_| Failure::Handler,
+                            |next, count| async move {
+                                if let Some(store) = checkpoint {
+                                    store
+                                        .save(id, next)
+                                        .await
+                                        .map_err(|_| Failure::OffsetSave)?;
                                 }
+                                status.send_modify(|s| {
+                                    s.offset = Some(next);
+                                    s.committed += count as u64;
+                                });
+                                Ok(())
                             },
                         )
                         .await;
-                    // A handler error still permits saving the earlier contiguous prefix.
-                    if let (Some(store), Some(next)) = (&store, prefix) {
-                        store
-                            .save(id, next)
-                            .await
-                            .map_err(|_| Failure::OffsetSave)?;
-                        poller.resume_at(Some(next));
-                        status.send_modify(|s| {
-                            s.offset = Some(next);
-                            s.committed += count;
-                        });
-                    }
+                    poller.resume_at(status.borrow().offset);
                     delivery.prune(poller.offset());
-                    result.map_err(|_| Failure::Handler)?;
+                    result?;
                     continue;
                 }
                 if !short && received == 0 {
@@ -252,27 +244,9 @@ async fn run(
             }
             Err(err) => {
                 let reason = failure(&err);
-                let delay = match err {
-                    Error::Api {
-                        code: 429,
-                        retry_after: Some(seconds),
-                        ..
-                    } if (0..=86400).contains(&seconds) => {
-                        Duration::from_secs(seconds.max(1) as u64)
-                    }
-                    Error::Transport(_)
-                    | Error::Io(_)
-                    | Error::Http(500..=599)
-                    | Error::Api {
-                        code: 500..=599, ..
-                    } => {
-                        let jitter = (id as u64).wrapping_mul(7919) % 501;
-                        let delay = Duration::from_secs(backoff) + Duration::from_millis(jitter);
-                        backoff = (backoff * 2).min(30);
-                        delay
-                    }
-                    _ => return Err(reason),
-                };
+                let jitter = Duration::from_millis((id as u64).wrapping_mul(7919) % 501);
+                let delay =
+                    crate::polling::retry_delay(&err, &mut backoff, jitter).ok_or(reason)?;
                 status.send_modify(|s| {
                     s.state = State::Backoff { reason, delay };
                     s.retries += 1;

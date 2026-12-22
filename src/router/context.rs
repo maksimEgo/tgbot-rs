@@ -1,6 +1,6 @@
 use crate::{
     Bot, Error, MaybeInaccessibleMessage,
-    methods::AnswerCallbackQuery,
+    methods::{AnswerCallbackQuery, SendMessage},
     types::{Message, Update, User},
 };
 
@@ -139,14 +139,23 @@ impl Context {
             args: args.trim_start(),
         })
     }
-    /// Send text to the event's chat.
+    /// Preserve the source message's topic and business connection when available.
     pub async fn reply(&self, text: impl Into<String>) -> Result<Message, Error> {
-        self.bot
-            .send_message(
-                self.chat_id().ok_or(Error::Invalid("event has no chat"))?,
-                text.into(),
-            )
-            .await
+        let chat = self.chat_id().ok_or(Error::Invalid("event has no chat"))?;
+        let mut req = SendMessage::new(text.into()).chat_id(chat);
+        let source = message(&self.update).or_else(|| {
+            match self.update.callback_query.as_ref()?.message.as_ref()? {
+                MaybeInaccessibleMessage::Message(m) => Some(m.as_ref()),
+                MaybeInaccessibleMessage::Inaccessible(_) => None,
+            }
+        });
+        if let Some(m) = source {
+            req.message_thread_id = m.message_thread_id;
+            req.business_connection_id
+                .clone_from(&m.business_connection_id);
+            req.direct_messages_topic_id = m.direct_messages_topic.as_ref().map(|t| t.topic_id);
+        }
+        self.bot.execute(req).await
     }
     /// Acknowledge a callback explicitly, optionally displaying a notification.
     pub async fn answer_callback(&self, text: Option<&str>) -> Result<bool, Error> {

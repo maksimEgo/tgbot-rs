@@ -16,12 +16,14 @@ async fn subscription_flow() {
             let request:Value=serde_json::from_slice(&body).unwrap();
             log.lock().unwrap().push((method.clone(),request.clone()));
             let result=match method.as_str(){
+                "sendMessage" if request["chat_id"]==8=>return json!({"ok":false,"error_code":403}).to_string(),
                 "sendMessage"=>json!({"message_id":1,"date":123,"chat":{"id":7,"type":"private"}}),
                 "getChatMember"=>{
                     let id=request["user_id"].as_i64().unwrap();
                     if id==9{return json!({"ok":false,"error_code":403}).to_string();}
                     json!({"status":if id==7{"member"}else{"left"},"user":{"id":id,"is_bot":false,"first_name":"A"}})
                 }
+                "answerCallbackQuery" if request["callback_query_id"]=="8"=>return json!({"ok":false,"error_code":400}).to_string(),
                 "answerCallbackQuery"=>json!(true),
                 _=>panic!("unexpected API call"),
             };
@@ -35,7 +37,7 @@ async fn subscription_flow() {
     let router = handlers::subscription(client.bot("42:test").unwrap(), -100123);
     let start = json!({"update_id":1,"message":{"message_id":1,"date":1,"chat":{"id":7,"type":"private"},"from":{"id":7,"is_bot":false,"first_name":"A"},"text":"/start"}});
     router
-        .dispatch(serde_json::from_value(start).unwrap())
+        .dispatch(serde_json::from_value(start.clone()).unwrap())
         .await
         .unwrap();
     for id in 7..=9 {
@@ -45,8 +47,15 @@ async fn subscription_flow() {
             .await
             .unwrap();
     }
+    let mut blocked = start;
+    blocked["message"]["from"]["id"] = json!(8);
+    blocked["message"]["chat"]["id"] = json!(8);
+    router
+        .dispatch(serde_json::from_value(blocked).unwrap())
+        .await
+        .unwrap();
     let calls = calls.lock().unwrap();
-    assert_eq!(calls.len(), 7);
+    assert_eq!(calls.len(), 8);
     assert_eq!(
         calls[0].1["reply_markup"]["inline_keyboard"][0][0]["callback_data"],
         "check"

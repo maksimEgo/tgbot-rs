@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.1
+
+- Generated tagged enums accept unrecognized tags as `Unknown`. Update exhaustive
+  matches. This variant cannot be serialized because it drops the original fields.
+- Add `Router::on_error` and keep polling examples running after failed replies.
+  Preserve topic and business connection IDs in `Context::reply`.
+- Save each advance of the successful update prefix in multibot. This can increase
+  storage writes to one per update.
+- Keep webhook handlers running after disconnects. Apply a configurable idle
+  timeout to file transfers.
+- Share flood waits after the final retry and back off when polling receives
+  HTTP or Telegram 429 without a retry interval.
+
 ## 0.9.0
 
 ### Offset storage and replay handling

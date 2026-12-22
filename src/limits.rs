@@ -107,16 +107,16 @@ impl LimitedBot {
                 retry_after: Some(delay),
                 ..
             }) = &result
-                && retries > 0
                 && *delay >= 0
-                && *delay as u64 <= self.policy.max_retry_after.as_secs()
             {
-                retries -= 1;
                 let mut state = self.schedule.lock().await;
                 state.next = state
                     .next
-                    .max(Instant::now() + Duration::from_secs(*delay as u64));
-                continue;
+                    .max(Instant::now() + Duration::from_secs((*delay as u64).min(86400)));
+                if retries > 0 && *delay as u64 <= self.policy.max_retry_after.as_secs() {
+                    retries -= 1;
+                    continue;
+                }
             }
             drop(permit);
             return result;
