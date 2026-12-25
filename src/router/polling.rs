@@ -1,5 +1,5 @@
 use super::{Router, order};
-use crate::{Error, methods::GetUpdates, polling::Poller, types::Update};
+use crate::{Error, incoming::Incoming, methods::GetUpdates, polling::Poller};
 use futures_util::{StreamExt, stream::FuturesUnordered};
 use std::collections::{HashMap, VecDeque};
 
@@ -23,12 +23,12 @@ impl Router {
     // At most one active handler per key. Waiting updates do not occupy worker slots.
     pub(crate) async fn dispatch_page(
         &self,
-        updates: Vec<Update>,
+        updates: Vec<Incoming>,
         offset: &mut Option<i64>,
     ) -> Result<usize, Error> {
         self.process_page(
             updates,
-            |u| self.dispatch(u),
+            |u| self.accept(u),
             std::convert::identity,
             |next, _| {
                 *offset = Some(next);
@@ -44,8 +44,8 @@ impl Router {
         F: Future<Output = Result<(), Error>>,
     >(
         &self,
-        updates: Vec<Update>,
-        dispatch: impl Fn(Update) -> F,
+        updates: Vec<Incoming>,
+        dispatch: impl Fn(Incoming) -> F,
         dispatch_error: impl Fn(Error) -> E,
         mut commit: impl FnMut(i64, usize) -> C,
     ) -> Result<usize, E> {
@@ -56,7 +56,7 @@ impl Router {
         if self.concurrency == 1 || count <= 1 {
             for u in updates {
                 let next = u
-                    .update_id
+                    .id()
                     .checked_add(1)
                     .ok_or_else(|| dispatch_error(Error::InvalidResponse))?;
                 dispatch(u).await.map_err(&dispatch_error)?;
@@ -67,7 +67,10 @@ impl Router {
         let mut queues = HashMap::new();
         let mut ready = VecDeque::new();
         for (index, update) in updates.into_iter().enumerate() {
-            let key = order::key(&update);
+            let key = match &update {
+                Incoming::Typed(update) => order::key(update),
+                Incoming::Raw(raw, _) => order::Key::Event(raw.update_id),
+            };
             queues
                 .entry(key)
                 .or_insert_with(|| {
@@ -86,10 +89,7 @@ impl Router {
                 let (index, update) = queues.get_mut(&key).unwrap().pop_front().unwrap();
                 let dispatch = &dispatch;
                 active.push(async move {
-                    let next = update
-                        .update_id
-                        .checked_add(1)
-                        .ok_or(Error::InvalidResponse)?;
+                    let next = update.id().checked_add(1).ok_or(Error::InvalidResponse)?;
                     dispatch(update).await?;
                     Ok::<_, Error>((key, index, next))
                 });

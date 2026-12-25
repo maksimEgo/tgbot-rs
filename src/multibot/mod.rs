@@ -76,6 +76,8 @@ pub struct Status {
     pub committed: u64,
     /// Repeated updates skipped before dispatch.
     pub duplicates: u64,
+    /// Updates that did not match the typed model. See Router::on_decode_error.
+    pub undecodable: u64,
     pub retries: u64,
     pub restarts: u64,
 }
@@ -202,6 +204,7 @@ impl MultiBotManager {
             offset: config.offset,
             committed: 0,
             duplicates: 0,
+            undecodable: 0,
             retries: 0,
             restarts: 0,
         });

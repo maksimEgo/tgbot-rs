@@ -77,6 +77,8 @@ fn valid_secret(s: &str) -> bool {
 }
 
 pub mod borrowed;
+mod incoming;
+pub use incoming::RawUpdate;
 #[cfg(feature = "multibot")]
 pub mod multibot;
 #[cfg(feature = "router")]

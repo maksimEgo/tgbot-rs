@@ -6,6 +6,11 @@ mod order;
 mod polling;
 
 use crate::{Bot, Error, types::Update};
+#[cfg(any(feature = "polling", feature = "webhook"))]
+use crate::{
+    RawUpdate,
+    incoming::{DecodeHook, Incoming},
+};
 pub use context::{Command, Context};
 use std::{collections::HashMap, pin::Pin, sync::Arc};
 use tokio::sync::Semaphore;
@@ -28,6 +33,8 @@ struct Routes {
     callbacks: HashMap<String, (usize, Action)>,
     fallback: Option<Action>,
     on_error: Option<ErrorHandler>,
+    #[cfg(any(feature = "polling", feature = "webhook"))]
+    undecodable: DecodeHook,
 }
 
 impl Routes {
@@ -252,6 +259,27 @@ impl Router {
         self
     }
 
+    /// Handle updates that do not match this version's typed model. They skip filters,
+    /// middleware and routes. Return Ok(()) to acknowledge or Err to propagate.
+    /// By default they are skipped, so one malformed event cannot block the queue.
+    #[cfg(any(feature = "polling", feature = "webhook"))]
+    pub fn on_decode_error<F, Fut>(mut self, hook: F) -> Self
+    where
+        F: Fn(RawUpdate, Error) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        Arc::make_mut(&mut self.routes).undecodable = DecodeHook::new(hook);
+        self
+    }
+
+    #[cfg(any(feature = "polling", feature = "webhook"))]
+    pub(crate) async fn accept(&self, incoming: Incoming) -> Result<(), Error> {
+        match incoming {
+            Incoming::Typed(update) => self.dispatch(update).await,
+            Incoming::Raw(raw, err) => self.routes.undecodable.handle(raw, err).await,
+        }
+    }
+
     /// Run one update, serialized in lock arrival order by chat, or by user
     /// if there is no chat. Unmatched updates are acknowledged by default.
     pub async fn dispatch(&self, update: Update) -> Result<(), Error> {
@@ -296,9 +324,9 @@ impl Router {
     /// Mount the router behind the standard webhook secret and request limits.
     #[cfg(feature = "webhook")]
     pub fn webhook(self, webhook: crate::webhook::Webhook) -> axum::Router {
-        webhook.router(move |update| {
+        webhook.incoming_router(move |update| {
             let router = self.clone();
-            async move { router.dispatch(update).await }
+            async move { router.accept(update).await }
         })
     }
 }
