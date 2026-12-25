@@ -8,7 +8,7 @@ use axum::{
     Router,
     body::{Bytes, to_bytes},
     extract::Request,
-    http::StatusCode,
+    http::{HeaderMap, StatusCode},
     routing::post,
 };
 use std::sync::Arc;
@@ -20,6 +20,12 @@ pub struct Webhook {
     limit: usize,
     slots: Arc<Semaphore>,
     undecodable: DecodeHook,
+}
+
+pub(crate) fn authorized(headers: &HeaderMap, secret: &str) -> bool {
+    headers
+        .get("x-telegram-bot-api-secret-token")
+        .is_some_and(|token| secret.as_bytes().ct_eq(token.as_bytes()).into())
 }
 
 impl Webhook {
@@ -106,11 +112,7 @@ impl Webhook {
                 let handler = handler.clone();
                 let config = shared.clone();
                 async move {
-                    let Some(token) = request.headers().get("x-telegram-bot-api-secret-token")
-                    else {
-                        return StatusCode::UNAUTHORIZED;
-                    };
-                    if !bool::from(config.secret.as_bytes().ct_eq(token.as_bytes())) {
+                    if !authorized(request.headers(), &config.secret) {
                         return StatusCode::UNAUTHORIZED;
                     }
                     let Ok(permit) = config.slots.clone().try_acquire_owned() else {

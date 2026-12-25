@@ -1,11 +1,7 @@
 use super::{Failure, OffsetStore, State, Status};
 use crate::{Bot, Error, incoming::Incoming, methods::GetUpdates, polling::Poller, router::Router};
 use futures_util::FutureExt;
-use std::{
-    panic::AssertUnwindSafe,
-    sync::Arc,
-    time::{Duration, SystemTime, UNIX_EPOCH},
-};
+use std::{panic::AssertUnwindSafe, sync::Arc, time::Duration};
 use tokio::{
     runtime::Handle,
     sync::{Semaphore, oneshot, watch},
@@ -44,11 +40,7 @@ impl Delivery {
         match &u {
             Incoming::Raw(..) => status.send_modify(|s| s.undecodable += 1),
             Incoming::Typed(update) => {
-                if let Some(sent) = crate::router::sent_at(update) {
-                    let now = SystemTime::now()
-                        .duration_since(UNIX_EPOCH)
-                        .unwrap_or_default();
-                    let lag = now.saturating_sub(Duration::from_secs(sent.max(0) as u64));
+                if let Some(lag) = super::lag(update) {
                     status.send_modify(|s| s.lag = Some(lag));
                 }
             }

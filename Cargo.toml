@@ -138,3 +138,7 @@ required-features = ["multibot"]
 name = "offsets"
 harness = false
 required-features = ["multibot"]
+
+[[example]]
+name = "webhooks"
+required-features = ["multibot", "webhook"]
