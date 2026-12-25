@@ -79,6 +79,8 @@ impl Bot {
         uploads: impl IntoIterator<Item = Upload>,
     ) -> Result<R::Output, Error> {
         req.validate()?;
+        #[cfg(feature = "limits")]
+        let chat = self.limiter.as_ref().and_then(|_| req.target_chat());
         let serde_json::Value::Object(fields) = serde_json::to_value(req)? else {
             return Err(Error::Invalid("expected object"));
         };
@@ -124,6 +126,11 @@ impl Bot {
             })));
         }
         let builder = reqwest::RequestBuilder::from_parts(self.pool.http.clone(), request);
+        #[cfg(feature = "limits")]
+        let _permit = match &self.limiter {
+            Some(limiter) => Some(limiter.permit(chat.as_ref()).await),
+            None => None,
+        };
         let transfer = self.finish(builder, || progress.notify_one());
         tokio::pin!(transfer);
         let (status, bytes) = loop {
@@ -134,7 +141,12 @@ impl Bot {
                 }
             }
         };
-        crate::decode(status, &bytes)
+        let result = crate::decode(status, &bytes);
+        #[cfg(feature = "limits")]
+        if let Some(limiter) = &self.limiter {
+            limiter.observe(&result).await;
+        }
+        result
     }
 
     /// Download a relative Telegram file_path. A failed write may leave a partial file.

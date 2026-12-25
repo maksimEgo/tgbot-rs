@@ -13184,6 +13184,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "sendMessage";
         type Output = Message;
     }
@@ -13275,6 +13278,9 @@ pub mod methods {
         }
     }
     impl Request for ForwardMessage {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "forwardMessage";
         type Output = Message;
     }
@@ -13336,6 +13342,9 @@ pub mod methods {
         }
     }
     impl Request for ForwardMessages {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "forwardMessages";
         type Output = Vec<MessageId>;
     }
@@ -13490,6 +13499,9 @@ pub mod methods {
         }
     }
     impl Request for CopyMessage {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "copyMessage";
         type Output = MessageId;
     }
@@ -13560,6 +13572,9 @@ pub mod methods {
         }
     }
     impl Request for CopyMessages {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "copyMessages";
         type Output = Vec<MessageId>;
     }
@@ -13751,6 +13766,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "sendPhoto";
         type Output = Message;
@@ -13946,6 +13964,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "sendLivePhoto";
         type Output = Message;
@@ -14157,6 +14178,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "sendAudio";
         type Output = Message;
     }
@@ -14348,6 +14372,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "sendDocument";
         type Output = Message;
@@ -14604,6 +14631,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "sendVideo";
         type Output = Message;
     }
@@ -14832,6 +14862,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "sendAnimation";
         type Output = Message;
     }
@@ -15015,6 +15048,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "sendVoice";
         type Output = Message;
     }
@@ -15188,6 +15224,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "sendVideoNote";
         type Output = Message;
@@ -15364,6 +15403,9 @@ pub mod methods {
         }
     }
     impl Request for SendWidget {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "sendWidget";
         type Output = Message;
     }
@@ -15494,6 +15536,9 @@ pub mod methods {
         }
     }
     impl Request for SendSharedWidget {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "sendSharedWidget";
         type Output = Message;
     }
@@ -15648,6 +15693,9 @@ pub mod methods {
         }
     }
     impl Request for SendPaidMedia {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "sendPaidMedia";
         type Output = Message;
     }
@@ -15747,6 +15795,9 @@ pub mod methods {
                 return Err(crate::Error::Invalid("album requires 2 to 10 items"));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
         }
         const NAME: &'static str = "sendMediaGroup";
         type Output = Vec<Message>;
@@ -15933,6 +15984,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "sendLocation";
         type Output = Message;
@@ -16126,6 +16180,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "sendVenue";
         type Output = Message;
     }
@@ -16293,6 +16350,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "sendContact";
         type Output = Message;
@@ -16598,6 +16658,9 @@ pub mod methods {
         }
     }
     impl Request for SendPoll {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "sendPoll";
         type Output = Message;
     }
@@ -16672,6 +16735,9 @@ pub mod methods {
         }
     }
     impl Request for SendChecklist {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "sendChecklist";
         type Output = Message;
     }
@@ -16793,6 +16859,9 @@ pub mod methods {
         }
     }
     impl Request for SendDice {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "sendDice";
         type Output = Message;
     }
@@ -16869,6 +16938,9 @@ pub mod methods {
         }
     }
     impl Request for SendMessageDraft {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.into())
+        }
         const NAME: &'static str = "sendMessageDraft";
         type Output = bool;
     }
@@ -19254,6 +19326,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "sendGift";
         type Output = bool;
     }
@@ -20565,6 +20640,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "editMessageText";
         type Output = MessageOrTrue;
     }
@@ -20659,6 +20737,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "editMessageCaption";
         type Output = MessageOrTrue;
     }
@@ -20732,6 +20813,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "editMessageMedia";
         type Output = MessageOrTrue;
@@ -20846,6 +20930,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "editMessageLiveLocation";
         type Output = MessageOrTrue;
     }
@@ -20950,6 +21037,9 @@ pub mod methods {
         }
     }
     impl Request for EditMessageChecklist {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "editMessageChecklist";
         type Output = Message;
     }
@@ -21011,6 +21101,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "editMessageWidgetData";
         type Output = bool;
@@ -21104,6 +21197,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "editMessageReplyMarkup";
         type Output = MessageOrTrue;
@@ -21733,6 +21829,9 @@ pub mod methods {
                 ));
             }
             Ok(())
+        }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
         }
         const NAME: &'static str = "sendSticker";
         type Output = Message;
@@ -22471,6 +22570,9 @@ pub mod methods {
         }
     }
     impl Request for SendInvoice {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "sendInvoice";
         type Output = Message;
     }
@@ -22960,6 +23062,9 @@ pub mod methods {
         }
     }
     impl Request for SendGame {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.clone())
+        }
         const NAME: &'static str = "sendGame";
         type Output = Message;
     }
@@ -23240,6 +23345,9 @@ pub mod methods {
             }
             Ok(())
         }
+        fn target_chat(&self) -> Option<ChatId> {
+            self.chat_id.clone()
+        }
         const NAME: &'static str = "sendRichMessage";
         type Output = Message;
     }
@@ -23292,6 +23400,9 @@ pub mod methods {
         }
     }
     impl Request for SendRichMessageDraft {
+        fn target_chat(&self) -> Option<ChatId> {
+            Some(self.chat_id.into())
+        }
         const NAME: &'static str = "sendRichMessageDraft";
         type Output = bool;
     }
