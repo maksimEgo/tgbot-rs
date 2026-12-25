@@ -1,13 +1,13 @@
-//! Durable router state: conversation steps.
+//! Durable router state: conversation steps and handled updates.
 //! One process must own a bot's updates. The router serializes them by chat.
 #[cfg(any(feature = "postgres", feature = "redis"))]
 mod database;
 mod memory;
 #[cfg(feature = "postgres")]
-pub use database::PostgresDialogs;
+pub use database::{PostgresDedup, PostgresDialogs};
 #[cfg(feature = "redis")]
-pub use database::RedisDialogs;
-pub use memory::MemoryDialogs;
+pub use database::{RedisDedup, RedisDialogs};
+pub use memory::{MemoryDedup, MemoryDialogs};
 
 use std::{io, pin::Pin};
 
@@ -27,4 +27,10 @@ pub trait DialogStore: Send + Sync + 'static {
     fn load(&self, key: DialogKey) -> StoreFuture<'_, Option<String>>;
     fn save(&self, key: DialogKey, state: String) -> StoreFuture<'_, ()>;
     fn remove(&self, key: DialogKey) -> StoreFuture<'_, ()>;
+}
+
+/// Successfully handled updates, keyed by bot and update ID.
+pub trait DedupStore: Send + Sync + 'static {
+    fn contains(&self, bot_id: i64, update_id: i64) -> StoreFuture<'_, bool>;
+    fn insert(&self, bot_id: i64, update_id: i64) -> StoreFuture<'_, ()>;
 }

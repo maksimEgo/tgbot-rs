@@ -8,7 +8,7 @@ mod polling;
 
 use crate::{
     Bot, Error,
-    storage::{DialogKey, DialogStore},
+    storage::{DedupStore, DialogKey, DialogStore},
     types::Update,
 };
 #[cfg(any(feature = "polling", feature = "webhook"))]
@@ -113,6 +113,7 @@ pub struct Router {
     bot: Bot,
     routes: Arc<Routes>,
     dialogs: Option<Arc<dyn DialogStore>>,
+    dedup: Option<Arc<dyn DedupStore>>,
     lanes: Arc<order::Lanes>,
     slots: Arc<Semaphore>,
     #[cfg(feature = "multibot")]
@@ -149,6 +150,7 @@ impl Router {
             bot,
             routes: Arc::default(),
             dialogs: None,
+            dedup: None,
             lanes: Arc::default(),
             slots: Arc::new(Semaphore::new(32)),
             #[cfg(feature = "multibot")]
@@ -281,6 +283,17 @@ impl Router {
                 }
             },
         )
+    }
+    /// Skip updates that were already handled, for example after a webhook timeout or a
+    /// crash before the offset was saved. An update is recorded once its handler or
+    /// `on_error` returns Ok. A repeated delivery to this process waits for the first one.
+    ///
+    /// A crash between a side effect and the record still causes a replay, so payments
+    /// need their own idempotency key. If the check fails, the error goes to `on_error`.
+    /// If recording fails, the update is acknowledged and may be handled again.
+    pub fn deduplicate(mut self, store: Arc<dyn DedupStore>) -> Self {
+        self.dedup = Some(store);
+        self
     }
     /// Keep conversation state per chat and user. The state is loaded once per update,
     /// before filters. Storage errors are passed to `on_error`.
@@ -472,9 +485,25 @@ impl Router {
             ),
             None => None,
         };
+        let id = update.update_id;
+        if let Some(store) = &self.dedup {
+            match store.contains(self.bot.id, id).await {
+                Ok(false) => {}
+                Ok(true) => {
+                    event!(
+                        debug,
+                        bot_id = self.bot.id,
+                        update_id = id,
+                        "duplicate skipped"
+                    );
+                    return Ok(());
+                }
+                Err(error) => return self.routes.failed(id, error.into()).await,
+            }
+        }
         let dialog = match self.dialog(&update).await {
             Ok(dialog) => dialog,
-            Err(error) => return self.routes.failed(update.update_id, error).await,
+            Err(error) => return self.routes.failed(id, error).await,
         };
         let ctx = Context {
             bot: self.bot.clone(),
@@ -486,7 +515,7 @@ impl Router {
             return Ok(());
         }
         #[cfg(feature = "tracing")]
-        let (id, started) = (ctx.update.update_id, std::time::Instant::now());
+        let started = std::time::Instant::now();
         let result = Routes::run(self.routes.clone(), ctx).await;
         event!(
             debug,
@@ -496,6 +525,12 @@ impl Router {
             elapsed = ?started.elapsed(),
             "update handled"
         );
+        if result.is_ok()
+            && let Some(store) = &self.dedup
+            && let Err(_error) = store.insert(self.bot.id, id).await
+        {
+            event!(warn, bot_id = self.bot.id, update_id = id, error = %_error, "deduplication record failed");
+        }
         result
     }
 

@@ -1,4 +1,4 @@
-use super::{DialogKey, DialogStore, StoreFuture};
+use super::{DedupStore, DialogKey, DialogStore, StoreFuture};
 use std::io;
 
 /// PostgreSQL conversations in the application's current schema. Use a separate
@@ -157,6 +157,130 @@ impl DialogStore for RedisDialogs {
         Box::pin(async move {
             redis::cmd("DEL")
                 .arg(self.key(key))
+                .query_async(&mut self.connection.clone())
+                .await
+                .map_err(io::Error::other)
+        })
+    }
+}
+
+/// Handled updates in PostgreSQL. Call `purge` periodically to bound the table.
+#[cfg(feature = "postgres")]
+pub struct PostgresDedup {
+    client: std::sync::Arc<tokio_postgres::Client>,
+    namespace: String,
+    contains: tokio_postgres::Statement,
+    insert: tokio_postgres::Statement,
+}
+#[cfg(feature = "postgres")]
+impl PostgresDedup {
+    /// Apply once before constructing the adapter. No DDL runs on startup.
+    pub const SCHEMA: &'static str = "CREATE TABLE IF NOT EXISTS tgbot_updates (
+        namespace TEXT NOT NULL, bot_id BIGINT NOT NULL, update_id BIGINT NOT NULL,
+        handled_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+        PRIMARY KEY (namespace,bot_id,update_id));
+        CREATE INDEX IF NOT EXISTS tgbot_updates_age ON tgbot_updates (namespace,handled_at)";
+    pub async fn new(
+        client: std::sync::Arc<tokio_postgres::Client>,
+        namespace: impl Into<String>,
+    ) -> Result<Self, tokio_postgres::Error> {
+        let contains = client
+            .prepare(
+                "SELECT EXISTS (SELECT 1 FROM tgbot_updates
+                WHERE namespace=$1 AND bot_id=$2 AND update_id=$3)",
+            )
+            .await?;
+        let insert = client
+            .prepare(
+                "INSERT INTO tgbot_updates (namespace,bot_id,update_id)
+                VALUES ($1,$2,$3) ON CONFLICT DO NOTHING",
+            )
+            .await?;
+        Ok(Self {
+            client,
+            namespace: namespace.into(),
+            contains,
+            insert,
+        })
+    }
+    /// Delete records older than `age` and return their number. Telegram keeps
+    /// undelivered updates for up to 24 hours, so use a longer period.
+    pub async fn purge(&self, age: std::time::Duration) -> io::Result<u64> {
+        self.client
+            .execute(
+                "DELETE FROM tgbot_updates
+                WHERE namespace=$1 AND handled_at < now() - make_interval(secs => $2)",
+                &[&self.namespace, &age.as_secs_f64()],
+            )
+            .await
+            .map_err(io::Error::other)
+    }
+}
+#[cfg(feature = "postgres")]
+impl DedupStore for PostgresDedup {
+    fn contains(&self, bot_id: i64, update_id: i64) -> StoreFuture<'_, bool> {
+        Box::pin(async move {
+            self.client
+                .query_one(&self.contains, &[&self.namespace, &bot_id, &update_id])
+                .await
+                .and_then(|row| row.try_get(0))
+                .map_err(io::Error::other)
+        })
+    }
+    fn insert(&self, bot_id: i64, update_id: i64) -> StoreFuture<'_, ()> {
+        Box::pin(async move {
+            self.client
+                .execute(&self.insert, &[&self.namespace, &bot_id, &update_id])
+                .await
+                .map_err(io::Error::other)?;
+            Ok(())
+        })
+    }
+}
+
+/// One expiring Redis key per handled update.
+#[cfg(feature = "redis")]
+pub struct RedisDedup {
+    connection: redis::aio::MultiplexedConnection,
+    prefix: String,
+    ttl: u64,
+}
+#[cfg(feature = "redis")]
+impl RedisDedup {
+    /// Telegram keeps undelivered updates for up to 24 hours, so use a longer TTL.
+    pub fn new(
+        connection: redis::aio::MultiplexedConnection,
+        prefix: impl Into<String>,
+        ttl: std::time::Duration,
+    ) -> Self {
+        Self {
+            connection,
+            prefix: prefix.into(),
+            ttl: ttl.as_secs().max(1),
+        }
+    }
+    fn key(&self, bot_id: i64, update_id: i64) -> String {
+        format!("{}:{bot_id}:{update_id}", self.prefix)
+    }
+}
+#[cfg(feature = "redis")]
+impl DedupStore for RedisDedup {
+    fn contains(&self, bot_id: i64, update_id: i64) -> StoreFuture<'_, bool> {
+        Box::pin(async move {
+            redis::cmd("EXISTS")
+                .arg(self.key(bot_id, update_id))
+                .query_async(&mut self.connection.clone())
+                .await
+                .map_err(io::Error::other)
+        })
+    }
+    fn insert(&self, bot_id: i64, update_id: i64) -> StoreFuture<'_, ()> {
+        Box::pin(async move {
+            redis::cmd("SET")
+                .arg(self.key(bot_id, update_id))
+                .arg(1)
+                .arg("EX")
+                .arg(self.ttl)
                 .query_async(&mut self.connection.clone())
                 .await
                 .map_err(io::Error::other)

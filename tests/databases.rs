@@ -122,3 +122,45 @@ async fn redis_dialogs() {
     let store = RedisDialogs::new(conn.clone(), "tgbot:ttl", Some(ttl));
     dialogs(store).await;
 }
+
+async fn dedup(store: &impl tgbot_rs::storage::DedupStore) {
+    assert!(!store.contains(1, 5).await.unwrap());
+    store.insert(1, 5).await.unwrap();
+    store.insert(1, 5).await.unwrap();
+    assert!(store.contains(1, 5).await.unwrap());
+    assert!(!store.contains(2, 5).await.unwrap());
+}
+#[cfg(feature = "postgres")]
+#[tokio::test]
+#[ignore = "requires disposable PostgreSQL"]
+async fn postgres_dedup() {
+    use std::time::Duration;
+    use tgbot_rs::storage::PostgresDedup;
+    let client = postgres().await;
+    client.batch_execute(PostgresDedup::SCHEMA).await.unwrap();
+    let store = PostgresDedup::new(client, "test").await.unwrap();
+    store.purge(Duration::ZERO).await.unwrap();
+    dedup(&store).await;
+    assert_eq!(store.purge(Duration::from_secs(60)).await.unwrap(), 0);
+    assert_eq!(store.purge(Duration::ZERO).await.unwrap(), 1);
+}
+#[cfg(feature = "redis")]
+#[tokio::test]
+#[ignore = "requires disposable Redis"]
+async fn redis_dedup() {
+    use tgbot_rs::storage::RedisDedup;
+    let mut conn = redis_connection().await;
+    let _: () = redis::cmd("DEL")
+        .arg("tgbot:seen:1:5")
+        .query_async(&mut conn)
+        .await
+        .unwrap();
+    let ttl = std::time::Duration::from_secs(60);
+    dedup(&RedisDedup::new(conn.clone(), "tgbot:seen", ttl)).await;
+    let left: i64 = redis::cmd("TTL")
+        .arg("tgbot:seen:1:5")
+        .query_async(&mut conn)
+        .await
+        .unwrap();
+    assert!((1..=60).contains(&left));
+}
