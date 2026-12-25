@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/src" "$tmp/tests" "$tmp/tools" "$tmp/schema"
 cp tools/generate.py "$tmp/tools/"
-cp schema/api.json "$tmp/schema/"
+cp schema/api.json schema/docs.json "$tmp/schema/"
 python3 "$tmp/tools/generate.py"
 for path in src/generated.rs tests/contracts.rs tests/types.rs; do
     rustfmt --edition 2024 "$tmp/$path"

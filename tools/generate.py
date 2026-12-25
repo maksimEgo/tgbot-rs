@@ -1,9 +1,11 @@
 """Generate Rust from the checked-in Bot API snapshot."""
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 api = json.loads((ROOT / 'schema/api.json').read_text())
+docs = json.loads((ROOT / 'schema/docs.json').read_text())
 types = api['types']
 primitives = {'Integer': 'i64', 'Float': 'f64', 'Boolean': 'bool', 'True': 'bool',
               'Integer or String': 'ChatId', 'String': 'String', 'InputFile or String': 'InputFile'}
@@ -48,6 +50,18 @@ assert outputs.keys() <= api['methods'].keys()
 for method, spec in api['methods'].items():
     if method not in outputs and not spec.get('returns_true'):
         raise ValueError(f'Review return type of {method}')
+
+
+def doc(text):
+    """One rustdoc line. Escape prose and make bare links explicit."""
+    def escape(match):
+        url, special = match.groups()
+        if url:
+            return f'`{url}`' if '<' in url else f'<{url}>'
+        return '\\' + special
+    # Underscores inside words are literal in CommonMark.
+    pattern = r'(https?://[^\s,)»”]*[^\s,)»”.:;])|([\\\[\]<>*`#|~]|\b_|_\b)'
+    return '/// ' + re.sub(pattern, escape, text)
 
 
 def rust_type(t):
@@ -107,7 +121,7 @@ def union(name, variants):
         yield '}}}'
 
 
-def model(name, spec, method):
+def model(name, spec, method, notes):
     if 'variants' in spec:
         yield from union(name, spec['variants'])
         return
@@ -141,6 +155,8 @@ def model(name, spec, method):
             yield '#[serde(skip_serializing_if = "Option::is_none")]'
         if field in ('type', 'ref', 'match', 'move', 'box', 'self', 'loop', 'async'):
             field = 'r#' + field
+        if field.removeprefix('r#') in notes:
+            yield doc(notes[field.removeprefix('r#')])
         rust = rust_type(ty)
         # Most Telegram events populate exactly one branch. Keep uncommon payloads
         # off the stack and leave the frequently used message sender inline.
@@ -252,8 +268,12 @@ def generate():
             yield from union('RichMedia',['InputMediaAnimation','InputMediaAudio','InputMediaDocument','InputMediaPhoto','InputMediaVideo','InputMediaVoiceNote'])
         for name, spec in api[group].items():
             ident = name[0].upper() + name[1:]
+            notes = docs[group].get(name, {})
+            if notes.get(''):
+                yield doc(notes[''])
+                yield '///'
             yield f'/// <https://core.telegram.org/bots/api#{name.lower()}>'
-            yield from model(ident, spec, method)
+            yield from model(ident, spec, method, notes)
             if method or (not spec.get('variants') and ident.startswith(
                     ('Input', 'Inline', 'Reply', 'Keyboard', 'LabeledPrice', 'BotCommand',
                      'ChatPermissions', 'MenuButton', 'LinkPreviewOptions', 'ShippingOption',

@@ -322,535 +322,821 @@ pub mod types {
             }
         }
     }
+    /// This object represents an incoming update.At most one of the optional fields can be present in any given update.
+    ///
     /// <https://core.telegram.org/bots/api#update>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Update {
+        /// The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using webhooks, since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then the identifier of the next update will be chosen randomly instead of sequentially.
         pub update_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New incoming message of any kind - text, photo, sticker, etc.
         pub message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New version of a message that is known to the bot and was edited. This update may at times be triggered by changes to message fields that are either unavailable or not actively used by your bot.
         pub edited_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New incoming channel post of any kind - text, photo, sticker, etc.
         pub channel_post: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New version of a channel post that is known to the bot and was edited. This update may at times be triggered by changes to message fields that are either unavailable or not actively used by your bot.
         pub edited_channel_post: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The bot was connected to or disconnected from a business account, or a user edited an existing connection with the bot
         pub business_connection: Option<Box<BusinessConnection>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New message from a connected business account
         pub business_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New version of a message from a connected business account
         pub edited_business_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Messages were deleted from a connected business account
         pub deleted_business_messages: Option<Box<BusinessMessagesDeleted>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New guest message. The bot can use the field Message.guest_query_id and the method answerGuestQuery to send a message in response.
         pub guest_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A reaction to a message was changed by a user. The bot must be an administrator in the chat and must explicitly specify "message_reaction" in the list of allowed_updates to receive these updates. The update isn't received for reactions set by bots.
         pub message_reaction: Option<Box<MessageReactionUpdated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify "message_reaction_count" in the list of allowed_updates to receive these updates. The updates are grouped and can be sent with a delay of up to a few minutes.
         pub message_reaction_count: Option<Box<MessageReactionCountUpdated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New incoming inline query
         pub inline_query: Option<Box<InlineQuery>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot. The updates can also be enabled using the parameter inline_feedback_share_denominator of the method setMySettings.
         pub chosen_inline_result: Option<Box<ChosenInlineResult>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New incoming callback query
         pub callback_query: Option<Box<CallbackQuery>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New incoming query from a widget in a message sent by the bot or via the bot
         pub widget_query: Option<Box<WidgetQuery>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New incoming query from a forwarded message with a shared widget
         pub shared_widget_query: Option<Box<SharedWidgetQuery>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New incoming shipping query. Only for invoices with flexible price.
         pub shipping_query: Option<Box<ShippingQuery>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New incoming pre-checkout query. Contains full information about checkout.
         pub pre_checkout_query: Option<Box<PreCheckoutQuery>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A user purchased paid media with a non-empty payload sent by the bot in a non-channel chat
         pub purchased_paid_media: Option<Box<PaidMediaPurchased>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New poll state. Bots receive only updates about manually stopped polls and polls which are sent by the bot.
         pub poll: Option<Box<Poll>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A user changed their answer in a non-anonymous poll. Bots receive new votes only in polls that were sent by the bot itself.
         pub poll_answer: Option<Box<PollAnswer>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The bot's chat member status was updated in a chat. For private chats, this update is received only when the bot is blocked or unblocked by the user.
         pub my_chat_member: Option<Box<ChatMemberUpdated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A chat member's status was updated in a chat. The bot must be an administrator in the chat and must explicitly specify "chat_member" in the list of allowed_updates to receive these updates.
         pub chat_member: Option<Box<ChatMemberUpdated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A request to join the chat has been sent. The bot must have the can_invite_users administrator right in the chat to receive these updates.
         pub chat_join_request: Option<Box<ChatJoinRequest>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A chat boost was added or changed. The bot must be an administrator in the chat to receive these updates.
         pub chat_boost: Option<Box<ChatBoostUpdated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A boost was removed from a chat. The bot must be an administrator in the chat to receive these updates.
         pub removed_chat_boost: Option<Box<ChatBoostRemoved>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed
         pub managed_bot: Option<Box<ManagedBotUpdated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User payment subscription has changed
         pub subscription: Option<Box<BotSubscriptionUpdated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A user asked the bot to stop the generation of a message
         pub stopped_message_generation: Option<Box<MessageGenerationStopped>>,
     }
+    /// Describes the current status of a webhook.
+    ///
     /// <https://core.telegram.org/bots/api#webhookinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WebhookInfo {
+        /// Webhook URL, may be empty if webhook is not set up
         pub url: String,
+        /// True, if a custom certificate was provided for webhook certificate checks
         pub has_custom_certificate: bool,
+        /// Number of updates awaiting delivery
         pub pending_update_count: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Currently used webhook IP address
         pub ip_address: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unix time for the most recent error that happened when trying to deliver an update via webhook
         pub last_error_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Error message in human-readable format for the most recent error that happened when trying to deliver an update via webhook
         pub last_error_message: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unix time of the most recent error that happened when trying to synchronize available updates with Telegram datacenters
         pub last_synchronization_error_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery
         pub max_connections: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A list of update types the bot is subscribed to. Defaults to all update types except chat_member, message_reaction, and message_reaction_count.
         pub allowed_updates: Option<Vec<String>>,
     }
+    /// This object contains full information about the bot itself.
+    ///
     /// <https://core.telegram.org/bots/api#botfullinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotFullInfo {
+        /// Unique identifier for this bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
         pub id: i64,
+        /// Always True
         pub is_bot: bool,
+        /// Bot's first name
         pub first_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Bot's username
         pub username: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If non-empty, the list of all active usernames of the bot
         pub active_usernames: Option<Vec<String>>,
+        /// True, if the bot can be added to groups
         pub can_join_groups: bool,
+        /// True, if privacy mode is disabled for the bot
         pub can_read_all_group_messages: bool,
+        /// True, if the bot supports guest queries from chats it is not a member of
         pub supports_guest_queries: bool,
+        /// True, if the bot supports inline queries
         pub supports_inline_queries: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Placeholder for inline queries, which is shown in the input field after the bot's username; omitted if the default placeholder is used
         pub inline_query_placeholder: Option<String>,
+        /// True, if the bot requests the location of the user with every inline query
         pub needs_inline_query_location: bool,
+        /// True, if the bot can be connected to a user account to manage it
         pub can_connect_to_business: bool,
+        /// True, if the bot has a main Web App
         pub has_main_web_app: bool,
+        /// True, if the bot has forum topic mode enabled in private chats
         pub has_topics_enabled: bool,
+        /// True, if the bot allows users to create and delete topics in private chats
         pub allows_users_to_create_topics: bool,
+        /// True, if topics in private chats with the bot are shown in a sidebar
         pub has_topic_sidebar: bool,
+        /// True, if other bots can be created to be controlled by the bot
         pub can_manage_bots: bool,
+        /// True, if the bot supports join request queries and can be assigned to process them
         pub supports_join_request_queries: bool,
     }
+    /// This object represents a Telegram user or bot.
+    ///
     /// <https://core.telegram.org/bots/api#user>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct User {
+        /// Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
         pub id: i64,
+        /// True, if this user is a bot
         pub is_bot: bool,
+        /// User's or bot's first name
         pub first_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User's or bot's last name
         pub last_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User's or bot's username
         pub username: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. IETF language tag of the user's language
         pub language_code: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if this user is a Telegram Premium user
         pub is_premium: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if this user added the bot to the attachment menu
         pub added_to_attachment_menu: Option<bool>,
     }
+    /// This object represents a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chat>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Chat {
+        /// Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
         pub id: i64,
+        /// Type of the chat, can be either “private”, “group”, “supergroup” or “channel”
         pub r#type: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title, for supergroups, channels and group chats
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Username, for private chats, supergroups and channels if available
         pub username: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. First name of the other party in a private chat
         pub first_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Last name of the other party in a private chat
         pub last_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the supergroup chat is a forum (has topics enabled)
         pub is_forum: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the chat is the direct messages chat of a channel
         pub is_direct_messages: Option<bool>,
     }
+    /// This object contains full information about a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatfullinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatFullInfo {
+        /// Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
         pub id: i64,
+        /// Type of the chat, can be either “private”, “group”, “supergroup” or “channel”
         pub r#type: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title, for supergroups, channels and group chats
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Username, for private chats, supergroups and channels if available
         pub username: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. First name of the other party in a private chat
         pub first_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Last name of the other party in a private chat
         pub last_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the supergroup chat is a forum (has topics enabled)
         pub is_forum: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the chat is the direct messages chat of a channel
         pub is_direct_messages: Option<bool>,
+        /// Identifier of the accent color for the chat name and backgrounds of the chat photo, reply header, and link preview. See accent colors for more details.
         pub accent_color_id: i64,
+        /// The maximum number of reactions that can be set on a message in the chat
         pub max_reaction_count: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Chat photo
         pub photo: Option<ChatPhoto>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If non-empty, the list of all active chat usernames; for private chats, supergroups and channels
         pub active_usernames: Option<Vec<String>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For private chats, the date of birth of the user
         pub birthdate: Option<Birthdate>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For private chats with business accounts, the intro of the business
         pub business_intro: Option<BusinessIntro>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For private chats with business accounts, the location of the business
         pub business_location: Option<BusinessLocation>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For private chats with business accounts, the opening hours of the business
         pub business_opening_hours: Option<BusinessOpeningHours>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For private chats, the personal channel of the user
         pub personal_chat: Option<Chat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the corresponding channel chat; for direct messages chats only
         pub parent_chat: Option<Chat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of available reactions allowed in the chat. If omitted, then all emoji reactions are allowed.
         pub available_reactions: Option<Vec<ReactionType>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Custom emoji identifier of the emoji chosen by the chat for the reply header and link preview background
         pub background_custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the accent color for the chat's profile background. See profile accent colors for more details.
         pub profile_accent_color_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Custom emoji identifier of the emoji chosen by the chat for its profile background
         pub profile_background_custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Custom emoji identifier of the emoji status of the chat or the other party in a private chat
         pub emoji_status_custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Expiration date of the emoji status of the chat or the other party in a private chat, in Unix time, if any
         pub emoji_status_expiration_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Bio of the other party in a private chat
         pub bio: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the privacy settings of the other party in the private chat allow using tg://user?id=\<user_id\> links only in chats with the user
         pub has_private_forwards: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the privacy settings of the other party restrict sending voice and video note messages in the private chat
         pub has_restricted_voice_and_video_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if users need to join the supergroup before they can send messages
         pub join_to_send_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if all users directly joining the supergroup without using an invite link need to be approved by supergroup administrators
         pub join_by_request: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Description, for groups, supergroups and channel chats
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Primary invite link, for groups, supergroups and channel chats
         pub invite_link: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The most recent pinned message (by sending date)
         pub pinned_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Default chat member permissions, for groups and supergroups
         pub permissions: Option<ChatPermissions>,
+        /// Information about types of gifts that are accepted by the chat or by the corresponding user for private chats
         pub accepted_gift_types: AcceptedGiftTypes,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if paid media messages can be sent or forwarded to the channel chat. The field is available only for channel chats.
         pub can_send_paid_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For supergroups, the minimum allowed delay between consecutive messages sent by each unprivileged user; in seconds
         pub slow_mode_delay: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For supergroups, the minimum number of boosts that a non-administrator user needs to add in order to ignore slow mode and chat permissions
         pub unrestrict_boost_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The time after which all messages sent to the chat will be automatically deleted; in seconds
         pub message_auto_delete_time: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if aggressive anti-spam checks are enabled in the supergroup. The field is only available to chat administrators.
         pub has_aggressive_anti_spam_enabled: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if non-administrators can only get the list of bots and administrators in the chat
         pub has_hidden_members: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if messages from the chat can't be forwarded to other chats
         pub has_protected_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if new chat members will have access to old messages; available only to chat administrators
         pub has_visible_history: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For supergroups, name of the group sticker set
         pub sticker_set_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can change the group sticker set
         pub can_set_sticker_set: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For supergroups, the name of the group's custom emoji sticker set. Custom emoji from this set can be used by all users and bots in the group.
         pub custom_emoji_sticker_set_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
         pub linked_chat_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For supergroups, the location to which the supergroup is connected
         pub location: Option<ChatLocation>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For private chats, the rating of the user if any
         pub rating: Option<UserRating>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For private chats, the first audio added to the profile of the user
         pub first_profile_audio: Option<Audio>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The color scheme based on a unique gift that must be used for the chat's name, message replies and link previews
         pub unique_gift_colors: Option<UniqueGiftColors>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of Telegram Stars a general user has to pay to send a message to the chat
         pub paid_message_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The bot that processes join request queries in the chat. The field is only available to chat administrators.
         pub guard_bot: Option<User>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The Community to which the chat belongs
         pub community: Option<Community>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For private chats, the TON wallet card of the user, which is shown on their profile page
         pub ton_wallet_card: Option<TonWalletCard>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For private chats, supergroups and channels, the theme of the screen for sharing a link to the user or the chat; omitted if the default theme is used
         pub share_theme: Option<ChatShareTheme>,
     }
+    /// This object represents a message.
+    ///
     /// <https://core.telegram.org/bots/api#message>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Message {
+        /// Unique message identifier inside this chat; 0 for ephemeral messages. In specific instances (e.g., a message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of a message thread or forum topic to which the message belongs; for supergroups and private chats only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the direct messages chat topic that contains the message
         pub direct_messages_topic: Option<Box<DirectMessagesTopic>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Sender of the message; may be empty for messages sent to channels. For backward compatibility, if the message was sent on behalf of a chat, the field contains a fake sender user in non-channel chats.
         pub from: Option<User>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Sender of the message when sent on behalf of a chat. For example, the supergroup itself for messages sent by its anonymous administrators or a linked channel for messages automatically forwarded to the channel's discussion group. For backward compatibility, if the message was sent on behalf of a chat, the field from contains a fake sender user in non-channel chats.
         pub sender_chat: Option<Box<Chat>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If the sender of the message boosted the chat, the number of boosts added by the user
         pub sender_boost_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The bot that actually sent the message on behalf of the business account. Available only for outgoing messages sent on behalf of the connected business account.
         pub sender_business_bot: Option<Box<User>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Tag or custom title of the sender of the message; for supergroups only
         pub sender_tag: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For ephemeral messages, the user who received the message
         pub receiver_user: Option<Box<User>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For ephemeral messages, identifier of the ephemeral message inside this chat. The identifier may be reused for another ephemeral message after the message is deleted or expires.
         pub ephemeral_message_id: Option<i64>,
+        /// Date the message was sent in Unix time. It is always a positive number, representing a valid date.
         pub date: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The unique identifier for the guest query. Use this identifier with the method answerGuestQuery to send a response message. If non-empty, the message belongs to the chat where the guest bot was summoned, which may not coincide with other existing bot chats sharing the same identifier.
         pub guest_query_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the business connection from which the message was received. If non-empty, the message belongs to a chat of the corresponding business account that is independent from any potential bot chat which might share the same identifier.
         pub business_connection_id: Option<String>,
+        /// Chat the message belongs to
         pub chat: Chat,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the original message for forwarded messages
         pub forward_origin: Option<MessageOrigin>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the message is sent to a topic in a forum supergroup or a private chat with the bot
         pub is_topic_message: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the message is a channel post that was automatically forwarded to the connected discussion group
         pub is_automatic_forward: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For replies in the same chat and message thread, the original message. Note that the Message object in this field will not contain further reply_to_message fields even if it itself is a reply. If the message is a reply to an ephemeral message, then this field may be omitted.
         pub reply_to_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the message that is being replied to, which may come from another chat or forum topic
         pub external_reply: Option<Box<ExternalReplyInfo>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For replies that quote part of the original message, the quoted part of the message
         pub quote: Option<Box<TextQuote>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For replies to a story, the original story
         pub reply_to_story: Option<Box<Story>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the specific checklist task that is being replied to
         pub reply_to_checklist_task_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Persistent identifier of the specific poll option that is being replied to
         pub reply_to_poll_option_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Bot through which the message was sent
         pub via_bot: Option<Box<User>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For a message sent by a guest bot, this is the user whose original message triggered the bot's response
         pub guest_bot_caller_user: Option<Box<User>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For a message sent by a guest bot, this is the chat whose original message triggered the bot's response
         pub guest_bot_caller_chat: Option<Box<Chat>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Date the message was last edited in Unix time
         pub edit_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the message can't be forwarded
         pub has_protected_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the message was sent by an implicit action, for example, as an away or a greeting business message, or as a scheduled message
         pub is_from_offline: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the message is a paid post. Note that such posts must not be deleted for 24 hours to receive the payment and can't be edited.
         pub is_paid_post: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The unique identifier inside this chat of a media message group this message belongs to
         pub media_group_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Signature of the post author for messages in channels, or the custom title of an anonymous group administrator
         pub author_signature: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of Telegram Stars that were paid by the sender of the message to send it
         pub paid_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For text messages, the actual UTF-8 text of the message
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For text messages, special entities like usernames, URLs, bot commands, etc. that appear in the text
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Options used for link preview generation for the message, if it is a text message and link preview options were changed
         pub link_preview_options: Option<Box<LinkPreviewOptions>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about suggested post parameters if the message is a suggested post in a channel direct messages chat. If the message is an approved or declined suggested post, then it can't be edited.
         pub suggested_post_info: Option<Box<SuggestedPostInfo>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the message effect added to the message
         pub effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a rich formatted message
         pub rich_message: Option<Box<RichMessage>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is an animation, information about the animation. For backward compatibility, when this field is set, the document field will also be set.
         pub animation: Option<Box<Animation>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is an audio file, information about the file
         pub audio: Option<Box<Audio>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a general file, information about the file
         pub document: Option<Box<Document>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a live photo, information about the live photo. For backward compatibility, when this field is set, the photo field will also be set.
         pub live_photo: Option<Box<LivePhoto>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message contains paid media; information about the paid media
         pub paid_media: Option<Box<PaidMediaInfo>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a photo, available sizes of the photo
         pub photo: Option<Vec<PhotoSize>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a sticker, information about the sticker
         pub sticker: Option<Box<Sticker>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a forwarded story
         pub story: Option<Box<Story>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a video, information about the video
         pub video: Option<Box<Video>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a video note, information about the video message
         pub video_note: Option<Box<VideoNote>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a voice message, information about the file
         pub voice: Option<Box<Voice>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is an HTML widget, information about the widget
         pub widget: Option<Box<Widget>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or widget
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For messages with a caption, special entities like usernames, URLs, bot commands, etc. that appear in the caption
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the caption must be shown above the message media or the widget
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the message media is covered by a spoiler animation
         pub has_media_spoiler: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a checklist
         pub checklist: Option<Box<Checklist>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a shared contact, information about the contact
         pub contact: Option<Box<Contact>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a dice with random value
         pub dice: Option<Box<Dice>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a game, information about the game. More about games »
         pub game: Option<Box<Game>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a native poll, information about the poll
         pub poll: Option<Box<Poll>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a venue, information about the venue. For backward compatibility, when this field is set, the location field will also be set.
         pub venue: Option<Box<Venue>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a shared location, information about the location
         pub location: Option<Box<Location>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New members that were added to the group or supergroup and information about them (the bot itself may be one of these members)
         pub new_chat_members: Option<Vec<User>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A member was removed from the group, information about them (this member may be the bot itself)
         pub left_chat_member: Option<Box<User>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: chat owner has left
         pub chat_owner_left: Option<Box<ChatOwnerLeft>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: chat owner has changed
         pub chat_owner_changed: Option<Box<ChatOwnerChanged>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A chat title was changed to this value
         pub new_chat_title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A chat photo was changed to this value
         pub new_chat_photo: Option<Vec<PhotoSize>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the chat photo was deleted
         pub delete_chat_photo: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the group has been created
         pub group_chat_created: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a supergroup when it is created. It can only be found in reply_to_message if someone replies to the very first message in a directly created supergroup.
         pub supergroup_chat_created: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the channel has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a channel when it is created. It can only be found in reply_to_message if someone replies to the very first message in a channel.
         pub channel_chat_created: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: auto-delete timer settings changed in the chat
         pub message_auto_delete_timer_changed: Option<Box<MessageAutoDeleteTimerChanged>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
         pub migrate_to_chat_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
         pub migrate_from_chat_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Specified message was pinned. Note that the Message object in this field will not contain further reply_to_message fields even if it itself is a reply.
         pub pinned_message: Option<MaybeInaccessibleMessage>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is an invoice for a payment, information about the invoice. More about payments »
         pub invoice: Option<Box<Invoice>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a service message about a successful payment, information about the payment. More about payments »
         pub successful_payment: Option<Box<SuccessfulPayment>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a service message about a refunded payment, information about the payment. More about payments »
         pub refunded_payment: Option<Box<RefundedPayment>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: users were shared with the bot
         pub users_shared: Option<Box<UsersShared>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: a chat was shared with the bot
         pub chat_shared: Option<Box<ChatShared>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: a regular gift was sent or received
         pub gift: Option<Box<GiftInfo>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: a unique gift was sent or received
         pub unique_gift: Option<Box<UniqueGiftInfo>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: upgrade of a gift was purchased after the gift was sent
         pub gift_upgrade_sent: Option<Box<GiftInfo>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The domain name of the website on which the user has logged in. More about Telegram Login »
         pub connected_website: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or the user was invited to the private chat with the bot by the owner of the bot
         pub write_access_allowed: Option<Box<WriteAccessAllowed>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Telegram Passport data
         pub passport_data: Option<Box<PassportData>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: a user in the chat triggered another user's proximity alert while sharing Live Location
         pub proximity_alert_triggered: Option<Box<ProximityAlertTriggered>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: user boosted the chat
         pub boost_added: Option<Box<ChatBoostAdded>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: chat background set
         pub chat_background_set: Option<Box<ChatBackground>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: some tasks in a checklist were marked as done or not done
         pub checklist_tasks_done: Option<Box<ChecklistTasksDone>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: tasks were added to a checklist
         pub checklist_tasks_added: Option<Box<ChecklistTasksAdded>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: chat or bot added to a Community
         pub community_chat_added: Option<Box<CommunityChatAdded>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: chat was joined by a user from a Community
         pub community_chat_joined: Option<Box<CommunityChatJoined>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: chat or bot removed from a Community
         pub community_chat_removed: Option<CommunityChatRemoved>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the price for paid messages in the corresponding direct messages chat of a channel has changed
         pub direct_message_price_changed: Option<Box<DirectMessagePriceChanged>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: forum topic created
         pub forum_topic_created: Option<Box<ForumTopicCreated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: forum topic edited
         pub forum_topic_edited: Option<Box<ForumTopicEdited>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: forum topic closed
         pub forum_topic_closed: Option<ForumTopicClosed>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: forum topic reopened
         pub forum_topic_reopened: Option<ForumTopicReopened>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the 'General' forum topic hidden
         pub general_forum_topic_hidden: Option<GeneralForumTopicHidden>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the 'General' forum topic unhidden
         pub general_forum_topic_unhidden: Option<GeneralForumTopicUnhidden>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: a scheduled giveaway was created
         pub giveaway_created: Option<Box<GiveawayCreated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The message is a scheduled giveaway message
         pub giveaway: Option<Box<Giveaway>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A giveaway with public winners was completed
         pub giveaway_winners: Option<Box<GiveawayWinners>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: a giveaway without public winners was completed
         pub giveaway_completed: Option<Box<GiveawayCompleted>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: user created a bot that will be managed by the current bot
         pub managed_bot_created: Option<Box<ManagedBotCreated>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the price for paid messages has changed in the chat
         pub paid_message_price_changed: Option<Box<PaidMessagePriceChanged>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars
         pub paid_messages_waived: Option<PaidMessagesWaived>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: answer option was added to a poll
         pub poll_option_added: Option<Box<PollOptionAdded>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: answer option was deleted from a poll
         pub poll_option_deleted: Option<Box<PollOptionDeleted>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: a suggested post was approved
         pub suggested_post_approved: Option<Box<SuggestedPostApproved>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: approval of a suggested post has failed
         pub suggested_post_approval_failed: Option<Box<SuggestedPostApprovalFailed>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: a suggested post was declined
         pub suggested_post_declined: Option<Box<SuggestedPostDeclined>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: payment for a suggested post was received
         pub suggested_post_paid: Option<Box<SuggestedPostPaid>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: payment for a suggested post was refunded
         pub suggested_post_refunded: Option<Box<SuggestedPostRefunded>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: a transfer with a TON wallet
         pub ton_wallet_transfer: Option<Box<TonWalletTransfer>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: video chat scheduled
         pub video_chat_scheduled: Option<Box<VideoChatScheduled>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: video chat started
         pub video_chat_started: Option<VideoChatStarted>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: video chat ended
         pub video_chat_ended: Option<Box<VideoChatEnded>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: new participants invited to a video chat
         pub video_chat_participants_invited: Option<Box<VideoChatParticipantsInvited>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Service message: data sent by a Web App
         pub web_app_data: Option<Box<WebAppData>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message. login_url buttons are represented as ordinary url buttons.
         pub reply_markup: Option<Box<InlineKeyboardMarkup>>,
     }
+    /// This object represents a unique message identifier.
+    ///
     /// <https://core.telegram.org/bots/api#messageid>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageId {
+        /// Unique message identifier. In specific instances (e.g., a message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
         pub message_id: i64,
     }
+    /// This object describes a message that was deleted or is otherwise inaccessible to the bot.
+    ///
     /// <https://core.telegram.org/bots/api#inaccessiblemessage>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InaccessibleMessage {
+        /// Chat the message belonged to
         pub chat: Chat,
+        /// Unique message identifier inside the chat
         pub message_id: i64,
+        /// Always 0. The field can be used to differentiate regular and inaccessible messages.
         pub date: i64,
     }
+    /// This object describes a message that can be inaccessible to the bot. It can be one of
+    ///
     /// <https://core.telegram.org/bots/api#maybeinaccessiblemessage>
     pub use crate::MaybeInaccessibleMessage;
+    /// This object represents one special entity in a text message. For example, hashtags, usernames, URLs, etc.
+    ///
     /// <https://core.telegram.org/bots/api#messageentity>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageEntity {
+        /// Type of the entity. Currently, can be “mention” (@username), “hashtag” (\#hashtag or \#hashtag@chatusername), “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url” (<https://telegram.org>), “email” (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bank_card_number” (bank card number), “ton_address” (address in the TON blockchain), “bold” (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time).
         pub r#type: String,
+        /// Offset in UTF-16 code units to the start of the entity
         pub offset: i64,
+        /// Length of the entity in UTF-16 code units
         pub length: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For “text_link” only, URL that will be opened after the user taps on the text
         pub url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For “text_mention” only, the mentioned user
         pub user: Option<User>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For “pre” only, the programming language of the entity text
         pub language: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For “custom_emoji” only, unique identifier of the custom emoji. Use getCustomEmojiStickers to get full information about the sticker.
         pub custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For “date_time” only, the Unix time associated with the entity
         pub unix_time: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For “date_time” only, the string that defines the formatting of the date and time. See date-time entity formatting for more details.
         pub date_time_format: Option<String>,
     }
     impl MessageEntity {
@@ -898,99 +1184,148 @@ pub mod types {
             self
         }
     }
+    /// This object contains information about the quoted part of a message that is replied to by the given message.
+    ///
     /// <https://core.telegram.org/bots/api#textquote>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TextQuote {
+        /// Text of the quoted part of a message that is replied to by the given message; may be empty if the quote was chosen from a rich message
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the quote. Currently, only bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities are kept in quotes.
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Rich text of the quote if it was chosen from a rich message. May contain only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them.
         pub rich_texts: Option<Vec<RichText>>,
+        /// Approximate quote position in the original message in UTF-16 code units as specified by the sender. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.
         pub position: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the quote was chosen manually by the message sender. Otherwise, the quote was added automatically by the server.
         pub is_manual: Option<bool>,
     }
+    /// This object contains information about a message that is being replied to, which may come from another chat or forum topic.
+    ///
     /// <https://core.telegram.org/bots/api#externalreplyinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ExternalReplyInfo {
+        /// Origin of the message replied to by the given message
         pub origin: MessageOrigin,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Chat the original message belongs to. Available only if the chat is a supergroup or a channel.
         pub chat: Option<Chat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique message identifier inside the original chat. Available only if the original chat is a supergroup or a channel.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Options used for link preview generation for the original message, if it is a text message
         pub link_preview_options: Option<LinkPreviewOptions>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is an animation, information about the animation
         pub animation: Option<Animation>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is an audio file, information about the file
         pub audio: Option<Audio>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a general file, information about the file
         pub document: Option<Document>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a live photo, information about the live photo
         pub live_photo: Option<LivePhoto>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message contains paid media; information about the paid media
         pub paid_media: Option<PaidMediaInfo>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a photo, available sizes of the photo
         pub photo: Option<Vec<PhotoSize>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a sticker, information about the sticker
         pub sticker: Option<Sticker>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a forwarded story
         pub story: Option<Story>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a video, information about the video
         pub video: Option<Video>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a video note, information about the video message
         pub video_note: Option<VideoNote>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a voice message, information about the file
         pub voice: Option<Voice>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is an HTML widget, information about the widget
         pub widget: Option<Widget>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the message media is covered by a spoiler animation
         pub has_media_spoiler: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a checklist
         pub checklist: Option<Checklist>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a shared contact, information about the contact
         pub contact: Option<Contact>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a dice with random value
         pub dice: Option<Dice>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a game, information about the game. More about games »
         pub game: Option<Box<Game>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a scheduled giveaway, information about the giveaway
         pub giveaway: Option<Giveaway>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A giveaway with public winners was completed
         pub giveaway_winners: Option<GiveawayWinners>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is an invoice for a payment, information about the invoice. More about payments »
         pub invoice: Option<Invoice>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a shared location, information about the location
         pub location: Option<Location>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a native poll, information about the poll
         pub poll: Option<Poll>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message is a venue, information about the venue
         pub venue: Option<Venue>,
     }
+    /// Describes reply parameters for the message that is being sent.
+    ///
     /// <https://core.telegram.org/bots/api#replyparameters>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ReplyParameters {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the message that will be replied to in the current chat, or in the chat chat_id if it is specified. Required if ephemeral_message_id isn't specified.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup, or channel in the format @username. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages.
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the incoming ephemeral message that will be replied to in the current chat. A reply to an ephemeral message must itself be an ephemeral message. An ephemeral message may only be replied to within 15 seconds of being sent. Required if message_id isn't specified.
         pub ephemeral_message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the message should be sent even if the specified message to be replied to is not found. Always False for replies in another chat or forum topic, and sent ephemeral messages. Always True for messages sent on behalf of a business account.
         pub allow_sending_without_reply: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Quoted part of the message to be replied to; 0-1024 characters after entities parsing. The quote must be an exact substring of the message to be replied to, including bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities. The message will fail to send if the quote isn't found in the original message. Ignored for ephemeral messages.
         pub quote: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the quote. See formatting options for more details.
         pub quote_parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A JSON-serialized list of special entities that appear in the quote. It can be specified instead of quote_parse_mode.
         pub quote_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A JSON-serialized list of quoted parts of the rich message to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in RichBlockButtons, anchors and dividers can't be quoted. Up to 32 quoted texts with a total length of up to 1024 characters can be specified. Only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then quote, quote_parse_mode and quote_entities are ignored.
         pub quote_rich_texts: Option<Vec<RichText>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Position of the quote in the original message in UTF-16 code units. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.
         pub quote_position: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the specific checklist task to be replied to
         pub checklist_task_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Persistent identifier of the specific poll option to be replied to
         pub poll_option_id: Option<String>,
     }
     impl ReplyParameters {
@@ -1050,16 +1385,23 @@ pub mod types {
             self
         }
     }
+    /// Describes the parameters of an ephemeral message to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#ephemeralmessageparameters>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct EphemeralMessageParameters {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the user who will receive the message; required unless the message is sent as an ephemeral reply to a callback query. If omitted, then the parameter chat_id of the method is ignored. If specified together with callback_query_id, then it must be the identifier of the user who pressed the button. Must be omitted for messages sent in chats where the bot isn't a member, unless the message is a reply to an ephemeral message. It is not guaranteed that the user will receive the message, especially if they are offline. See here for more details.
         pub receiver_user_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the callback query which triggered the message, if any. If specified and receiver_user_id is omitted, then the message is sent as an ephemeral reply to the callback query and will be shown only to the user who pressed the button. Ephemeral replies can't be sent to callback queries from messages in channel direct messages chats. The bot must still answer the callback query using answerCallbackQuery.
         pub callback_query_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the ephemeral message must be shown in place of the original message. Must be False for callback queries from ephemeral messages, which must be edited using regular editEphemeralMessage… methods.
         pub replace_callback_query_message: Option<bool>,
     }
+    /// This object describes the origin of a message. It can be one of
+    ///
     /// <https://core.telegram.org/bots/api#messageorigin>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -1109,198 +1451,319 @@ pub mod types {
             }
         }
     }
+    /// The message was originally sent by a known user.
+    ///
     /// <https://core.telegram.org/bots/api#messageoriginuser>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "user")]
     pub struct MessageOriginUser {
+        /// Date the message was sent originally in Unix time
         pub date: i64,
+        /// User that sent the message originally
         pub sender_user: User,
     }
+    /// The message was originally sent by an unknown user.
+    ///
     /// <https://core.telegram.org/bots/api#messageoriginhiddenuser>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "hidden_user")]
     pub struct MessageOriginHiddenUser {
+        /// Date the message was sent originally in Unix time
         pub date: i64,
+        /// Name of the user that sent the message originally
         pub sender_user_name: String,
     }
+    /// The message was originally sent on behalf of a chat to a group chat.
+    ///
     /// <https://core.telegram.org/bots/api#messageoriginchat>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat")]
     pub struct MessageOriginChat {
+        /// Date the message was sent originally in Unix time
         pub date: i64,
+        /// Chat that sent the message originally
         pub sender_chat: Chat,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For messages originally sent by an anonymous chat administrator, original message author signature
         pub author_signature: Option<String>,
     }
+    /// The message was originally sent to a channel chat.
+    ///
     /// <https://core.telegram.org/bots/api#messageoriginchannel>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "channel")]
     pub struct MessageOriginChannel {
+        /// Date the message was sent originally in Unix time
         pub date: i64,
+        /// Channel chat to which the message was originally sent
         pub chat: Chat,
+        /// Unique message identifier inside the chat
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Signature of the original post author
         pub author_signature: Option<String>,
     }
+    /// This object represents one size of a photo or a file / sticker thumbnail.
+    ///
     /// <https://core.telegram.org/bots/api#photosize>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PhotoSize {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// Photo width
         pub width: i64,
+        /// Photo height
         pub height: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes
         pub file_size: Option<i64>,
     }
+    /// This object represents an animation file (GIF or H.264/MPEG-4 AVC video without sound).
+    ///
     /// <https://core.telegram.org/bots/api#animation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Animation {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// Video width as defined by the sender
         pub width: i64,
+        /// Video height as defined by the sender
         pub height: i64,
+        /// Duration of the video in seconds as defined by the sender
         pub duration: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Animation thumbnail as defined by the sender
         pub thumbnail: Option<PhotoSize>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Original animation filename as defined by the sender
         pub file_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. MIME type of the file as defined by the sender
         pub mime_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
         pub file_size: Option<i64>,
     }
+    /// This object represents an audio file to be treated as music by the Telegram clients.
+    ///
     /// <https://core.telegram.org/bots/api#audio>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Audio {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// Duration of the audio in seconds as defined by the sender
         pub duration: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Performer of the audio as defined by the sender or by audio tags
         pub performer: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title of the audio as defined by the sender or by audio tags
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Original filename as defined by the sender
         pub file_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. MIME type of the file as defined by the sender
         pub mime_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
         pub file_size: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail of the album cover to which the music file belongs
         pub thumbnail: Option<PhotoSize>,
     }
+    /// This object represents a general file (as opposed to photos, voice messages and audio files).
+    ///
     /// <https://core.telegram.org/bots/api#document>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Document {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Document thumbnail as defined by the sender
         pub thumbnail: Option<PhotoSize>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Original filename as defined by the sender
         pub file_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. MIME type of the file as defined by the sender
         pub mime_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
         pub file_size: Option<i64>,
     }
+    /// This object represents a live photo.
+    ///
     /// <https://core.telegram.org/bots/api#livephoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct LivePhoto {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Available sizes of the corresponding static photo
         pub photo: Option<Vec<PhotoSize>>,
+        /// Identifier for the video file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for the video file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// Video width as defined by the sender
         pub width: i64,
+        /// Video height as defined by the sender
         pub height: i64,
+        /// Duration of the video in seconds as defined by the sender
         pub duration: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. MIME type of the file as defined by the sender
         pub mime_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
         pub file_size: Option<i64>,
     }
+    /// This object represents a story.
+    ///
     /// <https://core.telegram.org/bots/api#story>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Story {
+        /// Chat that posted the story
         pub chat: Chat,
+        /// Unique identifier for the story in the chat
         pub id: i64,
     }
+    /// This object represents a video file of a specific quality.
+    ///
     /// <https://core.telegram.org/bots/api#videoquality>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoQuality {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// Video width
         pub width: i64,
+        /// Video height
         pub height: i64,
+        /// Codec that was used to encode the video, for example, “h264”, “h265”, or “av01”
         pub codec: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
         pub file_size: Option<i64>,
     }
+    /// This object represents a video file.
+    ///
     /// <https://core.telegram.org/bots/api#video>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Video {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// Video width as defined by the sender
         pub width: i64,
+        /// Video height as defined by the sender
         pub height: i64,
+        /// Duration of the video in seconds as defined by the sender
         pub duration: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video thumbnail
         pub thumbnail: Option<PhotoSize>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Available sizes of the cover of the video in the message
         pub cover: Option<Vec<PhotoSize>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Timestamp in seconds from which the video will play in the message
         pub start_timestamp: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of available qualities of the video
         pub qualities: Option<Vec<VideoQuality>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Original filename as defined by the sender
         pub file_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. MIME type of the file as defined by the sender
         pub mime_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
         pub file_size: Option<i64>,
     }
+    /// This object represents a video message.
+    ///
     /// <https://core.telegram.org/bots/api#videonote>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoNote {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// Video width and height (diameter of the video message) as defined by the sender
         pub length: i64,
+        /// Duration of the video in seconds as defined by the sender
         pub duration: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video thumbnail
         pub thumbnail: Option<PhotoSize>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes
         pub file_size: Option<i64>,
     }
+    /// This object represents a voice note.
+    ///
     /// <https://core.telegram.org/bots/api#voice>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Voice {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// Duration of the audio in seconds as defined by the sender
         pub duration: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. MIME type of the file as defined by the sender
         pub mime_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
         pub file_size: Option<i64>,
     }
+    /// This object describes an HTML widget.
+    ///
     /// <https://core.telegram.org/bots/api#widget>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Widget {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the shared widget, which can be used to send the widget again using the method sendSharedWidget; omitted if the widget isn't shared
         pub id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Width of the widget in logical pixels; omitted if the widget must occupy the whole width of the message bubble
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Height of the widget in logical pixels; omitted if the height of the widget isn't fixed
         pub height: Option<i64>,
+        /// HTML code of the widget
         pub html: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Public data of the widget, which is available wherever the widget is shown. All messages with a shared widget have the same public data.
         pub public_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Data of the widget, which is specific to the message
         pub chat_data: Option<String>,
     }
+    /// Describes the paid media added to a message.
+    ///
     /// <https://core.telegram.org/bots/api#paidmediainfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PaidMediaInfo {
+        /// The number of Telegram Stars that must be paid to buy access to the media
         pub star_count: i64,
+        /// Information about the paid media
         pub paid_media: Vec<PaidMedia>,
     }
+    /// This object describes paid media. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#paidmedia>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -1350,82 +1813,124 @@ pub mod types {
             }
         }
     }
+    /// The paid media is a live photo.
+    ///
     /// <https://core.telegram.org/bots/api#paidmedialivephoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "live_photo")]
     pub struct PaidMediaLivePhoto {
+        /// The photo
         pub live_photo: LivePhoto,
     }
+    /// The paid media is a photo.
+    ///
     /// <https://core.telegram.org/bots/api#paidmediaphoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct PaidMediaPhoto {
+        /// The photo
         pub photo: Vec<PhotoSize>,
     }
+    /// The paid media isn't available before the payment.
+    ///
     /// <https://core.telegram.org/bots/api#paidmediapreview>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "preview")]
     pub struct PaidMediaPreview {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media width as defined by the sender
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media height as defined by the sender
         pub height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Duration of the media in seconds as defined by the sender
         pub duration: Option<i64>,
     }
+    /// The paid media is a video.
+    ///
     /// <https://core.telegram.org/bots/api#paidmediavideo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct PaidMediaVideo {
+        /// The video
         pub video: Video,
     }
+    /// This object represents a phone contact.
+    ///
     /// <https://core.telegram.org/bots/api#contact>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Contact {
+        /// Contact's phone number
         pub phone_number: String,
+        /// Contact's first name
         pub first_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Contact's last name
         pub last_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
         pub user_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Additional data about the contact in the form of a vCard
         pub vcard: Option<String>,
     }
+    /// This object represents an animated emoji that displays a random value.
+    ///
     /// <https://core.telegram.org/bots/api#dice>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Dice {
+        /// Emoji on which the dice throw animation is based
         pub emoji: String,
+        /// Value of the dice, 1-6 for “”, “” and “” base emoji, 1-5 for “” and “” base emoji, 1-64 for “” base emoji
         pub value: i64,
     }
+    /// Represents an HTTP link.
+    ///
     /// <https://core.telegram.org/bots/api#link>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Link {
+        /// URL of the link
         pub url: String,
     }
+    /// At most one of the optional fields can be present in any given object.
+    ///
     /// <https://core.telegram.org/bots/api#pollmedia>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct PollMedia {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media is an animation, information about the animation
         pub animation: Option<Animation>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media is an audio file, information about the file; currently, can't be received in a poll option
         pub audio: Option<Audio>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media is a general file, information about the file; currently, can't be received in a poll option
         pub document: Option<Document>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The HTTP link attached to the poll option
         pub link: Option<Link>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media is a live photo, information about the live photo
         pub live_photo: Option<LivePhoto>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media is a shared location, information about the location
         pub location: Option<Location>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media is a photo, available sizes of the photo
         pub photo: Option<Vec<PhotoSize>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media is a sticker, information about the sticker; currently, for poll options only
         pub sticker: Option<Sticker>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media is a venue, information about the venue
         pub venue: Option<Venue>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media is a video, information about the video
         pub video: Option<Video>,
     }
+    /// This object represents the content of a poll description or a quiz explanation to be sent. It should be one of
+    ///
     /// <https://core.telegram.org/bots/api#inputpollmedia>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -1507,6 +2012,8 @@ pub mod types {
             }
         }
     }
+    /// This object represents the content of a poll option to be sent. It should be one of
+    ///
     /// <https://core.telegram.org/bots/api#inputpolloptionmedia>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -1588,32 +2095,48 @@ pub mod types {
             }
         }
     }
+    /// This object contains information about one answer option in a poll.
+    ///
     /// <https://core.telegram.org/bots/api#polloption>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PollOption {
+        /// Unique identifier of the option, persistent on option addition and deletion
         pub persistent_id: String,
+        /// Option text, 1-100 characters
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the option text. Currently, only custom emoji entities are allowed in poll option texts
         pub text_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media added to the poll option
         pub media: Option<PollMedia>,
+        /// Number of users who voted for this option; may be 0 if unknown
         pub voter_count: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User who added the option; omitted if the option wasn't added by a user after poll creation
         pub added_by_user: Option<User>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Chat that added the option; omitted if the option wasn't added by a chat after poll creation
         pub added_by_chat: Option<Chat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Point in time (Unix timestamp) when the option was added; omitted if the option existed in the original poll
         pub addition_date: Option<i64>,
     }
+    /// This object contains information about one answer option in a poll to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputpolloption>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputPollOption {
+        /// Option text, 1-100 characters
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the text. See formatting options for more details. Currently, only custom emoji entities are allowed.
         pub text_parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A JSON-serialized list of special entities that appear in the poll option text. It can be specified instead of text_parse_mode.
         pub text_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media added to the poll option
         pub media: Option<InputPollOptionMedia>,
     }
     impl InputPollOption {
@@ -1641,87 +2164,138 @@ pub mod types {
             self
         }
     }
+    /// This object represents an answer of a user in a non-anonymous poll.
+    ///
     /// <https://core.telegram.org/bots/api#pollanswer>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PollAnswer {
+        /// Unique poll identifier
         pub poll_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The chat that changed the answer to the poll, if the voter is anonymous
         pub voter_chat: Option<Chat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The user that changed the answer to the poll, if the voter isn't anonymous
         pub user: Option<User>,
+        /// 0-based identifiers of chosen answer options. May be empty if the vote was retracted.
         pub option_ids: Vec<i64>,
+        /// Persistent identifiers of the chosen answer options. May be empty if the vote was retracted.
         pub option_persistent_ids: Vec<String>,
     }
+    /// This object contains information about a poll.
+    ///
     /// <https://core.telegram.org/bots/api#poll>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Poll {
+        /// Unique poll identifier
         pub id: String,
+        /// Poll question, 1-300 characters
         pub question: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the question. Currently, only custom emoji entities are allowed in poll questions
         pub question_entities: Option<Vec<MessageEntity>>,
+        /// List of poll options
         pub options: Vec<PollOption>,
+        /// Total number of users that voted in the poll
         pub total_voter_count: i64,
+        /// True, if the poll is closed
         pub is_closed: bool,
+        /// True, if the poll is anonymous
         pub is_anonymous: bool,
+        /// Poll type, currently can be “regular” or “quiz”
         pub r#type: String,
+        /// True, if the poll allows multiple answers
         pub allows_multiple_answers: bool,
+        /// True, if the poll allows changing the chosen answer options
         pub allows_revoting: bool,
+        /// True, if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
         pub members_only: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which users can vote in the poll. The country code “FT” is used for users with anonymous numbers. If omitted, then users from any country can participate in the poll.
         pub country_codes: Option<Vec<String>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Array of 0-based identifiers of the correct answer options. Available only for polls in quiz mode which are closed or were sent (not forwarded) by the bot or to the private chat with the bot.
         pub correct_option_ids: Option<Vec<i64>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters
         pub explanation: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities like usernames, URLs, bot commands, etc. that appear in the explanation
         pub explanation_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media added to the quiz explanation
         pub explanation_media: Option<PollMedia>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Amount of time in seconds the poll will be active after creation
         pub open_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Point in time (Unix timestamp) when the poll will be automatically closed
         pub close_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Description of the poll; for polls inside the Message object only
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities like usernames, URLs, bot commands, etc. that appear in the description
         pub description_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Media added to the poll description; for polls inside the Message object only
         pub media: Option<PollMedia>,
     }
+    /// Describes a task in a checklist.
+    ///
     /// <https://core.telegram.org/bots/api#checklisttask>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChecklistTask {
+        /// Unique identifier of the task
         pub id: i64,
+        /// Text of the task
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the task text
         pub text_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User that completed the task; omitted if the task wasn't completed by a user
         pub completed_by_user: Option<User>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Chat that completed the task; omitted if the task wasn't completed by a chat
         pub completed_by_chat: Option<Chat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Point in time (Unix timestamp) when the task was completed; 0 if the task wasn't completed
         pub completion_date: Option<i64>,
     }
+    /// Describes a checklist.
+    ///
     /// <https://core.telegram.org/bots/api#checklist>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Checklist {
+        /// Title of the checklist
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the checklist title
         pub title_entities: Option<Vec<MessageEntity>>,
+        /// List of tasks in the checklist
         pub tasks: Vec<ChecklistTask>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if users other than the creator of the list can add tasks to the list
         pub others_can_add_tasks: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if users other than the creator of the list can mark tasks as done or not done
         pub others_can_mark_tasks_as_done: Option<bool>,
     }
+    /// Describes a task to add to a checklist.
+    ///
     /// <https://core.telegram.org/bots/api#inputchecklisttask>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputChecklistTask {
+        /// Unique identifier of the task; must be positive and unique among all task identifiers currently present in the checklist
         pub id: i64,
+        /// Text of the task; 1-100 characters after entities parsing
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the text. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the text, which can be specified instead of parse_mode. Currently, only bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities are allowed.
         pub text_entities: Option<Vec<MessageEntity>>,
     }
     impl InputChecklistTask {
@@ -1744,18 +2318,26 @@ pub mod types {
             self
         }
     }
+    /// Describes a checklist to create.
+    ///
     /// <https://core.telegram.org/bots/api#inputchecklist>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputChecklist {
+        /// Title of the checklist; 1-255 characters after entities parsing
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the title. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the title, which can be specified instead of parse_mode. Currently, only bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities are allowed.
         pub title_entities: Option<Vec<MessageEntity>>,
+        /// List of 1-30 tasks in the checklist
         pub tasks: Vec<InputChecklistTask>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if other users can add tasks to the checklist
         pub others_can_add_tasks: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if other users can mark tasks as done or not done in the checklist
         pub others_can_mark_tasks_as_done: Option<bool>,
     }
     impl InputChecklist {
@@ -1790,104 +2372,167 @@ pub mod types {
             self
         }
     }
+    /// This object represents a point on the map.
+    ///
     /// <https://core.telegram.org/bots/api#location>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Location {
+        /// Latitude as defined by the sender
         pub latitude: f64,
+        /// Longitude as defined by the sender
         pub longitude: f64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The radius of uncertainty for the location, measured in meters; 0-1500
         pub horizontal_accuracy: Option<f64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Time relative to the message sending date, during which the location can be updated; in seconds. For active live locations only.
         pub live_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The direction in which the user is moving, in degrees; 1-360. For active live locations only.
         pub heading: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The maximum distance for proximity alerts about approaching another chat member, in meters. For sent live locations only.
         pub proximity_alert_radius: Option<i64>,
     }
+    /// This object represents a venue.
+    ///
     /// <https://core.telegram.org/bots/api#venue>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Venue {
+        /// Venue location. Can't be a live location.
         pub location: Location,
+        /// Name of the venue
         pub title: String,
+        /// Address of the venue
         pub address: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Foursquare identifier of the venue
         pub foursquare_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Foursquare type of the venue. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
         pub foursquare_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Google Places identifier of the venue
         pub google_place_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Google Places type of the venue. (See supported types.)
         pub google_place_type: Option<String>,
     }
+    /// Describes data sent from a Web App to the bot.
+    ///
     /// <https://core.telegram.org/bots/api#webappdata>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WebAppData {
+        /// The data. Be aware that a bad client can send arbitrary data in this field.
         pub data: String,
+        /// Text of the web_app keyboard button from which the Web App was opened. Be aware that a bad client can send arbitrary data in this field.
         pub button_text: String,
     }
+    /// This object represents the content of a service message, sent whenever a user in the chat triggers a proximity alert set by another user.
+    ///
     /// <https://core.telegram.org/bots/api#proximityalerttriggered>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ProximityAlertTriggered {
+        /// User that triggered the alert
         pub traveler: User,
+        /// User that set the alert
         pub watcher: User,
+        /// The distance between the users
         pub distance: i64,
     }
+    /// This object represents a service message about a change in auto-delete timer settings.
+    ///
     /// <https://core.telegram.org/bots/api#messageautodeletetimerchanged>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageAutoDeleteTimerChanged {
+        /// New auto-delete time for messages in the chat; in seconds
         pub message_auto_delete_time: i64,
     }
+    /// This object contains information about the bot that was created to be managed by the current bot.
+    ///
     /// <https://core.telegram.org/bots/api#managedbotcreated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ManagedBotCreated {
+        /// Information about the bot. The bot's token can be fetched using the method getManagedBotToken.
         pub bot: User,
     }
+    /// This object contains information about the creation, token update, or owner update of a bot that is managed by the current bot.
+    ///
     /// <https://core.telegram.org/bots/api#managedbotupdated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ManagedBotUpdated {
+        /// User that created the bot
         pub user: User,
+        /// Information about the bot. The token of the bot can be fetched using the method getManagedBotToken.
         pub bot: User,
     }
+    /// This object contains information about changes to a user payment subscription toward the current bot.
+    ///
     /// <https://core.telegram.org/bots/api#botsubscriptionupdated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotSubscriptionUpdated {
+        /// User who subscribed for payments toward the bot
         pub user: User,
+        /// Bot-specified invoice payload
         pub invoice_payload: String,
+        /// The new state of the subscription. Currently, it can be one of “canceled” if the user canceled the subscription, “active” if the user re-enabled a previously canceled subscription, or “failed” if payment for the subscription failed.
         pub state: String,
     }
+    /// This object describes an update about a user stopping message generation.
+    ///
     /// <https://core.telegram.org/bots/api#messagegenerationstopped>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageGenerationStopped {
+        /// Chat in which the message is generated
         pub chat: Chat,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the message thread in which the message is generated
         pub message_thread_id: Option<i64>,
+        /// Unique identifier of the message draft which was stopped
         pub draft_id: i64,
     }
+    /// Describes a service message about an option added to a poll.
+    ///
     /// <https://core.telegram.org/bots/api#polloptionadded>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PollOptionAdded {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message containing the poll to which the option was added, if known. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
         pub poll_message: Option<MaybeInaccessibleMessage>,
+        /// Unique identifier of the added option
         pub option_persistent_id: String,
+        /// Option text
         pub option_text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the option_text
         pub option_text_entities: Option<Vec<MessageEntity>>,
     }
+    /// Describes a service message about an option deleted from a poll.
+    ///
     /// <https://core.telegram.org/bots/api#polloptiondeleted>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PollOptionDeleted {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message containing the poll from which the option was deleted, if known. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
         pub poll_message: Option<MaybeInaccessibleMessage>,
+        /// Unique identifier of the deleted option
         pub option_persistent_id: String,
+        /// Option text
         pub option_text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the option_text
         pub option_text_entities: Option<Vec<MessageEntity>>,
     }
+    /// This object represents a service message about a user boosting a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatboostadded>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBoostAdded {
+        /// Number of boosts added by the user
         pub boost_count: i64,
     }
+    /// This object describes the way a background is filled based on the selected colors. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#backgroundfill>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -1929,26 +2574,39 @@ pub mod types {
             }
         }
     }
+    /// The background is filled using the selected color.
+    ///
     /// <https://core.telegram.org/bots/api#backgroundfillsolid>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "solid")]
     pub struct BackgroundFillSolid {
+        /// The color of the background fill in the RGB24 format
         pub color: i64,
     }
+    /// The background is a gradient fill.
+    ///
     /// <https://core.telegram.org/bots/api#backgroundfillgradient>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "gradient")]
     pub struct BackgroundFillGradient {
+        /// Top color of the gradient in the RGB24 format
         pub top_color: i64,
+        /// Bottom color of the gradient in the RGB24 format
         pub bottom_color: i64,
+        /// Clockwise rotation angle of the background fill in degrees; 0-359
         pub rotation_angle: i64,
     }
+    /// The background is a freeform gradient that rotates after every message in the chat.
+    ///
     /// <https://core.telegram.org/bots/api#backgroundfillfreeformgradient>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "freeform_gradient")]
     pub struct BackgroundFillFreeformGradient {
+        /// A list of the 3 or 4 base colors that are used to generate the freeform gradient in the RGB24 format
         pub colors: Vec<i64>,
     }
+    /// This object describes the type of a background. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#backgroundtype>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -1998,305 +2656,477 @@ pub mod types {
             }
         }
     }
+    /// The background is automatically filled based on the selected colors.
+    ///
     /// <https://core.telegram.org/bots/api#backgroundtypefill>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "fill")]
     pub struct BackgroundTypeFill {
+        /// The background fill
         pub fill: BackgroundFill,
+        /// Dimming of the background in dark themes, as a percentage; 0-100
         pub dark_theme_dimming: i64,
     }
+    /// The background is a wallpaper in the JPEG format.
+    ///
     /// <https://core.telegram.org/bots/api#backgroundtypewallpaper>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "wallpaper")]
     pub struct BackgroundTypeWallpaper {
+        /// Document with the wallpaper
         pub document: Document,
+        /// Dimming of the background in dark themes, as a percentage; 0-100
         pub dark_theme_dimming: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the wallpaper is downscaled to fit in a 450x450 square and then box-blurred with radius 12
         pub is_blurred: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the background moves slightly when the device is tilted
         pub is_moving: Option<bool>,
     }
+    /// The background is a .PNG or .TGV (gzipped subset of SVG with MIME type “application/x-tgwallpattern”) pattern to be combined with the background fill chosen by the user.
+    ///
     /// <https://core.telegram.org/bots/api#backgroundtypepattern>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pattern")]
     pub struct BackgroundTypePattern {
+        /// Document with the pattern
         pub document: Document,
+        /// The background fill that is combined with the pattern
         pub fill: BackgroundFill,
+        /// Intensity of the pattern when it is shown above the filled background; 0-100
         pub intensity: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the background fill must be applied only to the pattern itself. All other pixels are black in this case. For dark themes only.
         pub is_inverted: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the background moves slightly when the device is tilted
         pub is_moving: Option<bool>,
     }
+    /// The background is taken directly from a built-in chat theme.
+    ///
     /// <https://core.telegram.org/bots/api#backgroundtypechattheme>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat_theme")]
     pub struct BackgroundTypeChatTheme {
+        /// Name of the chat theme, which is usually an emoji
         pub theme_name: String,
     }
+    /// This object represents a chat background.
+    ///
     /// <https://core.telegram.org/bots/api#chatbackground>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBackground {
+        /// Type of the background
         pub r#type: BackgroundType,
     }
+    /// Describes a service message about checklist tasks marked as done or not done.
+    ///
     /// <https://core.telegram.org/bots/api#checklisttasksdone>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ChecklistTasksDone {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message containing the checklist whose tasks were marked as done or not done. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
         pub checklist_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifiers of the tasks that were marked as done
         pub marked_as_done_task_ids: Option<Vec<i64>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifiers of the tasks that were marked as not done
         pub marked_as_not_done_task_ids: Option<Vec<i64>>,
     }
+    /// Describes a service message about tasks added to a checklist.
+    ///
     /// <https://core.telegram.org/bots/api#checklisttasksadded>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChecklistTasksAdded {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message containing the checklist to which the tasks were added. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
         pub checklist_message: Option<Box<Message>>,
+        /// List of tasks added to the checklist
         pub tasks: Vec<ChecklistTask>,
     }
+    /// Describes a service message about a chat or a bot being added to a community.
+    ///
     /// <https://core.telegram.org/bots/api#communitychatadded>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct CommunityChatAdded {
+        /// The new community to which the chat or the bot belongs
         pub community: Community,
     }
+    /// Describes a service message about a chat being joined by a user from a community.
+    ///
     /// <https://core.telegram.org/bots/api#communitychatjoined>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct CommunityChatJoined {
+        /// The community from which the chat was joined
         pub community: Community,
     }
+    /// Describes a service message about a chat or a bot being removed from a community. Currently holds no information.
+    ///
     /// <https://core.telegram.org/bots/api#communitychatremoved>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct CommunityChatRemoved {}
+    /// This object represents a service message about a new forum topic created in the chat.
+    ///
     /// <https://core.telegram.org/bots/api#forumtopiccreated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ForumTopicCreated {
+        /// Name of the topic
         pub name: String,
+        /// Color of the topic icon in RGB format
         pub icon_color: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the custom emoji shown as the topic icon
         pub icon_custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the name of the topic wasn't specified explicitly by its creator and likely needs to be changed by the bot
         pub is_name_implicit: Option<bool>,
     }
+    /// This object represents a service message about a forum topic closed in the chat. Currently holds no information.
+    ///
     /// <https://core.telegram.org/bots/api#forumtopicclosed>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ForumTopicClosed {}
+    /// This object represents a service message about an edited forum topic.
+    ///
     /// <https://core.telegram.org/bots/api#forumtopicedited>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ForumTopicEdited {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New name of the topic, if it was edited
         pub name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New identifier of the custom emoji shown as the topic icon, if it was edited; an empty string if the icon was removed
         pub icon_custom_emoji_id: Option<String>,
     }
+    /// This object represents a service message about a forum topic reopened in the chat. Currently holds no information.
+    ///
     /// <https://core.telegram.org/bots/api#forumtopicreopened>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ForumTopicReopened {}
+    /// This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.
+    ///
     /// <https://core.telegram.org/bots/api#generalforumtopichidden>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct GeneralForumTopicHidden {}
+    /// This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.
+    ///
     /// <https://core.telegram.org/bots/api#generalforumtopicunhidden>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct GeneralForumTopicUnhidden {}
+    /// This object contains information about a user that was shared with the bot using a KeyboardButtonRequestUsers button.
+    ///
     /// <https://core.telegram.org/bots/api#shareduser>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SharedUser {
+        /// Identifier of the shared user. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so 64-bit integers or double-precision float types are safe for storing these identifiers. The bot may not have access to the user and could be unable to use this identifier, unless the user is already known to the bot by some other means.
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. First name of the user, if the name was requested by the bot
         pub first_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Last name of the user, if the name was requested by the bot
         pub last_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Username of the user, if the username was requested by the bot
         pub username: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Available sizes of the chat photo, if the photo was requested by the bot
         pub photo: Option<Vec<PhotoSize>>,
     }
+    /// This object contains information about the users whose identifiers were shared with the bot using a KeyboardButtonRequestUsers button.
+    ///
     /// <https://core.telegram.org/bots/api#usersshared>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UsersShared {
+        /// Identifier of the request
         pub request_id: i64,
+        /// Information about users shared with the bot
         pub users: Vec<SharedUser>,
     }
+    /// This object contains information about a chat that was shared with the bot using a KeyboardButtonRequestChat button.
+    ///
     /// <https://core.telegram.org/bots/api#chatshared>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatShared {
+        /// Identifier of the request
         pub request_id: i64,
+        /// Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means.
         pub chat_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title of the chat, if the title was requested by the bot
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Username of the chat, if the username was requested by the bot and available
         pub username: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Available sizes of the chat photo, if the photo was requested by the bot
         pub photo: Option<Vec<PhotoSize>>,
     }
+    /// This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or about a user being invited to the private chat with the bot by the owner of the bot.
+    ///
     /// <https://core.telegram.org/bots/api#writeaccessallowed>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct WriteAccessAllowed {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the access was granted after the user accepted an explicit request from a Web App sent by the method requestWriteAccess
         pub from_request: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Name of the Web App, if the access was granted when the Web App was launched from a link
         pub web_app_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the access was granted when the bot was added to the attachment or side menu
         pub from_attachment_menu: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. Bot owners can invite up to 10 users at once by pressing the link `https://t.me/botinvite/<bot_username>`.
         pub inviter: Option<User>,
     }
+    /// This object represents a service message about a video chat scheduled in the chat.
+    ///
     /// <https://core.telegram.org/bots/api#videochatscheduled>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoChatScheduled {
+        /// Point in time (Unix timestamp) when the video chat is supposed to be started by a chat administrator
         pub start_date: i64,
     }
+    /// This object represents a service message about a video chat started in the chat. Currently holds no information.
+    ///
     /// <https://core.telegram.org/bots/api#videochatstarted>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct VideoChatStarted {}
+    /// This object represents a service message about a video chat ended in the chat.
+    ///
     /// <https://core.telegram.org/bots/api#videochatended>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoChatEnded {
+        /// Video chat duration in seconds
         pub duration: i64,
     }
+    /// This object represents a service message about new members invited to a video chat.
+    ///
     /// <https://core.telegram.org/bots/api#videochatparticipantsinvited>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoChatParticipantsInvited {
+        /// New members that were invited to the video chat
         pub users: Vec<User>,
     }
+    /// Describes a service message about a change in the price of paid messages within a chat.
+    ///
     /// <https://core.telegram.org/bots/api#paidmessagepricechanged>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PaidMessagePriceChanged {
+        /// The new number of Telegram Stars that must be paid by non-administrator users of the supergroup chat for each sent message
         pub paid_message_star_count: i64,
     }
+    /// Describes a service message about a change in the price of direct messages sent to a channel chat.
+    ///
     /// <https://core.telegram.org/bots/api#directmessagepricechanged>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct DirectMessagePriceChanged {
+        /// True, if direct messages are enabled for the channel chat; False otherwise
         pub are_direct_messages_enabled: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The new number of Telegram Stars that must be paid by users for each direct message sent to the channel. Does not apply to users who have been exempted by administrators. Defaults to 0.
         pub direct_message_star_count: Option<i64>,
     }
+    /// Describes a service message about the approval of a suggested post.
+    ///
     /// <https://core.telegram.org/bots/api#suggestedpostapproved>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostApproved {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message containing the suggested post. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
         pub suggested_post_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Amount paid for the post
         pub price: Option<SuggestedPostPrice>,
+        /// Date when the post will be published
         pub send_date: i64,
     }
+    /// Describes a service message about the failed approval of a suggested post. Currently, only caused by insufficient user funds at the time of approval.
+    ///
     /// <https://core.telegram.org/bots/api#suggestedpostapprovalfailed>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostApprovalFailed {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message containing the suggested post whose approval has failed. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
         pub suggested_post_message: Option<Box<Message>>,
+        /// Expected price of the post
         pub price: SuggestedPostPrice,
     }
+    /// Describes a service message about the rejection of a suggested post.
+    ///
     /// <https://core.telegram.org/bots/api#suggestedpostdeclined>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct SuggestedPostDeclined {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message containing the suggested post. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
         pub suggested_post_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Comment with which the post was declined
         pub comment: Option<String>,
     }
+    /// Describes a service message about a successful payment for a suggested post.
+    ///
     /// <https://core.telegram.org/bots/api#suggestedpostpaid>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostPaid {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message containing the suggested post. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
         pub suggested_post_message: Option<Box<Message>>,
+        /// Currency in which the payment was made. Currently, one of “XTR” for Telegram Stars or “TON” for TON grams.
         pub currency: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The amount of the currency that was received by the channel in nanograms; for payments in TON grams only
         pub amount: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The amount of Telegram Stars that was received by the channel; for payments in Telegram Stars only
         pub star_amount: Option<StarAmount>,
     }
+    /// Describes a service message about a payment refund for a suggested post.
+    ///
     /// <https://core.telegram.org/bots/api#suggestedpostrefunded>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostRefunded {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message containing the suggested post. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
         pub suggested_post_message: Option<Box<Message>>,
+        /// Reason for the refund. Currently, one of “post_deleted” if the post was deleted within 24 hours of being posted or removed from scheduled messages without being posted, or “payment_refunded” if the payer refunded their payment.
         pub reason: String,
     }
+    /// Describes a service message about the sender of the message using a link of the other user, which allows sending messages to the user without paying Telegram Stars. Currently holds no information.
+    ///
     /// <https://core.telegram.org/bots/api#paidmessageswaived>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct PaidMessagesWaived {}
+    /// Describes a service message about a transfer with a TON wallet.
+    ///
     /// <https://core.telegram.org/bots/api#tonwallettransfer>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonWalletTransfer {
+        /// Unique identifier of the transaction; may be empty if the transfer hasn't been sent yet
         pub transaction_id: String,
+        /// Address of the transfer peer in the TON blockchain
         pub peer_address: String,
+        /// The amount of transferred cryptocurrency, in the smallest units of the cryptocurrency, as a decimal number; negative for outgoing transfers
         pub amount: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Comment added to the transfer; omitted if the comment is encrypted
         pub comment: Option<String>,
     }
+    /// This object represents a service message about the creation of a scheduled giveaway.
+    ///
     /// <https://core.telegram.org/bots/api#giveawaycreated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct GiveawayCreated {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
         pub prize_star_count: Option<i64>,
     }
+    /// This object represents a message about a scheduled giveaway.
+    ///
     /// <https://core.telegram.org/bots/api#giveaway>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Giveaway {
+        /// The list of chats which the user must join to participate in the giveaway
         pub chats: Vec<Chat>,
+        /// Point in time (Unix timestamp) when winners of the giveaway will be selected
         pub winners_selection_date: i64,
+        /// The number of users who are supposed to be selected as winners of the giveaway
         pub winner_count: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if only users who join the chats after the giveaway started should be eligible to win
         pub only_new_members: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the list of giveaway winners will be visible to everyone
         pub has_public_winners: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Description of an additional giveaway prize
         pub prize_description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which eligible users for the giveaway must come. If empty, then all users can participate in the giveaway. Users with a phone number that was bought on Fragment can always participate in giveaways.
         pub country_codes: Option<Vec<String>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
         pub prize_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of months the Telegram Premium subscription won from the giveaway will be active for; for Telegram Premium giveaways only
         pub premium_subscription_month_count: Option<i64>,
     }
+    /// This object represents a message about the completion of a giveaway with public winners.
+    ///
     /// <https://core.telegram.org/bots/api#giveawaywinners>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GiveawayWinners {
+        /// The chat that created the giveaway
         pub chat: Chat,
+        /// Identifier of the message with the giveaway in the chat
         pub giveaway_message_id: i64,
+        /// Point in time (Unix timestamp) when winners of the giveaway were selected
         pub winners_selection_date: i64,
+        /// Total number of winners in the giveaway
         pub winner_count: i64,
+        /// List of up to 100 winners of the giveaway
         pub winners: Vec<User>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of other chats the user had to join in order to be eligible for the giveaway
         pub additional_chat_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of Telegram Stars that were split between giveaway winners; for Telegram Star giveaways only
         pub prize_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of months the Telegram Premium subscription won from the giveaway will be active for; for Telegram Premium giveaways only
         pub premium_subscription_month_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of undistributed prizes
         pub unclaimed_prize_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if only users who had joined the chats after the giveaway started were eligible to win
         pub only_new_members: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the giveaway was canceled because the payment for it was refunded
         pub was_refunded: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Description of an additional giveaway prize
         pub prize_description: Option<String>,
     }
+    /// This object represents a service message about the completion of a giveaway without public winners.
+    ///
     /// <https://core.telegram.org/bots/api#giveawaycompleted>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GiveawayCompleted {
+        /// Number of winners in the giveaway
         pub winner_count: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of undistributed prizes
         pub unclaimed_prize_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message with the giveaway that was completed, if it wasn't deleted
         pub giveaway_message: Option<Box<Message>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the giveaway is a Telegram Star giveaway. Otherwise, currently, the giveaway is a Telegram Premium giveaway.
         pub is_star_giveaway: Option<bool>,
     }
+    /// Describes the options used for link preview generation.
+    ///
     /// <https://core.telegram.org/bots/api#linkpreviewoptions>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct LinkPreviewOptions {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the link preview is disabled
         pub is_disabled: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. URL to use for the link preview. If empty, then the first URL found in the message text will be used.
         pub url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the media in the link preview is supposed to be shrunk; ignored if the URL isn't explicitly specified or media size change isn't supported for the preview
         pub prefer_small_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the media in the link preview is supposed to be enlarged; ignored if the URL isn't explicitly specified or media size change isn't supported for the preview
         pub prefer_large_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the link preview must be shown above the message text; otherwise, the link preview will be shown below the message text
         pub show_above_text: Option<bool>,
     }
     impl LinkPreviewOptions {
@@ -2326,61 +3156,95 @@ pub mod types {
             self
         }
     }
+    /// Describes the price of a suggested post.
+    ///
     /// <https://core.telegram.org/bots/api#suggestedpostprice>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostPrice {
+        /// Currency in which the post will be paid. Currently, must be one of “XTR” for Telegram Stars or “TON” for TON grams.
         pub currency: String,
+        /// The amount of the currency that will be paid for the post in the smallest units of the currency, i.e. Telegram Stars or nanograms. Currently, price in Telegram Stars must be between 5 and 100000, and price in nanograms must be between 10000000 and 10000000000000.
         pub amount: i64,
     }
+    /// Contains information about a suggested post.
+    ///
     /// <https://core.telegram.org/bots/api#suggestedpostinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostInfo {
+        /// State of the suggested post. Currently, it can be one of “pending”, “approved”, “declined”.
         pub state: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Proposed price of the post. If the field is omitted, then the post is unpaid.
         pub price: Option<SuggestedPostPrice>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Proposed send date of the post. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user or administrator who approves it.
         pub send_date: Option<i64>,
     }
+    /// Contains parameters of a post that is being suggested by the bot.
+    ///
     /// <https://core.telegram.org/bots/api#suggestedpostparameters>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct SuggestedPostParameters {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Proposed price for the post. If the field is omitted, then the post is unpaid.
         pub price: Option<SuggestedPostPrice>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Proposed send date of the post. If specified, then the date must be between 300 seconds and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
         pub send_date: Option<i64>,
     }
+    /// Describes a topic of a direct messages chat.
+    ///
     /// <https://core.telegram.org/bots/api#directmessagestopic>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct DirectMessagesTopic {
+        /// Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
         pub topic_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the user that created the topic. Currently, it is always present.
         pub user: Option<User>,
     }
+    /// This object represents a user's profile pictures.
+    ///
     /// <https://core.telegram.org/bots/api#userprofilephotos>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UserProfilePhotos {
+        /// Total number of profile pictures the target user has
         pub total_count: i64,
+        /// Requested profile pictures (in up to 4 sizes each)
         pub photos: Vec<Vec<PhotoSize>>,
     }
+    /// This object represents the audios displayed on a user's profile.
+    ///
     /// <https://core.telegram.org/bots/api#userprofileaudios>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UserProfileAudios {
+        /// Total number of profile audios for the target user
         pub total_count: i64,
+        /// Requested profile audios
         pub audios: Vec<Audio>,
     }
+    /// This object represents a file ready to be downloaded. The file can be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>`. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling getFile.
+    ///
     /// <https://core.telegram.org/bots/api#file>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct File {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
         pub file_size: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File path. Use `https://api.telegram.org/file/bot<token>/<file_path>` to get the file.
         pub file_path: Option<String>,
     }
+    /// Describes a Web App.
+    ///
     /// <https://core.telegram.org/bots/api#webappinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WebAppInfo {
+        /// An HTTPS URL of a Web App to be opened with additional data as specified in Initializing Web Apps
         pub url: String,
     }
     impl WebAppInfo {
@@ -2388,21 +3252,30 @@ pub mod types {
             Self { url }
         }
     }
+    /// This object represents a custom keyboard with reply options (see Introduction to bots for details and examples). Not supported in channels and for messages sent on behalf of a business account.
+    ///
     /// <https://core.telegram.org/bots/api#replykeyboardmarkup>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ReplyKeyboardMarkup {
+        /// Array of button rows, each represented by an Array of KeyboardButton objects
         pub keyboard: Vec<Vec<KeyboardButton>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Requests clients to always show the keyboard when the regular keyboard is hidden. Defaults to False, in which case the custom keyboard can be hidden and opened with a keyboard icon.
         pub is_persistent: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Requests clients to resize the keyboard vertically for optimal fit (e.g., make the keyboard smaller if there are just two rows of buttons). Defaults to False, in which case the custom keyboard is always of the same height as the app's standard keyboard.
         pub resize_keyboard: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Requests clients to hide the keyboard as soon as it's been used. The keyboard will still be available, but clients will automatically display the usual letter-keyboard in the chat - the user can press a special button in the input field to see the custom keyboard again. Defaults to False.
         pub one_time_keyboard: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The placeholder to be shown in the input field when the keyboard is active; 1-64 characters
         pub input_field_placeholder: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user requests to change the bot's language, and the bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
         pub selective: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'
         pub force_reply: Option<bool>,
     }
     impl ReplyKeyboardMarkup {
@@ -2448,27 +3321,39 @@ pub mod types {
             self
         }
     }
+    /// This object represents one button of the reply keyboard. At most one of the fields other than text, icon_custom_emoji_id, and style must be used to specify the type of the button. For simple text buttons, String can be used instead of this object to specify the button text.
+    ///
     /// <https://core.telegram.org/bots/api#keyboardbutton>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct KeyboardButton {
+        /// Text of the button. If none of the fields other than text, icon_custom_emoji_id, and style are used, it will be sent as a message when the button is pressed.
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the custom emoji shown before the text of the button. Can only be used by bots that purchased additional usernames on Fragment or in the messages directly sent by the bot to private, group and supergroup chats if the owner of the bot has a Telegram Premium subscription.
         pub icon_custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Style of the button. Must be one of “danger” (red), “success” (green) or “primary” (blue). If omitted, then an app-specific style is used.
         pub style: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If specified, pressing the button will open a list of suitable users. Identifiers of selected users will be sent to the bot in a “users_shared” service message. Available in private chats only.
         pub request_users: Option<KeyboardButtonRequestUsers>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If specified, pressing the button will open a list of suitable chats. Tapping on a chat will send its identifier to the bot in a “chat_shared” service message. Available in private chats only.
         pub request_chat: Option<KeyboardButtonRequestChat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the @BotFather Mini App or using the parameter can_manage_bots of the method setMySettings. Available in private chats only.
         pub request_managed_bot: Option<KeyboardButtonRequestManagedBot>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If True, the user's phone number will be sent as a contact when the button is pressed. Available in private chats only.
         pub request_contact: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If True, the user's current location will be sent when the button is pressed. Available in private chats only.
         pub request_location: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If specified, the user will be asked to create a poll and send it to the bot when the button is pressed. Available in private chats only.
         pub request_poll: Option<KeyboardButtonPollType>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If specified, the described Web App will be launched when the button is pressed. The Web App will be able to send a “web_app_data” service message. Available in private chats only.
         pub web_app: Option<WebAppInfo>,
     }
     impl KeyboardButton {
@@ -2535,21 +3420,30 @@ pub mod types {
             self
         }
     }
+    /// This object defines the criteria used to request suitable users. Information about the selected users will be shared with the bot when the corresponding button is pressed. More about requesting users »
+    ///
     /// <https://core.telegram.org/bots/api#keyboardbuttonrequestusers>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct KeyboardButtonRequestUsers {
+        /// Signed 32-bit identifier of the request that will be received back in the UsersShared object. Must be unique within the message.
         pub request_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request bots, pass False to request regular users. If not specified, no additional restrictions are applied.
         pub user_is_bot: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request premium users, pass False to request non-premium users. If not specified, no additional restrictions are applied.
         pub user_is_premium: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The maximum number of users to be selected; 1-10. Defaults to 1.
         pub max_quantity: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request the users' first and last names
         pub request_name: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request the users' usernames
         pub request_username: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request the users' photos
         pub request_photo: Option<bool>,
     }
     impl KeyboardButtonRequestUsers {
@@ -2595,28 +3489,41 @@ pub mod types {
             self
         }
     }
+    /// This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in the chat if appropriate. More about requesting chats ».
+    ///
     /// <https://core.telegram.org/bots/api#keyboardbuttonrequestchat>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct KeyboardButtonRequestChat {
+        /// Signed 32-bit identifier of the request, which will be received back in the ChatShared object. Must be unique within the message.
         pub request_id: i64,
+        /// Pass True to request a channel chat, pass False to request a group or a supergroup chat
         pub chat_is_channel: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request a forum supergroup, pass False to request a non-forum chat. If not specified, no additional restrictions are applied.
         pub chat_is_forum: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request a supergroup or a channel with a username, pass False to request a chat without a username. If not specified, no additional restrictions are applied.
         pub chat_has_username: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request a chat owned by the user. Otherwise, no additional restrictions are applied.
         pub chat_is_created: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A JSON-serialized object listing the required administrator rights of the user in the chat. The rights must be a superset of bot_administrator_rights. If not specified, no additional restrictions are applied.
         pub user_administrator_rights: Option<ChatAdministratorRights>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A JSON-serialized object listing the required administrator rights of the bot in the chat. The rights must be a subset of user_administrator_rights. If not specified, no additional restrictions are applied.
         pub bot_administrator_rights: Option<ChatAdministratorRights>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request a chat with the bot as a member. Otherwise, no additional restrictions are applied.
         pub bot_is_member: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request the chat's title
         pub request_title: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request the chat's username
         pub request_username: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request the chat's photo
         pub request_photo: Option<bool>,
     }
     impl KeyboardButtonRequestChat {
@@ -2687,13 +3594,18 @@ pub mod types {
             self
         }
     }
+    /// This object defines the parameters for the creation of a managed bot. Information about the created bot will be shared with the bot using the update managed_bot and a Message with the field managed_bot_created.
+    ///
     /// <https://core.telegram.org/bots/api#keyboardbuttonrequestmanagedbot>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct KeyboardButtonRequestManagedBot {
+        /// Signed 32-bit identifier of the request. Must be unique within the message.
         pub request_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Suggested name for the bot
         pub suggested_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Suggested username for the bot. The username must end with “bot”. If the user creating the bot has a Telegram Premium subscription, then the username can also end with “agent”, “ai”, “app”, “game”, or “gay”; in this case, the username will be assigned to the bot as a secondary username, and a regular username ending with “bot” will be assigned to the bot automatically.
         pub suggested_username: Option<String>,
     }
     impl KeyboardButtonRequestManagedBot {
@@ -2715,10 +3627,13 @@ pub mod types {
             self
         }
     }
+    /// This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+    ///
     /// <https://core.telegram.org/bots/api#keyboardbuttonpolltype>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct KeyboardButtonPollType {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If quiz is passed, the user will be allowed to create only polls in the quiz mode. If regular is passed, only regular polls will be allowed. Otherwise, the user will be allowed to create a poll of any type.
         pub r#type: Option<String>,
     }
     impl KeyboardButtonPollType {
@@ -2728,11 +3643,15 @@ pub mod types {
             self
         }
     }
+    /// Upon receiving a message with this object, Telegram clients will remove the current custom keyboard and display the default letter-keyboard. By default, custom keyboards are displayed until a new keyboard is sent by a bot. An exception is made for one-time keyboards that are hidden immediately after the user presses a button (see ReplyKeyboardMarkup). Not supported in channels and for messages sent on behalf of a business account.
+    ///
     /// <https://core.telegram.org/bots/api#replykeyboardremove>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ReplyKeyboardRemove {
+        /// Requests clients to remove the custom keyboard (the user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use one_time_keyboard in ReplyKeyboardMarkup)
         pub remove_keyboard: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.Example: A user votes in a poll, and the bot returns a confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
         pub selective: Option<bool>,
     }
     impl ReplyKeyboardRemove {
@@ -2748,11 +3667,15 @@ pub mod types {
             self
         }
     }
+    /// This object represents an inline keyboard that appears right next to the message it belongs to.
+    ///
     /// <https://core.telegram.org/bots/api#inlinekeyboardmarkup>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineKeyboardMarkup {
+        /// Array of button rows, each represented by an Array of InlineKeyboardButton objects
         pub inline_keyboard: Vec<Vec<InlineKeyboardButton>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'. The value of the field can't be changed when the inline keyboard is edited.
         pub force_reply: Option<bool>,
     }
     impl InlineKeyboardMarkup {
@@ -2768,35 +3691,51 @@ pub mod types {
             self
         }
     }
+    /// This object represents one button of an inline keyboard. Exactly one of the fields other than text, icon_custom_emoji_id, and style must be used to specify the type of the button.
+    ///
     /// <https://core.telegram.org/bots/api#inlinekeyboardbutton>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineKeyboardButton {
+        /// Label text on the button
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the custom emoji shown before the text of the button. Can only be used by bots that purchased additional usernames on Fragment or in the messages directly sent by the bot to private, group and supergroup chats if the owner of the bot has a Telegram Premium subscription.
         pub icon_custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Style of the button. Must be one of “danger” (red), “success” (green) or “primary” (blue). If omitted, then an app-specific style is used.
         pub style: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. HTTP or tg:// URL to be opened when the button is pressed. Links tg://user?id=\<user_id\> can be used to mention a user by their identifier without using a username, if this is allowed by their privacy settings.
         pub url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Data to be sent in a callback query to the bot when the button is pressed, 1-64 bytes
         pub callback_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account and ephemeral messages.
         pub web_app: Option<WebAppInfo>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the Telegram Login Widget. Not supported for ephemeral messages.
         pub login_url: Option<LoginUrl>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If set, pressing the button will prompt the user to select one of their chats, open that chat and insert the bot's username and the specified inline query in the input field. May be empty, in which case just the bot's username will be inserted. Not supported for messages sent in channel direct messages chats and on behalf of a business account.
         pub switch_inline_query: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If set, pressing the button will insert the bot's username and the specified inline query in the current chat's input field. May be empty, in which case only the bot's username will be inserted.This offers a quick way for the user to open your bot in inline mode in the same chat - good for selecting something from multiple options. Not supported in channels and for messages sent in channel direct messages chats and on behalf of a business account.
         pub switch_inline_query_current_chat: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If set, pressing the button will prompt the user to select one of their chats of the specified type, open that chat and insert the bot's username and the specified inline query in the input field. Not supported for messages sent in channel direct messages chats and on behalf of a business account.
         pub switch_inline_query_chosen_chat: Option<SwitchInlineQueryChosenChat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Description of the button that copies the specified text to the clipboard
         pub copy_text: Option<CopyTextButton>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Description of the game that will be launched when the user presses the button.NOTE: This type of button must always be the first button in the first row.
         pub callback_game: Option<CallbackGame>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Specify True to send a Pay button. Substrings “” and “XTR” in the button's text will be replaced with a Telegram Star icon.NOTE: This type of button must always be the first button in the first row and can only be used in invoice messages.
         pub pay: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If set, then the button is disabled and does nothing
         pub disabled: Option<DisabledButton>,
     }
     impl InlineKeyboardButton {
@@ -2887,54 +3826,83 @@ pub mod types {
             self
         }
     }
+    /// This object represents a parameter of the inline keyboard button used to automatically authorize a user. It serves as a great replacement for the Telegram Login Widget when the user is coming from Telegram. All the user needs to do is tap/click a button and confirm that they want to log in:
+    ///
     /// <https://core.telegram.org/bots/api#loginurl>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct LoginUrl {
+        /// An HTTPS URL to be opened with user authorization data added to the query string when the button is pressed. If the user refuses to provide authorization data, the original URL without information about the user will be opened. The data added is the same as described in Receiving authorization data.NOTE: You must always check the hash of the received data to verify the authentication and the integrity of the data as described in Checking authorization.
         pub url: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. New text of the button in forwarded messages
         pub forward_text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Username of a bot, which will be used for user authorization; not supported in RichMessageButton. See Setting up a bot for more details. If not specified, the current bot's username will be assumed. The url's domain must be the same as the domain linked with the bot. See Linking your domain to the bot for more details.
         pub bot_username: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to request the permission for your bot to send messages to the user
         pub request_write_access: Option<bool>,
     }
+    /// This object represents an inline button that switches the current user to inline mode in a chosen chat, with an optional default inline query.
+    ///
     /// <https://core.telegram.org/bots/api#switchinlinequerychosenchat>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct SwitchInlineQueryChosenChat {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The default inline query to be inserted in the input field. If left empty, only the bot's username will be inserted.
         pub query: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if private chats with users can be chosen
         pub allow_user_chats: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if private chats with bots can be chosen
         pub allow_bot_chats: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if group and supergroup chats can be chosen
         pub allow_group_chats: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if channel chats can be chosen
         pub allow_channel_chats: Option<bool>,
     }
+    /// This object represents an inline keyboard button that copies specified text to the clipboard.
+    ///
     /// <https://core.telegram.org/bots/api#copytextbutton>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct CopyTextButton {
+        /// The text to be copied to the clipboard; 1-256 characters
         pub text: String,
     }
+    /// This object represents a disabled button which does nothing. Currently holds no information.
+    ///
     /// <https://core.telegram.org/bots/api#disabledbutton>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct DisabledButton {}
+    /// This object represents an incoming callback query from a callback button in an inline keyboard or in a rich message. If the button that originated the query belongs to a message sent by the bot, the field message will be present, unless the field inline_message_id is used instead as specified by the parameter callback_query_mode of the method setMySettings. If the button belongs to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.
+    ///
     /// <https://core.telegram.org/bots/api#callbackquery>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct CallbackQuery {
+        /// Unique identifier for this query
         pub id: String,
+        /// Sender
         pub from: User,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message sent by the bot with the callback button that originated the query
         pub message: Option<MaybeInaccessibleMessage>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the parameter callback_query_mode of the method setMySettings.
         pub inline_message_id: Option<String>,
+        /// Global identifier, uniquely corresponding to the chat to which the message with the callback button was sent. Useful for high scores in games.
         pub chat_instance: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Data associated with the callback button. Be aware that the message that originated the query can contain no callback buttons with this data.
         pub data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Short name of a Game to be returned, serves as the unique identifier for the game
         pub game_short_name: Option<String>,
     }
+    /// This object describes the type of a query from a widget. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#widgetquerytype>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -2976,72 +3944,113 @@ pub mod types {
             }
         }
     }
+    /// The query contains data for the bot.
+    ///
     /// <https://core.telegram.org/bots/api#widgetquerytypedata>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "data")]
     pub struct WidgetQueryTypeData {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. TON wallet card of the user who sent the query, if it was sent to the bot along with the query
         pub wallet_card: Option<TonWalletCard>,
     }
+    /// The query contains data signed by a TON wallet of the user who sent the query. The data is signed for the domain bot\<bot_id\>, where \<bot_id\> is the identifier of the bot.
+    ///
     /// <https://core.telegram.org/bots/api#widgetquerytypesigndata>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "sign_data")]
     pub struct WidgetQueryTypeSignData {
+        /// The wallet that signed the data
         pub wallet: WidgetQueryWallet,
+        /// JSON-serialized signed data
         pub sign_data: String,
     }
+    /// The query notifies the bot about a transaction sent from a TON wallet of the user who sent the query.
+    ///
     /// <https://core.telegram.org/bots/api#widgetquerytypesenttransaction>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "sent_transaction")]
     pub struct WidgetQueryTypeSentTransaction {
+        /// The wallet from which the transaction was sent
         pub wallet: WidgetQueryWallet,
+        /// Value of msg_hash of the transaction
         pub msg_hash: String,
     }
+    /// This object describes a TON wallet of the user, which is used in a query from a widget.
+    ///
     /// <https://core.telegram.org/bots/api#widgetquerywallet>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WidgetQueryWallet {
+        /// Address of the wallet
         pub address: String,
+        /// Balance of the wallet, in the smallest units of the cryptocurrency, as a decimal number
         pub amount: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Hex-encoded public key of the wallet; omitted if unknown
         pub public_key: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Base64-encoded serialized StateInit of the wallet contract; omitted if and only if public_key is omitted
         pub state_init: Option<String>,
     }
+    /// This object represents an incoming query from a widget in a message sent by the bot or via the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.
+    ///
     /// <https://core.telegram.org/bots/api#widgetquery>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WidgetQuery {
+        /// Unique identifier for this query
         pub id: String,
+        /// Sender
         pub from: User,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Chat with the message containing the widget; omitted if the widget is in an inline message
         pub chat: Option<Chat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the message containing the widget; omitted if the widget is in an inline message
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the inline message containing the widget
         pub inline_message_id: Option<String>,
+        /// Global identifier, uniquely corresponding to the chat to which the message with the widget was sent
         pub chat_instance: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For widgets in inline messages, type of the chat to which the message was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”.
         pub chat_type: Option<String>,
+        /// Type of the query
         pub r#type: WidgetQueryType,
+        /// Data of the query, 1-64 bytes
         pub data: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the shared widget, which sent the query; omitted if the widget isn't shared
         pub widget_id: Option<String>,
     }
+    /// This object represents an incoming query from a forwarded message with a shared widget created by the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.
+    ///
     /// <https://core.telegram.org/bots/api#sharedwidgetquery>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SharedWidgetQuery {
+        /// Unique identifier for this query
         pub id: String,
+        /// Sender
         pub from: User,
+        /// Type of the query
         pub r#type: WidgetQueryType,
+        /// Data of the query, 1-64 bytes
         pub data: String,
+        /// Unique identifier of the shared widget, which sent the query
         pub widget_id: String,
     }
+    /// Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a business account.
+    ///
     /// <https://core.telegram.org/bots/api#forcereply>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ForceReply {
+        /// Shows reply interface to the user, as if they had manually selected the bot's message and tapped 'Reply'
         pub force_reply: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The placeholder to be shown in the input field when the reply is active; 1-64 characters
         pub input_field_placeholder: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Use this parameter if you want to force reply from specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.
         pub selective: Option<bool>,
     }
     impl ForceReply {
@@ -3063,84 +4072,139 @@ pub mod types {
             self
         }
     }
+    /// Represents a community (a group of chats).
+    ///
     /// <https://core.telegram.org/bots/api#community>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Community {
+        /// Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
         pub id: i64,
+        /// Name of the community
         pub name: String,
     }
+    /// This object represents a chat photo.
+    ///
     /// <https://core.telegram.org/bots/api#chatphoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatPhoto {
+        /// File identifier of small (160x160) chat photo. This file_id can be used only for photo download and only for as long as the photo is not changed.
         pub small_file_id: String,
+        /// Unique file identifier of small (160x160) chat photo, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub small_file_unique_id: String,
+        /// File identifier of big (640x640) chat photo. This file_id can be used only for photo download and only for as long as the photo is not changed.
         pub big_file_id: String,
+        /// Unique file identifier of big (640x640) chat photo, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub big_file_unique_id: String,
     }
+    /// Represents an invite link for a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatinvitelink>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatInviteLink {
+        /// The invite link. If the link was created by another chat administrator, then the second part of the link will be replaced with “…”.
         pub invite_link: String,
+        /// Creator of the link
         pub creator: User,
+        /// True, if users joining the chat via the link need to be approved by chat administrators
         pub creates_join_request: bool,
+        /// True, if the link is primary
         pub is_primary: bool,
+        /// True, if the link is revoked
         pub is_revoked: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Invite link name
         pub name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Point in time (Unix timestamp) when the link will expire or has expired
         pub expire_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
         pub member_limit: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of pending join requests created using this link
         pub pending_join_request_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of seconds the subscription will be active for before the next payment
         pub subscription_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The amount of Telegram Stars a user must pay initially and after each subsequent subscription period to be a member of the chat using the link
         pub subscription_price: Option<i64>,
     }
+    /// Represents the rights of an administrator in a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatadministratorrights>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatAdministratorRights {
+        /// True, if the user's presence in the chat is hidden
         pub is_anonymous: bool,
+        /// True, if the administrator can access the chat event log, get boost list, see hidden supergroup and channel members, report spam messages, ignore slow mode, and send messages to the chat without paying Telegram Stars. Implied by any other administrator privilege.
         pub can_manage_chat: bool,
+        /// True, if the administrator can delete messages of other users
         pub can_delete_messages: bool,
+        /// True, if the administrator can manage video chats
         pub can_manage_video_chats: bool,
+        /// True, if the administrator can restrict, ban or unban chat members, or access supergroup statistics
         pub can_restrict_members: bool,
+        /// True, if the administrator can add new administrators with a subset of their own privileges or demote administrators that they have promoted, directly or indirectly (promoted by administrators that were appointed by the user)
         pub can_promote_members: bool,
+        /// True, if the user is allowed to change the chat title, photo and other settings
         pub can_change_info: bool,
+        /// True, if the user is allowed to invite new users to the chat
         pub can_invite_users: bool,
+        /// True, if the administrator can post stories to the chat
         pub can_post_stories: bool,
+        /// True, if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access the chat's story archive
         pub can_edit_stories: bool,
+        /// True, if the administrator can delete stories posted by other users
         pub can_delete_stories: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the administrator can post messages in the channel, approve suggested posts, or access channel statistics; for channels only
         pub can_post_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the administrator can edit messages of other users and can pin messages; for channels only
         pub can_edit_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to pin messages; for groups and supergroups only
         pub can_pin_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to create, rename, close, and reopen forum topics; for supergroups only
         pub can_manage_topics: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the administrator can manage direct messages of the channel and decline suggested posts; for channels only
         pub can_manage_direct_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the administrator can edit the tags of regular members; for groups and supergroups only
         pub can_manage_tags: Option<bool>,
+        /// True, if the administrator can manage chat welcome messages or directly send them in the case of bots
         pub can_send_welcome_messages: bool,
     }
+    /// This object represents changes in the status of a chat member.
+    ///
     /// <https://core.telegram.org/bots/api#chatmemberupdated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatMemberUpdated {
+        /// Chat the user belongs to
         pub chat: Chat,
+        /// Performer of the action, which resulted in the change
         pub from: User,
+        /// Date the change was done in Unix time
         pub date: i64,
+        /// Previous information about the chat member
         pub old_chat_member: ChatMember,
+        /// New information about the chat member
         pub new_chat_member: ChatMember,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Chat invite link, which was used by the user to join the chat; for joining by invite link events only
         pub invite_link: Option<ChatInviteLink>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user joined the chat after sending a direct join request without using an invite link and being approved by an administrator
         pub via_join_request: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user joined the chat via a chat folder invite link
         pub via_chat_folder_invite_link: Option<bool>,
     }
+    /// This object contains information about one member of a chat. Currently, the following 6 types of chat members are supported:
+    ///
     /// <https://core.telegram.org/bots/api#chatmember>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "status")]
@@ -3206,145 +4270,234 @@ pub mod types {
             }
         }
     }
+    /// Represents a chat member that owns the chat and has all administrator privileges.
+    ///
     /// <https://core.telegram.org/bots/api#chatmemberowner>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "creator")]
     pub struct ChatMemberOwner {
+        /// Information about the user
         pub user: User,
+        /// True, if the user's presence in the chat is hidden
         pub is_anonymous: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Custom title for this user
         pub custom_title: Option<String>,
     }
+    /// Represents a chat member that has some additional privileges.
+    ///
     /// <https://core.telegram.org/bots/api#chatmemberadministrator>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "administrator")]
     pub struct ChatMemberAdministrator {
+        /// Information about the user
         pub user: User,
+        /// True, if the bot is allowed to edit administrator privileges of that user
         pub can_be_edited: bool,
+        /// True, if the user's presence in the chat is hidden
         pub is_anonymous: bool,
+        /// True, if the administrator can access the chat event log, get boost list, see hidden supergroup and channel members, report spam messages, ignore slow mode, and send messages to the chat without paying Telegram Stars. Implied by any other administrator privilege.
         pub can_manage_chat: bool,
+        /// True, if the administrator can delete messages of other users
         pub can_delete_messages: bool,
+        /// True, if the administrator can manage video chats
         pub can_manage_video_chats: bool,
+        /// True, if the administrator can restrict, ban or unban chat members, or access supergroup statistics
         pub can_restrict_members: bool,
+        /// True, if the administrator can add new administrators with a subset of their own privileges or demote administrators that they have promoted, directly or indirectly (promoted by administrators that were appointed by the user)
         pub can_promote_members: bool,
+        /// True, if the user is allowed to change the chat title, photo and other settings
         pub can_change_info: bool,
+        /// True, if the user is allowed to invite new users to the chat
         pub can_invite_users: bool,
+        /// True, if the administrator can post stories to the chat
         pub can_post_stories: bool,
+        /// True, if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access the chat's story archive
         pub can_edit_stories: bool,
+        /// True, if the administrator can delete stories posted by other users
         pub can_delete_stories: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the administrator can post messages in the channel, approve suggested posts, or access channel statistics; for channels only
         pub can_post_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the administrator can edit messages of other users and can pin messages; for channels only
         pub can_edit_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to pin messages; for groups and supergroups only
         pub can_pin_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to create, rename, close, and reopen forum topics; for supergroups only
         pub can_manage_topics: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the administrator can manage direct messages of the channel and decline suggested posts; for channels only
         pub can_manage_direct_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the administrator can edit the tags of regular members; for groups and supergroups only
         pub can_manage_tags: Option<bool>,
+        /// True, if the administrator can manage chat welcome messages or directly send them in the case of bots
         pub can_send_welcome_messages: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Custom title for this user
         pub custom_title: Option<String>,
     }
+    /// Represents a chat member that has no additional privileges or restrictions.
+    ///
     /// <https://core.telegram.org/bots/api#chatmembermember>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "member")]
     pub struct ChatMemberMember {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Tag of the member
         pub tag: Option<String>,
+        /// Information about the user
         pub user: User,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Date when the user's subscription will expire; Unix time
         pub until_date: Option<i64>,
     }
+    /// Represents a chat member that is under certain restrictions in the chat. Supergroups only.
+    ///
     /// <https://core.telegram.org/bots/api#chatmemberrestricted>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "restricted")]
     pub struct ChatMemberRestricted {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Tag of the member
         pub tag: Option<String>,
+        /// Information about the user
         pub user: User,
+        /// True, if the user is a member of the chat at the moment of the request
         pub is_member: bool,
+        /// True, if the user is allowed to send text messages, rich messages, contacts, giveaways, giveaway winners, invoices, locations and venues
         pub can_send_messages: bool,
+        /// True, if the user is allowed to send audios
         pub can_send_audios: bool,
+        /// True, if the user is allowed to send documents
         pub can_send_documents: bool,
+        /// True, if the user is allowed to send photos
         pub can_send_photos: bool,
+        /// True, if the user is allowed to send videos
         pub can_send_videos: bool,
+        /// True, if the user is allowed to send video notes
         pub can_send_video_notes: bool,
+        /// True, if the user is allowed to send voice notes
         pub can_send_voice_notes: bool,
+        /// True, if the user is allowed to send polls and checklists
         pub can_send_polls: bool,
+        /// True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
         pub can_send_other_messages: bool,
+        /// True, if the user is allowed to add web page previews to their messages
         pub can_add_web_page_previews: bool,
+        /// True, if the user is allowed to react to messages
         pub can_react_to_messages: bool,
+        /// True, if the user is allowed to edit their own tag
         pub can_edit_tag: bool,
+        /// True, if the user is allowed to change the chat title, photo and other settings
         pub can_change_info: bool,
+        /// True, if the user is allowed to invite new users to the chat
         pub can_invite_users: bool,
+        /// True, if the user is allowed to pin messages
         pub can_pin_messages: bool,
+        /// True, if the user is allowed to create forum topics
         pub can_manage_topics: bool,
+        /// Date when restrictions will be lifted for this user; Unix time. If 0, then the user is restricted forever.
         pub until_date: i64,
     }
+    /// Represents a chat member that isn't currently a member of the chat, but may join it themselves.
+    ///
     /// <https://core.telegram.org/bots/api#chatmemberleft>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "left")]
     pub struct ChatMemberLeft {
+        /// Information about the user
         pub user: User,
     }
+    /// Represents a chat member that was banned in the chat and can't return to the chat or view chat messages.
+    ///
     /// <https://core.telegram.org/bots/api#chatmemberbanned>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "kicked")]
     pub struct ChatMemberBanned {
+        /// Information about the user
         pub user: User,
+        /// Date when restrictions will be lifted for this user; Unix time. If 0, then the user is banned forever.
         pub until_date: i64,
     }
+    /// Represents a join request sent to a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatjoinrequest>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatJoinRequest {
+        /// Chat to which the request was sent
         pub chat: Chat,
+        /// User that sent the join request
         pub from: User,
+        /// Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user.
         pub user_chat_id: i64,
+        /// Date the request was sent in Unix time
         pub date: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Bio of the user
         pub bio: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Chat invite link that was used by the user to send the join request
         pub invite_link: Option<ChatInviteLink>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the join request query; for bots assigned to process join requests only. If present, then the bot must call sendChatJoinRequestWebApp or directly call answerChatJoinRequestQuery within 10 seconds.
         pub query_id: Option<String>,
     }
+    /// Describes actions that a non-administrator user is allowed to take in a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatpermissions>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ChatPermissions {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to send text messages, rich messages, contacts, giveaways, giveaway winners, invoices, locations and venues
         pub can_send_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to send audios
         pub can_send_audios: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to send documents
         pub can_send_documents: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to send photos
         pub can_send_photos: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to send videos
         pub can_send_videos: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to send video notes
         pub can_send_video_notes: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to send voice notes
         pub can_send_voice_notes: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to send polls and checklists
         pub can_send_polls: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
         pub can_send_other_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to add web page previews to their messages
         pub can_add_web_page_previews: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to react to messages. If omitted, defaults to the value of can_send_messages.
         pub can_react_to_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to edit their own tag. If omitted, defaults to the value of can_pin_messages.
         pub can_edit_tag: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to change the chat title, photo and other settings. Ignored in public supergroups.
         pub can_change_info: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to invite new users to the chat
         pub can_invite_users: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to pin messages. Ignored in public supergroups.
         pub can_pin_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the user is allowed to create forum topics. If omitted, defaults to the value of can_pin_messages.
         pub can_manage_topics: Option<bool>,
     }
     impl ChatPermissions {
@@ -3429,97 +4582,158 @@ pub mod types {
             self
         }
     }
+    /// Describes the birthdate of a user.
+    ///
     /// <https://core.telegram.org/bots/api#birthdate>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Birthdate {
+        /// Day of the user's birth; 1-31
         pub day: i64,
+        /// Month of the user's birth; 1-12
         pub month: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Year of the user's birth
         pub year: Option<i64>,
     }
+    /// Contains information about the start page settings of a Telegram Business account.
+    ///
     /// <https://core.telegram.org/bots/api#businessintro>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct BusinessIntro {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title text of the business intro
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Message text of the business intro
         pub message: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Sticker of the business intro
         pub sticker: Option<Sticker>,
     }
+    /// Contains information about the location of a Telegram Business account.
+    ///
     /// <https://core.telegram.org/bots/api#businesslocation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessLocation {
+        /// Address of the business
         pub address: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Location of the business
         pub location: Option<Location>,
     }
+    /// Describes an interval of time during which a business is open.
+    ///
     /// <https://core.telegram.org/bots/api#businessopeninghoursinterval>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessOpeningHoursInterval {
+        /// The minute's sequence number in a week, starting on Monday, marking the start of the time interval during which the business is open; 0 - 7 \* 24 \* 60
         pub opening_minute: i64,
+        /// The minute's sequence number in a week, starting on Monday, marking the end of the time interval during which the business is open; 0 - 8 \* 24 \* 60
         pub closing_minute: i64,
     }
+    /// Describes the opening hours of a business.
+    ///
     /// <https://core.telegram.org/bots/api#businessopeninghours>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessOpeningHours {
+        /// Unique name of the time zone for which the opening hours are defined
         pub time_zone_name: String,
+        /// List of time intervals describing business opening hours
         pub opening_hours: Vec<BusinessOpeningHoursInterval>,
     }
+    /// This object describes the rating of a user based on their Telegram Star spending.
+    ///
     /// <https://core.telegram.org/bots/api#userrating>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UserRating {
+        /// Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely a reason for concern.
         pub level: i64,
+        /// Numerical value of the user's rating; the higher the rating, the better
         pub rating: i64,
+        /// The rating value required to get the current level
         pub current_level_rating: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The rating value required to get to the next level; omitted if the maximum level was reached
         pub next_level_rating: Option<i64>,
     }
+    /// Describes the position of a rectangle area on a story media or a TON wallet card.
+    ///
     /// <https://core.telegram.org/bots/api#areaposition>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct AreaPosition {
+        /// The abscissa of the area's center, as a percentage of the media or the card width
         pub x_percentage: f64,
+        /// The ordinate of the area's center, as a percentage of the media or the card height
         pub y_percentage: f64,
+        /// The width of the area's rectangle, as a percentage of the media or the card width
         pub width_percentage: f64,
+        /// The height of the area's rectangle, as a percentage of the media or the card height
         pub height_percentage: f64,
+        /// The clockwise rotation angle of the rectangle, in degrees; 0-360
         pub rotation_angle: f64,
+        /// The radius of the rectangle corner rounding, as a percentage of the media or the card width
         pub corner_radius_percentage: f64,
     }
+    /// This object represents an NFT in the TON blockchain.
+    ///
     /// <https://core.telegram.org/bots/api#tonnft>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonNft {
+        /// Address of the NFT
         pub address: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Address of the collection to which the NFT belongs; omitted if unknown
         pub collection_address: Option<String>,
+        /// Index of the NFT among all NFTs from the collection as a decimal number
         pub index: String,
+        /// Name of the NFT
         pub name: String,
+        /// Description of the NFT
         pub description: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Attributes of the NFT
         pub attributes: Option<Vec<TonNftAttribute>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The unique gift corresponding to the NFT
         pub gift: Option<UniqueGift>,
     }
+    /// This object represents an attribute of an NFT in the TON blockchain.
+    ///
     /// <https://core.telegram.org/bots/api#tonnftattribute>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonNftAttribute {
+        /// Trait type of the attribute
         pub trait_type: String,
+        /// Value of the attribute
         pub value: String,
     }
+    /// This object describes a sticker on a TON wallet card.
+    ///
     /// <https://core.telegram.org/bots/api#tonwalletcardsticker>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonWalletCardSticker {
+        /// Position of the sticker on the card
         pub position: AreaPosition,
+        /// The NFT shown as the sticker
         pub nft: TonNft,
     }
+    /// This object describes a TON wallet card, which is shown on the profile page of a user to everyone.
+    ///
     /// <https://core.telegram.org/bots/api#tonwalletcard>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonWalletCard {
+        /// Address of the wallet
         pub address: String,
+        /// Balance of the wallet, in the smallest units of the cryptocurrency, as a decimal number
         pub amount: String,
+        /// Stickers placed on the card
         pub stickers: Vec<TonWalletCardSticker>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Address of the NFT of one of the stickers, whose colors must be used for the card background; omitted if the default background must be used
         pub background_nft_address: Option<String>,
     }
+    /// This object describes an emoji. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#emojitype>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -3553,18 +4767,26 @@ pub mod types {
             }
         }
     }
+    /// A regular emoji.
+    ///
     /// <https://core.telegram.org/bots/api#emojitypeemoji>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "emoji")]
     pub struct EmojiTypeEmoji {
+        /// The emoji
         pub emoji: String,
     }
+    /// A custom emoji.
+    ///
     /// <https://core.telegram.org/bots/api#emojitypecustomemoji>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "custom_emoji")]
     pub struct EmojiTypeCustomEmoji {
+        /// Identifier of the custom emoji. Use getCustomEmojiStickers to get full information about the sticker.
         pub custom_emoji_id: String,
     }
+    /// This object describes the theme of the screen for sharing a link to a user or a chat. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#chatsharetheme>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -3598,43 +4820,66 @@ pub mod types {
             }
         }
     }
+    /// The theme with emoji placed on a background.
+    ///
     /// <https://core.telegram.org/bots/api#chatsharethemeemoji>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "emoji")]
     pub struct ChatShareThemeEmoji {
+        /// The emoji; 0-6 regular or custom emoji
         pub emojis: Vec<EmojiType>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the backdrop used as the background; omitted if the default background is used. Use getChatShareThemeBackdrops to get details about the backdrop.
         pub background_backdrop_id: Option<i64>,
     }
+    /// The theme based on a unique gift owned by the user or the chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatsharethemeuniquegift>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "unique_gift")]
     pub struct ChatShareThemeUniqueGift {
+        /// The gift
         pub gift: UniqueGift,
     }
+    /// This object contains a list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatsharethemebackdrops>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatShareThemeBackdrops {
+        /// The list of backdrops
         pub backdrops: Vec<ChatShareThemeBackdrop>,
     }
+    /// This object describes a backdrop, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatsharethemebackdrop>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatShareThemeBackdrop {
+        /// Unique identifier of the backdrop
         pub id: i64,
+        /// Name of the backdrop
         pub name: String,
+        /// Colors of the backdrop
         pub colors: UniqueGiftBackdropColors,
     }
+    /// Describes the physical address of a location.
+    ///
     /// <https://core.telegram.org/bots/api#locationaddress>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct LocationAddress {
+        /// The two-letter ISO 3166-1 alpha-2 country code of the country where the location is located
         pub country_code: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. State of the location
         pub state: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. City of the location
         pub city: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Street address of the location
         pub street: Option<String>,
     }
+    /// Describes the type of a clickable area on a story. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#storyareatype>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -3692,57 +4937,88 @@ pub mod types {
             }
         }
     }
+    /// Describes a story area pointing to a location. Currently, a story can have up to 10 location areas.
+    ///
     /// <https://core.telegram.org/bots/api#storyareatypelocation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "location")]
     pub struct StoryAreaTypeLocation {
+        /// Location latitude in degrees
         pub latitude: f64,
+        /// Location longitude in degrees
         pub longitude: f64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Address of the location
         pub address: Option<LocationAddress>,
     }
+    /// Describes a story area pointing to a suggested reaction. Currently, a story can have up to 5 suggested reaction areas.
+    ///
     /// <https://core.telegram.org/bots/api#storyareatypesuggestedreaction>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "suggested_reaction")]
     pub struct StoryAreaTypeSuggestedReaction {
+        /// Type of the reaction
         pub reaction_type: ReactionType,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the reaction area has a dark background
         pub is_dark: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the reaction area corner is flipped
         pub is_flipped: Option<bool>,
     }
+    /// Describes a story area pointing to an HTTP or tg:// link. Currently, a story can have up to 3 link areas.
+    ///
     /// <https://core.telegram.org/bots/api#storyareatypelink>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "link")]
     pub struct StoryAreaTypeLink {
+        /// HTTP or tg:// URL to be opened when the area is clicked
         pub url: String,
     }
+    /// Describes a story area containing weather information. Currently, a story can have up to 3 weather areas.
+    ///
     /// <https://core.telegram.org/bots/api#storyareatypeweather>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "weather")]
     pub struct StoryAreaTypeWeather {
+        /// Temperature, in degrees Celsius
         pub temperature: f64,
+        /// Emoji representing the weather
         pub emoji: String,
+        /// A color of the area background in the ARGB format
         pub background_color: i64,
     }
+    /// Describes a story area pointing to a unique gift. Currently, a story can have at most 1 unique gift area.
+    ///
     /// <https://core.telegram.org/bots/api#storyareatypeuniquegift>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "unique_gift")]
     pub struct StoryAreaTypeUniqueGift {
+        /// Unique name of the gift
         pub name: String,
     }
+    /// Describes a clickable area on a story media.
+    ///
     /// <https://core.telegram.org/bots/api#storyarea>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StoryArea {
+        /// Position of the area
         pub position: AreaPosition,
+        /// Type of the area
         pub r#type: StoryAreaType,
     }
+    /// Represents a location to which a chat is connected.
+    ///
     /// <https://core.telegram.org/bots/api#chatlocation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatLocation {
+        /// The location to which the supergroup is connected. Can't be a live location.
         pub location: Location,
+        /// Location address; 1-64 characters, as defined by the chat owner
         pub address: String,
     }
+    /// This object describes the type of a reaction. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#reactiontype>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -3784,10 +5060,13 @@ pub mod types {
             }
         }
     }
+    /// The reaction is based on an emoji.
+    ///
     /// <https://core.telegram.org/bots/api#reactiontypeemoji>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "emoji")]
     pub struct ReactionTypeEmoji {
+        /// Reaction emoji. Currently, it can be one of "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "".
         pub emoji: String,
     }
     impl ReactionTypeEmoji {
@@ -3795,10 +5074,13 @@ pub mod types {
             Self { emoji }
         }
     }
+    /// The reaction is based on a custom emoji.
+    ///
     /// <https://core.telegram.org/bots/api#reactiontypecustomemoji>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "custom_emoji")]
     pub struct ReactionTypeCustomEmoji {
+        /// Custom emoji identifier
         pub custom_emoji_id: String,
     }
     impl ReactionTypeCustomEmoji {
@@ -3806,194 +5088,315 @@ pub mod types {
             Self { custom_emoji_id }
         }
     }
+    /// The reaction is paid.
+    ///
     /// <https://core.telegram.org/bots/api#reactiontypepaid>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "paid")]
     pub struct ReactionTypePaid {}
+    /// Represents a reaction added to a message along with the number of times it was added.
+    ///
     /// <https://core.telegram.org/bots/api#reactioncount>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ReactionCount {
+        /// Type of the reaction
         pub r#type: ReactionType,
+        /// Number of times the reaction was added
         pub total_count: i64,
     }
+    /// This object represents a change of a reaction on a message performed by a user.
+    ///
     /// <https://core.telegram.org/bots/api#messagereactionupdated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageReactionUpdated {
+        /// The chat containing the message the user reacted to
         pub chat: Chat,
+        /// Unique identifier of the message inside the chat
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The user that changed the reaction, if the user isn't anonymous
         pub user: Option<User>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The chat on behalf of which the reaction was changed, if the user is anonymous
         pub actor_chat: Option<Chat>,
+        /// Date of the change in Unix time
         pub date: i64,
+        /// Previous list of reaction types that were set by the user
         pub old_reaction: Vec<ReactionType>,
+        /// New list of reaction types that have been set by the user
         pub new_reaction: Vec<ReactionType>,
     }
+    /// This object represents reaction changes on a message with anonymous reactions.
+    ///
     /// <https://core.telegram.org/bots/api#messagereactioncountupdated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageReactionCountUpdated {
+        /// The chat containing the message
         pub chat: Chat,
+        /// Unique message identifier inside the chat
         pub message_id: i64,
+        /// Date of the change in Unix time
         pub date: i64,
+        /// List of reactions that are present on the message
         pub reactions: Vec<ReactionCount>,
     }
+    /// This object represents a forum topic.
+    ///
     /// <https://core.telegram.org/bots/api#forumtopic>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ForumTopic {
+        /// Unique identifier of the forum topic
         pub message_thread_id: i64,
+        /// Name of the topic
         pub name: String,
+        /// Color of the topic icon in RGB format
         pub icon_color: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the custom emoji shown as the topic icon
         pub icon_custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the name of the topic wasn't specified explicitly by its creator and likely needs to be changed by the bot
         pub is_name_implicit: Option<bool>,
     }
+    /// This object describes the background of a gift.
+    ///
     /// <https://core.telegram.org/bots/api#giftbackground>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GiftBackground {
+        /// Center color of the background in RGB format
         pub center_color: i64,
+        /// Edge color of the background in RGB format
         pub edge_color: i64,
+        /// Text color of the background in RGB format
         pub text_color: i64,
     }
+    /// This object represents a gift that can be sent by the bot.
+    ///
     /// <https://core.telegram.org/bots/api#gift>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Gift {
+        /// Unique identifier of the gift
         pub id: String,
+        /// The sticker that represents the gift
         pub sticker: Sticker,
+        /// The number of Telegram Stars that must be paid to send the sticker
         pub star_count: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of Telegram Stars that must be paid to upgrade the gift to a unique one
         pub upgrade_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift can only be purchased by Telegram Premium subscribers
         pub is_premium: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift can be used (after being upgraded) to customize a user's appearance
         pub has_colors: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The total number of gifts of this type that can be sent by all users; for limited gifts only
         pub total_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of remaining gifts of this type that can be sent by all users; for limited gifts only
         pub remaining_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The total number of gifts of this type that can be sent by the bot; for limited gifts only
         pub personal_total_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of remaining gifts of this type that can be sent by the bot; for limited gifts only
         pub personal_remaining_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Background of the gift
         pub background: Option<GiftBackground>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The total number of different unique gifts that can be obtained by upgrading the gift
         pub unique_gift_variant_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the chat that published the gift
         pub publisher_chat: Option<Chat>,
     }
+    /// This object represents a list of gifts.
+    ///
     /// <https://core.telegram.org/bots/api#gifts>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Gifts {
+        /// The list of gifts
         pub gifts: Vec<Gift>,
     }
+    /// This object describes the model of a unique gift.
+    ///
     /// <https://core.telegram.org/bots/api#uniquegiftmodel>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftModel {
+        /// Name of the model
         pub name: String,
+        /// The sticker that represents the unique gift
         pub sticker: Sticker,
+        /// The number of unique gifts that receive this model for every 1000 gift upgrades. Always 0 for crafted gifts.
         pub rarity_per_mille: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Rarity of the model if it is a crafted model. Currently, can be “uncommon”, “rare”, “epic”, or “legendary”.
         pub rarity: Option<String>,
     }
+    /// This object describes the symbol shown on the pattern of a unique gift.
+    ///
     /// <https://core.telegram.org/bots/api#uniquegiftsymbol>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftSymbol {
+        /// Name of the symbol
         pub name: String,
+        /// The sticker that represents the unique gift
         pub sticker: Sticker,
+        /// The number of unique gifts that receive this symbol for every 1000 gifts upgraded
         pub rarity_per_mille: i64,
     }
+    /// This object describes the colors of the backdrop of a unique gift.
+    ///
     /// <https://core.telegram.org/bots/api#uniquegiftbackdropcolors>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftBackdropColors {
+        /// The color in the center of the backdrop in RGB format
         pub center_color: i64,
+        /// The color on the edges of the backdrop in RGB format
         pub edge_color: i64,
+        /// The color to be applied to the symbol in RGB format
         pub symbol_color: i64,
+        /// The color for the text on the backdrop in RGB format
         pub text_color: i64,
     }
+    /// This object describes the backdrop of a unique gift.
+    ///
     /// <https://core.telegram.org/bots/api#uniquegiftbackdrop>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftBackdrop {
+        /// Name of the backdrop
         pub name: String,
+        /// Colors of the backdrop
         pub colors: UniqueGiftBackdropColors,
+        /// The number of unique gifts that receive this backdrop for every 1000 gifts upgraded
         pub rarity_per_mille: i64,
     }
+    /// This object contains information about the color scheme for a user's name, message replies and link previews based on a unique gift.
+    ///
     /// <https://core.telegram.org/bots/api#uniquegiftcolors>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftColors {
+        /// Custom emoji identifier of the unique gift's model
         pub model_custom_emoji_id: String,
+        /// Custom emoji identifier of the unique gift's symbol
         pub symbol_custom_emoji_id: String,
+        /// Main color used in light themes; RGB format
         pub light_theme_main_color: i64,
+        /// List of 1-3 additional colors used in light themes; RGB format
         pub light_theme_other_colors: Vec<i64>,
+        /// Main color used in dark themes; RGB format
         pub dark_theme_main_color: i64,
+        /// List of 1-3 additional colors used in dark themes; RGB format
         pub dark_theme_other_colors: Vec<i64>,
     }
+    /// This object describes a unique gift that was upgraded from a regular gift.
+    ///
     /// <https://core.telegram.org/bots/api#uniquegift>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGift {
+        /// Identifier of the regular gift from which the gift was upgraded
         pub gift_id: String,
+        /// Human-readable name of the regular gift from which this unique gift was upgraded
         pub base_name: String,
+        /// Unique name of the gift. This name can be used in <https://t.me/nft/>... links and story areas.
         pub name: String,
+        /// Unique number of the upgraded gift among gifts upgraded from the same regular gift
         pub number: i64,
+        /// Model of the gift
         pub model: UniqueGiftModel,
+        /// Symbol of the gift
         pub symbol: UniqueGiftSymbol,
+        /// Backdrop of the gift
         pub backdrop: UniqueGiftBackdrop,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the original regular gift was exclusively purchasable by Telegram Premium subscribers
         pub is_premium: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift was used to craft another gift and isn't available anymore
         pub is_burned: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift is assigned from the TON blockchain and can't be resold or transferred in Telegram
         pub is_from_blockchain: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The color scheme that can be used by the gift's owner for the chat's name, replies to messages and link previews; for business account gifts and gifts that are currently on sale only
         pub colors: Option<UniqueGiftColors>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the chat that published the gift
         pub publisher_chat: Option<Chat>,
     }
+    /// Describes a service message about a regular gift that was sent or received.
+    ///
     /// <https://core.telegram.org/bots/api#giftinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GiftInfo {
+        /// Information about the gift
         pub gift: Gift,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the received gift for the bot; only present for gifts received on behalf of business accounts
         pub owned_gift_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of Telegram Stars that can be claimed by the receiver by converting the gift; omitted if conversion to Telegram Stars is impossible
         pub convert_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of Telegram Stars that were prepaid for the ability to upgrade the gift
         pub prepaid_upgrade_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift's upgrade was purchased after the gift was sent
         pub is_upgrade_separate: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift can be upgraded to a unique gift
         pub can_be_upgraded: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Text of the message that was added to the gift
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the text
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
         pub is_private: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique number reserved for this gift when upgraded. See the number field in UniqueGift.
         pub unique_gift_number: Option<i64>,
     }
+    /// Describes a service message about a unique gift that was sent or received.
+    ///
     /// <https://core.telegram.org/bots/api#uniquegiftinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftInfo {
+        /// Information about the gift
         pub gift: UniqueGift,
+        /// Origin of the gift. Currently, either “upgrade” for gifts upgraded from regular gifts, “transfer” for gifts transferred from other users or channels, “resale” for gifts bought from other users, “gifted_upgrade” for upgrades purchased after the gift was sent, or “offer” for gifts bought or sold through gift purchase offers.
         pub origin: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Text of the message that was added to the gift
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the text
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
         pub is_private: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For gifts bought from other users, the currency in which the payment for the gift was done. Currently, one of “XTR” for Telegram Stars or “TON” for TON grams.
         pub last_resale_currency: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For gifts bought from other users, the price paid for the gift in either Telegram Stars or nanograms
         pub last_resale_amount: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the received gift for the bot; only present for gifts received on behalf of business accounts
         pub owned_gift_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of Telegram Stars that must be paid to transfer the gift; omitted if the bot cannot transfer the gift
         pub transfer_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Point in time (Unix timestamp) when the gift can be transferred. If it is in the past, then the gift can be transferred now.
         pub next_transfer_date: Option<i64>,
     }
+    /// This object describes a gift received and owned by a user or a chat. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#ownedgift>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -4027,93 +5430,144 @@ pub mod types {
             }
         }
     }
+    /// Describes a regular gift owned by a user or a chat.
+    ///
     /// <https://core.telegram.org/bots/api#ownedgiftregular>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "regular")]
     pub struct OwnedGiftRegular {
+        /// Information about the regular gift
         pub gift: Gift,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the gift for the bot; for gifts received on behalf of business accounts only
         pub owned_gift_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Sender of the gift if it is a known user
         pub sender_user: Option<User>,
+        /// Date the gift was sent in Unix time
         pub send_date: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Text of the message that was added to the gift
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in the text
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
         pub is_private: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift is displayed on the account's profile page; for gifts received on behalf of business accounts only
         pub is_saved: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift can be upgraded to a unique gift; for gifts received on behalf of business accounts only
         pub can_be_upgraded: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift was refunded and isn't available anymore
         pub was_refunded: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of Telegram Stars that can be claimed by the receiver instead of the gift; omitted if the gift cannot be converted to Telegram Stars; for gifts received on behalf of business accounts only
         pub convert_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of Telegram Stars that were paid for the ability to upgrade the gift
         pub prepaid_upgrade_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift's upgrade was purchased after the gift was sent; for gifts received on behalf of business accounts only
         pub is_upgrade_separate: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique number reserved for this gift when upgraded. See the number field in UniqueGift.
         pub unique_gift_number: Option<i64>,
     }
+    /// Describes a unique gift received and owned by a user or a chat.
+    ///
     /// <https://core.telegram.org/bots/api#ownedgiftunique>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "unique")]
     pub struct OwnedGiftUnique {
+        /// Information about the unique gift
         pub gift: UniqueGift,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Unique identifier of the received gift for the bot; for gifts received on behalf of business accounts only
         pub owned_gift_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Sender of the gift if it is a known user
         pub sender_user: Option<User>,
+        /// Date the gift was sent in Unix time
         pub send_date: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift is displayed on the account's profile page; for gifts received on behalf of business accounts only
         pub is_saved: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the gift can be transferred to another owner; for gifts received on behalf of business accounts only
         pub can_be_transferred: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of Telegram Stars that must be paid to transfer the gift; omitted if the bot cannot transfer the gift
         pub transfer_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Point in time (Unix timestamp) when the gift can be transferred. If it is in the past, then the gift can be transferred now.
         pub next_transfer_date: Option<i64>,
     }
+    /// Contains the list of gifts received and owned by a user or a chat.
+    ///
     /// <https://core.telegram.org/bots/api#ownedgifts>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct OwnedGifts {
+        /// The total number of gifts owned by the user or the chat
         pub total_count: i64,
+        /// The list of gifts
         pub gifts: Vec<OwnedGift>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Offset for the next request. If empty, then there are no more results.
         pub next_offset: Option<String>,
     }
+    /// This object describes the access settings of a bot.
+    ///
     /// <https://core.telegram.org/bots/api#botaccesssettings>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotAccessSettings {
+        /// True, if only selected users can access the bot. The bot's owner can always access it.
         pub is_access_restricted: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The list of other users who have access to the bot if the access is restricted
         pub added_users: Option<Vec<User>>,
     }
+    /// This object describes the types of gifts that can be gifted to a user or a chat.
+    ///
     /// <https://core.telegram.org/bots/api#acceptedgifttypes>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct AcceptedGiftTypes {
+        /// True, if unlimited regular gifts are accepted
         pub unlimited_gifts: bool,
+        /// True, if limited regular gifts are accepted
         pub limited_gifts: bool,
+        /// True, if unique gifts or gifts that can be upgraded to unique for free are accepted
         pub unique_gifts: bool,
+        /// True, if a Telegram Premium subscription is accepted
         pub premium_subscription: bool,
+        /// True, if transfers of unique gifts from channels are accepted
         pub gifts_from_channels: bool,
     }
+    /// Describes an amount of Telegram Stars.
+    ///
     /// <https://core.telegram.org/bots/api#staramount>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StarAmount {
+        /// Integer amount of Telegram Stars, rounded to 0; can be negative
         pub amount: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of 1/1000000000 shares of Telegram Stars; from -999999999 to 999999999; can be negative if and only if amount is non-positive
         pub nanostar_amount: Option<i64>,
     }
+    /// This object represents a bot command.
+    ///
     /// <https://core.telegram.org/bots/api#botcommand>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotCommand {
+        /// Text of the command; 1-32 characters. Can contain only lowercase English letters, digits and underscores.
         pub command: String,
+        /// Description of the command; 1-256 characters
         pub description: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the command sends an ephemeral message, which can be seen only by the sender of the message and the bot
         pub is_ephemeral: Option<bool>,
     }
     impl BotCommand {
@@ -4130,6 +5584,8 @@ pub mod types {
             self
         }
     }
+    /// This object represents the scope to which bot commands are applied. Currently, the following 7 scopes are supported:
+    ///
     /// <https://core.telegram.org/bots/api#botcommandscope>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -4203,26 +5659,37 @@ pub mod types {
             }
         }
     }
+    /// Represents the default scope of bot commands. Default commands are used if no commands with a narrower scope are specified for the user.
+    ///
     /// <https://core.telegram.org/bots/api#botcommandscopedefault>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "default")]
     pub struct BotCommandScopeDefault {}
+    /// Represents the scope of bot commands, covering all private chats.
+    ///
     /// <https://core.telegram.org/bots/api#botcommandscopeallprivatechats>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "all_private_chats")]
     pub struct BotCommandScopeAllPrivateChats {}
+    /// Represents the scope of bot commands, covering all group and supergroup chats.
+    ///
     /// <https://core.telegram.org/bots/api#botcommandscopeallgroupchats>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "all_group_chats")]
     pub struct BotCommandScopeAllGroupChats {}
+    /// Represents the scope of bot commands, covering all group and supergroup chat administrators.
+    ///
     /// <https://core.telegram.org/bots/api#botcommandscopeallchatadministrators>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "all_chat_administrators")]
     pub struct BotCommandScopeAllChatAdministrators {}
+    /// Represents the scope of bot commands, covering a specific chat.
+    ///
     /// <https://core.telegram.org/bots/api#botcommandscopechat>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat")]
     pub struct BotCommandScopeChat {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username. Channel direct messages chats and channel chats aren't supported.
         pub chat_id: ChatId,
     }
     impl BotCommandScopeChat {
@@ -4230,10 +5697,13 @@ pub mod types {
             Self { chat_id }
         }
     }
+    /// Represents the scope of bot commands, covering all administrators of a specific group or supergroup chat.
+    ///
     /// <https://core.telegram.org/bots/api#botcommandscopechatadministrators>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat_administrators")]
     pub struct BotCommandScopeChatAdministrators {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username. Channel direct messages chats and channel chats aren't supported.
         pub chat_id: ChatId,
     }
     impl BotCommandScopeChatAdministrators {
@@ -4241,11 +5711,15 @@ pub mod types {
             Self { chat_id }
         }
     }
+    /// Represents the scope of bot commands, covering a specific member of a group or supergroup chat.
+    ///
     /// <https://core.telegram.org/bots/api#botcommandscopechatmember>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat_member")]
     pub struct BotCommandScopeChatMember {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username. Channel direct messages chats and channel chats aren't supported.
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
     }
     impl BotCommandScopeChatMember {
@@ -4253,21 +5727,32 @@ pub mod types {
             Self { chat_id, user_id }
         }
     }
+    /// This object represents the bot's name.
+    ///
     /// <https://core.telegram.org/bots/api#botname>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotName {
+        /// The bot's name
         pub name: String,
     }
+    /// This object represents the bot's description.
+    ///
     /// <https://core.telegram.org/bots/api#botdescription>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotDescription {
+        /// The bot's description
         pub description: String,
     }
+    /// This object represents the bot's short description.
+    ///
     /// <https://core.telegram.org/bots/api#botshortdescription>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotShortDescription {
+        /// The bot's short description
         pub short_description: String,
     }
+    /// This object describes the bot's menu button in a private chat. It should be one of
+    ///
     /// <https://core.telegram.org/bots/api#menubutton>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -4309,15 +5794,21 @@ pub mod types {
             }
         }
     }
+    /// Represents a menu button, which opens the bot's list of commands.
+    ///
     /// <https://core.telegram.org/bots/api#menubuttoncommands>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "commands")]
     pub struct MenuButtonCommands {}
+    /// Represents a menu button, which launches a Web App.
+    ///
     /// <https://core.telegram.org/bots/api#menubuttonwebapp>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "web_app")]
     pub struct MenuButtonWebApp {
+        /// Text on the button
         pub text: String,
+        /// Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Alternatively, a t.me link to a Web App of the bot can be specified in the object instead of the Web App's URL, in which case the Web App will be opened as if the user pressed the link.
         pub web_app: WebAppInfo,
     }
     impl MenuButtonWebApp {
@@ -4325,10 +5816,14 @@ pub mod types {
             Self { text, web_app }
         }
     }
+    /// Describes that no specific value for the menu button was set.
+    ///
     /// <https://core.telegram.org/bots/api#menubuttondefault>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "default")]
     pub struct MenuButtonDefault {}
+    /// This object describes the source of a chat boost. It can be one of
+    ///
     /// <https://core.telegram.org/bots/api#chatboostsource>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "source")]
@@ -4370,148 +5865,233 @@ pub mod types {
             }
         }
     }
+    /// The boost was obtained by subscribing to Telegram Premium or by gifting a Telegram Premium subscription to another user.
+    ///
     /// <https://core.telegram.org/bots/api#chatboostsourcepremium>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "premium")]
     pub struct ChatBoostSourcePremium {
+        /// User that boosted the chat
         pub user: User,
     }
+    /// The boost was obtained by the creation of Telegram Premium gift codes to boost a chat. Each such code boosts the chat 4 times for the duration of the corresponding Telegram Premium subscription.
+    ///
     /// <https://core.telegram.org/bots/api#chatboostsourcegiftcode>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "gift_code")]
     pub struct ChatBoostSourceGiftCode {
+        /// User for whom the gift code was created
         pub user: User,
     }
+    /// The boost was obtained by the creation of a Telegram Premium or a Telegram Star giveaway. This boosts the chat 4 times for the duration of the corresponding Telegram Premium subscription for Telegram Premium giveaways and prize_star_count / 500 times for one year for Telegram Star giveaways.
+    ///
     /// <https://core.telegram.org/bots/api#chatboostsourcegiveaway>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "giveaway")]
     pub struct ChatBoostSourceGiveaway {
+        /// Identifier of a message in the chat with the giveaway; the message could have been deleted already. May be 0 if the message isn't sent yet.
         pub giveaway_message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User that won the prize in the giveaway if any; for Telegram Premium giveaways only
         pub user: Option<User>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
         pub prize_star_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the giveaway was completed, but there was no user to win the prize
         pub is_unclaimed: Option<bool>,
     }
+    /// This object contains information about a chat boost.
+    ///
     /// <https://core.telegram.org/bots/api#chatboost>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBoost {
+        /// Unique identifier of the boost
         pub boost_id: String,
+        /// Point in time (Unix timestamp) when the chat was boosted
         pub add_date: i64,
+        /// Point in time (Unix timestamp) when the boost will automatically expire, unless the booster's Telegram Premium subscription is prolonged
         pub expiration_date: i64,
+        /// Source of the added boost
         pub source: ChatBoostSource,
     }
+    /// This object represents a boost added to a chat or changed.
+    ///
     /// <https://core.telegram.org/bots/api#chatboostupdated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBoostUpdated {
+        /// Chat which was boosted
         pub chat: Chat,
+        /// Information about the chat boost
         pub boost: ChatBoost,
     }
+    /// This object represents a boost removed from a chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatboostremoved>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBoostRemoved {
+        /// Chat which was boosted
         pub chat: Chat,
+        /// Unique identifier of the boost
         pub boost_id: String,
+        /// Point in time (Unix timestamp) when the boost was removed
         pub remove_date: i64,
+        /// Source of the removed boost
         pub source: ChatBoostSource,
     }
+    /// Describes a service message about the chat owner leaving the chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatownerleft>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ChatOwnerLeft {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The user who will become the new owner of the chat if the previous owner does not return to the chat
         pub new_owner: Option<User>,
     }
+    /// Describes a service message about an ownership change in the chat.
+    ///
     /// <https://core.telegram.org/bots/api#chatownerchanged>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatOwnerChanged {
+        /// The new owner of the chat
         pub new_owner: User,
     }
+    /// This object represents a list of boosts added to a chat by a user.
+    ///
     /// <https://core.telegram.org/bots/api#userchatboosts>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UserChatBoosts {
+        /// The list of boosts added to the chat by the user
         pub boosts: Vec<ChatBoost>,
     }
+    /// Represents the rights of a business bot.
+    ///
     /// <https://core.telegram.org/bots/api#businessbotrights>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct BusinessBotRights {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can send and edit messages in the private chats that had incoming messages in the last 24 hours
         pub can_reply: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can mark incoming private messages as read
         pub can_read_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can delete messages sent by the bot
         pub can_delete_sent_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can delete all private messages in managed chats
         pub can_delete_all_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can edit the first and last name of the business account
         pub can_edit_name: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can edit the bio of the business account
         pub can_edit_bio: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can edit the profile photo of the business account
         pub can_edit_profile_photo: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can edit the username of the business account
         pub can_edit_username: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can change the privacy settings pertaining to gifts for the business account
         pub can_change_gift_settings: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can view gifts and the amount of Telegram Stars owned by the business account
         pub can_view_gifts_and_stars: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can convert regular gifts owned by the business account to Telegram Stars
         pub can_convert_gifts_to_stars: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can transfer and upgrade gifts owned by the business account
         pub can_transfer_and_upgrade_gifts: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can transfer Telegram Stars received by the business account to its own account, or use them to upgrade and transfer gifts
         pub can_transfer_stars: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the bot can post, edit and delete stories on behalf of the business account
         pub can_manage_stories: Option<bool>,
     }
+    /// Describes the connection of the bot with a business account.
+    ///
     /// <https://core.telegram.org/bots/api#businessconnection>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessConnection {
+        /// Unique identifier of the business connection
         pub id: String,
+        /// Business account user that created the business connection
         pub user: User,
+        /// Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
         pub user_chat_id: i64,
+        /// Date the connection was established in Unix time
         pub date: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Rights of the business bot
         pub rights: Option<BusinessBotRights>,
+        /// True, if the connection is active
         pub is_enabled: bool,
     }
+    /// This object is received when messages are deleted from a connected business account.
+    ///
     /// <https://core.telegram.org/bots/api#businessmessagesdeleted>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessMessagesDeleted {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Information about a chat in the business account. The bot may not have access to the chat or the corresponding user.
         pub chat: Chat,
+        /// The list of identifiers of deleted messages in the chat of the business account
         pub message_ids: Vec<i64>,
     }
+    /// Describes an inline message sent by a Web App on behalf of a user.
+    ///
     /// <https://core.telegram.org/bots/api#sentwebappmessage>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct SentWebAppMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message.
         pub inline_message_id: Option<String>,
     }
+    /// Describes an inline message sent by a guest bot.
+    ///
     /// <https://core.telegram.org/bots/api#sentguestmessage>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SentGuestMessage {
+        /// Identifier of the sent inline message
         pub inline_message_id: String,
     }
+    /// Describes an inline message to be sent by a user of a Mini App.
+    ///
     /// <https://core.telegram.org/bots/api#preparedinlinemessage>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PreparedInlineMessage {
+        /// Unique identifier of the prepared message
         pub id: String,
+        /// Expiration date of the prepared message, in Unix time. Expired prepared messages can no longer be used.
         pub expiration_date: i64,
     }
+    /// Describes a keyboard button to be used by a user of a Mini App.
+    ///
     /// <https://core.telegram.org/bots/api#preparedkeyboardbutton>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PreparedKeyboardButton {
+        /// Unique identifier of the keyboard button
         pub id: String,
     }
+    /// Describes why a request was unsuccessful.
+    ///
     /// <https://core.telegram.org/bots/api#responseparameters>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ResponseParameters {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
         pub migrate_to_chat_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. In case of exceeding flood control, the number of seconds left to wait before the request can be repeated
         pub retry_after: Option<i64>,
     }
+    /// This object represents the content of a media message to be sent. It should be one of
+    ///
     /// <https://core.telegram.org/bots/api#inputmedia>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -4577,28 +6157,40 @@ pub mod types {
             }
         }
     }
+    /// Represents an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmediaanimation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "animation")]
     pub struct InputMediaAnimation {
+        /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub media: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the animation to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the animation caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Animation width
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Animation height
         pub height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Animation duration in seconds
         pub duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the animation needs to be covered with a spoiler animation
         pub has_spoiler: Option<bool>,
     }
     impl InputMediaAnimation {
@@ -4662,24 +6254,34 @@ pub mod types {
             self
         }
     }
+    /// Represents an audio file to be treated as music to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmediaaudio>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "audio")]
     pub struct InputMediaAudio {
+        /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub media: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the audio to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the audio caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Duration of the audio in seconds
         pub duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Performer of the audio
         pub performer: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title of the audio
         pub title: Option<String>,
     }
     impl InputMediaAudio {
@@ -4731,20 +6333,28 @@ pub mod types {
             self
         }
     }
+    /// Represents a general file to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmediadocument>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "document")]
     pub struct InputMediaDocument {
+        /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub media: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the document to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the document caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data. Always True, if the document is sent as part of an album.
         pub disable_content_type_detection: Option<bool>,
     }
     impl InputMediaDocument {
@@ -4784,10 +6394,13 @@ pub mod types {
             self
         }
     }
+    /// Represents an HTTP link to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmedialink>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "link")]
     pub struct InputMediaLink {
+        /// HTTP URL of the link
         pub url: String,
     }
     impl InputMediaLink {
@@ -4795,21 +6408,30 @@ pub mod types {
             Self { url }
         }
     }
+    /// Represents a live photo to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmedialivephoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "live_photo")]
     pub struct InputMediaLivePhoto {
+        /// Video of the live photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
         pub media: String,
+        /// The static photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
         pub photo: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the live photo to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the live photo caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the live photo needs to be covered with a spoiler animation
         pub has_spoiler: Option<bool>,
     }
     impl InputMediaLivePhoto {
@@ -4850,13 +6472,18 @@ pub mod types {
             self
         }
     }
+    /// Represents a location to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmedialocation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "location")]
     pub struct InputMediaLocation {
+        /// Latitude of the location
         pub latitude: f64,
+        /// Longitude of the location
         pub longitude: f64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The radius of uncertainty for the location, measured in meters; 0-1500
         pub horizontal_accuracy: Option<f64>,
     }
     impl InputMediaLocation {
@@ -4873,20 +6500,28 @@ pub mod types {
             self
         }
     }
+    /// Represents a photo to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmediaphoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct InputMediaPhoto {
+        /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub media: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the photo to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the photo caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the photo needs to be covered with a spoiler animation
         pub has_spoiler: Option<bool>,
     }
     impl InputMediaPhoto {
@@ -4926,12 +6561,16 @@ pub mod types {
             self
         }
     }
+    /// Represents a sticker file to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmediasticker>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "sticker")]
     pub struct InputMediaSticker {
+        /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a .WEBP sticker from the Internet, or pass “attach://\<file_attach_name\>” to upload a new .WEBP, .TGS, or .WEBM sticker using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub media: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Emoji associated with the sticker; only for just uploaded stickers
         pub emoji: Option<String>,
     }
     impl InputMediaSticker {
@@ -4944,21 +6583,31 @@ pub mod types {
             self
         }
     }
+    /// Represents a venue to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmediavenue>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "venue")]
     pub struct InputMediaVenue {
+        /// Latitude of the location
         pub latitude: f64,
+        /// Longitude of the location
         pub longitude: f64,
+        /// Name of the venue
         pub title: String,
+        /// Address of the venue
         pub address: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Foursquare identifier of the venue
         pub foursquare_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
         pub foursquare_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Google Places identifier of the venue
         pub google_place_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Google Places type of the venue. (See supported types.)
         pub google_place_type: Option<String>,
     }
     impl InputMediaVenue {
@@ -4995,34 +6644,49 @@ pub mod types {
             self
         }
     }
+    /// Represents a video to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmediavideo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct InputMediaVideo {
+        /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub media: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub cover: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Start timestamp for the video in the message
         pub start_timestamp: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the video to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the video caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video width
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video height
         pub height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video duration in seconds
         pub duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the uploaded video is suitable for streaming
         pub supports_streaming: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the video needs to be covered with a spoiler animation
         pub has_spoiler: Option<bool>,
     }
     impl InputMediaVideo {
@@ -5104,18 +6768,26 @@ pub mod types {
             self
         }
     }
+    /// Represents a voice message file to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputmediavoicenote>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputMediaVoiceNote {
+        /// Type of the media, must be voice_note
         pub r#type: String,
+        /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub media: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the voice message to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the voice message caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Duration of the voice message in seconds
         pub duration: Option<i64>,
     }
     impl InputMediaVoiceNote {
@@ -5150,8 +6822,12 @@ pub mod types {
             self
         }
     }
+    /// This object represents the contents of a file to be uploaded. Must be posted using multipart/form-data in the usual way that files are uploaded via the browser.
+    ///
     /// <https://core.telegram.org/bots/api#inputfile>
     pub use crate::InputFile;
+    /// This object describes the paid media to be sent. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#inputpaidmedia>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -5193,11 +6869,15 @@ pub mod types {
             }
         }
     }
+    /// The paid media to send is a live photo.
+    ///
     /// <https://core.telegram.org/bots/api#inputpaidmedialivephoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "live_photo")]
     pub struct InputPaidMediaLivePhoto {
+        /// Video of the live photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
         pub media: String,
+        /// The static photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
         pub photo: String,
     }
     impl InputPaidMediaLivePhoto {
@@ -5205,10 +6885,13 @@ pub mod types {
             Self { media, photo }
         }
     }
+    /// The paid media to send is a photo.
+    ///
     /// <https://core.telegram.org/bots/api#inputpaidmediaphoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct InputPaidMediaPhoto {
+        /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub media: String,
     }
     impl InputPaidMediaPhoto {
@@ -5216,24 +6899,34 @@ pub mod types {
             Self { media }
         }
     }
+    /// The paid media to send is a video.
+    ///
     /// <https://core.telegram.org/bots/api#inputpaidmediavideo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct InputPaidMediaVideo {
+        /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub media: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub cover: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Start timestamp for the video in the message
         pub start_timestamp: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video width
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video height
         pub height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video duration in seconds
         pub duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the uploaded video is suitable for streaming
         pub supports_streaming: Option<bool>,
     }
     impl InputPaidMediaVideo {
@@ -5285,6 +6978,8 @@ pub mod types {
             self
         }
     }
+    /// This object describes a profile photo to set. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#inputprofilephoto>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -5318,10 +7013,13 @@ pub mod types {
             }
         }
     }
+    /// A static profile photo in the .JPG format.
+    ///
     /// <https://core.telegram.org/bots/api#inputprofilephotostatic>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "static")]
     pub struct InputProfilePhotoStatic {
+        /// The static profile photo. Profile photos can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the photo was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub photo: String,
     }
     impl InputProfilePhotoStatic {
@@ -5329,12 +7027,16 @@ pub mod types {
             Self { photo }
         }
     }
+    /// An animated profile photo in the MPEG4 format.
+    ///
     /// <https://core.telegram.org/bots/api#inputprofilephotoanimated>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "animated")]
     pub struct InputProfilePhotoAnimated {
+        /// The animated profile photo. Profile photos can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the photo was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub animation: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Timestamp in seconds of the frame that will be used as the static profile photo. Defaults to 0.0.
         pub main_frame_timestamp: Option<f64>,
     }
     impl InputProfilePhotoAnimated {
@@ -5350,6 +7052,8 @@ pub mod types {
             self
         }
     }
+    /// This object describes the content of a story to post. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#inputstorycontent>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -5383,10 +7087,13 @@ pub mod types {
             }
         }
     }
+    /// Describes a photo to post as a story.
+    ///
     /// <https://core.telegram.org/bots/api#inputstorycontentphoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct InputStoryContentPhoto {
+        /// The photo to post as a story. The photo must be of the size 1080x1920 and must not exceed 10 MB. The photo can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the photo was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub photo: String,
     }
     impl InputStoryContentPhoto {
@@ -5394,16 +7101,22 @@ pub mod types {
             Self { photo }
         }
     }
+    /// Describes a video to post as a story.
+    ///
     /// <https://core.telegram.org/bots/api#inputstorycontentvideo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct InputStoryContentVideo {
+        /// The video to post as a story. The video must be of the size 720x1280, streamable, encoded with H.265 codec, with key frames added each second in the MPEG4 format, and must not exceed 30 MB. The video can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the video was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub video: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Precise duration of the video in seconds; 0-60
         pub duration: Option<f64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Timestamp in seconds of the frame that will be used as the static cover for the story. Defaults to 0.0.
         pub cover_frame_timestamp: Option<f64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the video has no sound
         pub is_animation: Option<bool>,
     }
     impl InputStoryContentVideo {
@@ -5431,49 +7144,79 @@ pub mod types {
             self
         }
     }
+    /// This object represents a sticker.
+    ///
     /// <https://core.telegram.org/bots/api#sticker>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Sticker {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// Type of the sticker, currently one of “regular”, “mask”, “custom_emoji”. The type of the sticker is independent from its format, which is determined by the fields is_animated and is_video.
         pub r#type: String,
+        /// Sticker width
         pub width: i64,
+        /// Sticker height
         pub height: i64,
+        /// True, if the sticker is animated
         pub is_animated: bool,
+        /// True, if the sticker is a video sticker
         pub is_video: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Sticker thumbnail in the .WEBP or .JPG format
         pub thumbnail: Option<PhotoSize>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Emoji associated with the sticker
         pub emoji: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Name of the sticker set to which the sticker belongs
         pub set_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For premium regular stickers, premium animation for the sticker
         pub premium_animation: Option<File>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For mask stickers, the position where the mask should be placed
         pub mask_position: Option<MaskPosition>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For custom emoji stickers, unique identifier of the custom emoji
         pub custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos, or another appropriate color in other places
         pub needs_repainting: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. File size in bytes
         pub file_size: Option<i64>,
     }
+    /// This object represents a sticker set.
+    ///
     /// <https://core.telegram.org/bots/api#stickerset>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StickerSet {
+        /// Sticker set name
         pub name: String,
+        /// Sticker set title
         pub title: String,
+        /// Type of stickers in the set, currently one of “regular”, “mask”, “custom_emoji”
         pub sticker_type: String,
+        /// List of all set stickers
         pub stickers: Vec<Sticker>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Sticker set thumbnail in the .WEBP, .TGS, or .WEBM format
         pub thumbnail: Option<PhotoSize>,
     }
+    /// This object describes the position on faces where a mask should be placed by default.
+    ///
     /// <https://core.telegram.org/bots/api#maskposition>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MaskPosition {
+        /// The part of the face relative to which the mask should be placed. One of “forehead”, “eyes”, “mouth”, or “chin”.
         pub point: String,
+        /// Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place the mask just to the left of the default mask position.
         pub x_shift: f64,
+        /// Shift by Y-axis measured in heights of the mask scaled to the face size, from top to bottom. For example, 1.0 will place the mask just below the default mask position.
         pub y_shift: f64,
+        /// Mask scaling coefficient. For example, 2.0 means double size.
         pub scale: f64,
     }
     impl MaskPosition {
@@ -5486,15 +7229,22 @@ pub mod types {
             }
         }
     }
+    /// This object describes a sticker to be added to a sticker set.
+    ///
     /// <https://core.telegram.org/bots/api#inputsticker>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputSticker {
+        /// The added sticker. Pass a file_id as a String to send a file that already exists on the Telegram servers, pass an HTTP URL as a String for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new file using multipart/form-data under \<file_attach_name\> name. Animated and video stickers can't be uploaded via HTTP URL. More information on Sending Files »
         pub sticker: String,
+        /// Format of the added sticker, must be one of “static” for a .WEBP or .PNG image, “animated” for a .TGS animation, “video” for a .WEBM video
         pub format: String,
+        /// List of 1-20 emoji associated with the sticker
         pub emoji_list: Vec<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Position where the mask should be placed on faces. For “mask” stickers only.
         pub mask_position: Option<MaskPosition>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For “regular” and “custom_emoji” stickers only.
         pub keywords: Option<Vec<String>>,
     }
     impl InputSticker {
@@ -5518,16 +7268,24 @@ pub mod types {
             self
         }
     }
+    /// This object represents an incoming inline query. When the user sends an empty query, your bot could return some default or trending results.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequery>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQuery {
+        /// Unique identifier for this query
         pub id: String,
+        /// Sender
         pub from: User,
+        /// Text of the query (up to 256 characters)
         pub query: String,
+        /// Offset of the results to be returned, can be controlled by the bot
         pub offset: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should always be known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
         pub chat_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter needs_inline_query_location of the method setMySettings
         pub location: Option<Location>,
     }
     impl InlineQuery {
@@ -5552,13 +7310,18 @@ pub mod types {
             self
         }
     }
+    /// This object represents a button to be shown above inline query results. You must use exactly one of the optional fields.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultsbutton>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultsButton {
+        /// Label text on the button
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be able to switch back to the inline mode using the method switchInlineQuery inside the Web App.
         pub web_app: Option<WebAppInfo>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Deep-linking parameter for the /start message sent to the bot when a user presses the button. 1-64 characters, only A-Z, a-z, 0-9, \_ and - are allowed.Example: An inline bot that sends YouTube videos can ask the user to connect the bot to their YouTube account to adapt search results accordingly. To do this, it displays a 'Connect your YouTube account' button above the results, or even before showing any. The user presses the button, switches to a private chat with the bot and, in doing so, passes a start parameter that instructs the bot to return an OAuth link. Once done, the bot can offer a switch_inline button so that the user can easily return to the chat where they wanted to use the bot's inline capabilities.
         pub start_parameter: Option<String>,
     }
     impl InlineQueryResultsButton {
@@ -5580,6 +7343,8 @@ pub mod types {
             self
         }
     }
+    /// This object represents one result of an inline query. Telegram clients currently support results of the following 20 types:
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresult>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(untagged)]
@@ -5705,6 +7470,8 @@ pub mod types {
             Self::InlineQueryResultLocation(Box::new(value))
         }
     }
+    /// Represents a link to an article or web page.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultarticle>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultArticleTag {
@@ -5716,20 +7483,29 @@ pub mod types {
     pub struct InlineQueryResultArticle {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultArticleTag,
+        /// Unique identifier for this result, 1-64 Bytes
         pub id: String,
+        /// Title of the result
         pub title: String,
+        /// Content of the message to be sent
         pub input_message_content: InputMessageContent,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. URL of the result
         pub url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Short description of the result
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Url of the thumbnail for the result
         pub thumbnail_url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail width
         pub thumbnail_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail height
         pub thumbnail_height: Option<i64>,
     }
     impl InlineQueryResultArticle {
@@ -5778,6 +7554,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultphoto>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultPhotoTag {
@@ -5789,28 +7567,41 @@ pub mod types {
     pub struct InlineQueryResultPhoto {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultPhotoTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid URL of the photo. Photo must be in JPEG format. Photo size must not exceed 5MB.
         pub photo_url: String,
+        /// URL of the thumbnail for the photo
         pub thumbnail_url: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Width of the photo
         pub photo_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Height of the photo
         pub photo_height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title for the result
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Short description of the result
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the photo to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the photo caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the photo
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultPhoto {
@@ -5883,6 +7674,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultgif>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultGifTag {
@@ -5894,30 +7687,44 @@ pub mod types {
     pub struct InlineQueryResultGif {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultGifTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid URL for the GIF file
         pub gif_url: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Width of the GIF
         pub gif_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Height of the GIF
         pub gif_height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Duration of the GIF in seconds
         pub gif_duration: Option<i64>,
+        /// URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the result
         pub thumbnail_url: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. MIME type of the thumbnail, must be one of “image/jpeg”, “image/gif”, or “video/mp4”. Defaults to “image/jpeg”.
         pub thumbnail_mime_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title for the result
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the GIF file to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the GIF animation
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultGif {
@@ -5996,6 +7803,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultmpeg4gif>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultMpeg4GifTag {
@@ -6007,30 +7816,44 @@ pub mod types {
     pub struct InlineQueryResultMpeg4Gif {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultMpeg4GifTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid URL for the MPEG4 file
         pub mpeg4_url: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video width
         pub mpeg4_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video height
         pub mpeg4_height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video duration in seconds
         pub mpeg4_duration: Option<i64>,
+        /// URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the result
         pub thumbnail_url: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. MIME type of the thumbnail, must be one of “image/jpeg”, “image/gif”, or “video/mp4”. Defaults to “image/jpeg”.
         pub thumbnail_mime_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title for the result
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the MPEG-4 file to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the video animation
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultMpeg4Gif {
@@ -6109,6 +7932,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a page containing an embedded video player or a video file. By default, this video file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the video.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultvideo>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultVideoTag {
@@ -6120,30 +7945,45 @@ pub mod types {
     pub struct InlineQueryResultVideo {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultVideoTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid URL for the embedded video player or video file
         pub video_url: String,
+        /// MIME type of the content of the video URL, “text/html” or “video/mp4”
         pub mime_type: String,
+        /// URL of the thumbnail (JPEG only) for the video
         pub thumbnail_url: String,
+        /// Title for the result
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the video to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the video caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video width
         pub video_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video height
         pub video_height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Video duration in seconds
         pub video_duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Short description of the result
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the video. This field is required if InlineQueryResultVideo is used to send an HTML page as a result (e.g., a YouTube video).
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultVideo {
@@ -6224,6 +8064,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to an MP3 audio file. By default, this audio file will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the audio.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultaudio>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultAudioTag {
@@ -6235,22 +8077,32 @@ pub mod types {
     pub struct InlineQueryResultAudio {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultAudioTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid URL for the audio file
         pub audio_url: String,
+        /// Title
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the audio caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Performer
         pub performer: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Audio duration in seconds
         pub audio_duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the audio
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultAudio {
@@ -6305,6 +8157,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the voice message.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultvoice>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultVoiceTag {
@@ -6316,20 +8170,29 @@ pub mod types {
     pub struct InlineQueryResultVoice {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultVoiceTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid URL for the voice recording
         pub voice_url: String,
+        /// Recording title
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the voice message caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Recording duration in seconds
         pub voice_duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the voice recording
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultVoice {
@@ -6378,6 +8241,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a file. By default, this file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the file. Currently, only .PDF and .ZIP files can be sent using this method.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultdocument>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultDocumentTag {
@@ -6389,27 +8254,40 @@ pub mod types {
     pub struct InlineQueryResultDocument {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultDocumentTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// Title for the result
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the document to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the document caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
+        /// A valid URL for the file
         pub document_url: String,
+        /// MIME type of the content of the file, either “application/pdf” or “application/zip”
         pub mime_type: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Short description of the result
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the file
         pub input_message_content: Option<InputMessageContent>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. URL of the thumbnail (JPEG only) for the file
         pub thumbnail_url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail width
         pub thumbnail_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail height
         pub thumbnail_height: Option<i64>,
     }
     impl InlineQueryResultDocument {
@@ -6477,6 +8355,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a location on a map. By default, the location will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the location.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultlocation>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultLocationTag {
@@ -6488,27 +8368,40 @@ pub mod types {
     pub struct InlineQueryResultLocation {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultLocationTag,
+        /// Unique identifier for this result, 1-64 Bytes
         pub id: String,
+        /// Location latitude in degrees
         pub latitude: f64,
+        /// Location longitude in degrees
         pub longitude: f64,
+        /// Location title
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The radius of uncertainty for the location, measured in meters; 0-1500
         pub horizontal_accuracy: Option<f64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Period in seconds during which the location can be updated, must be between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely
         pub live_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
         pub heading: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
         pub proximity_alert_radius: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the location
         pub input_message_content: Option<InputMessageContent>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Url of the thumbnail for the result
         pub thumbnail_url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail width
         pub thumbnail_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail height
         pub thumbnail_height: Option<i64>,
     }
     impl InlineQueryResultLocation {
@@ -6576,6 +8469,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a venue. By default, the venue will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the venue.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultvenue>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultVenueTag {
@@ -6587,28 +8482,42 @@ pub mod types {
     pub struct InlineQueryResultVenue {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultVenueTag,
+        /// Unique identifier for this result, 1-64 Bytes
         pub id: String,
+        /// Latitude of the venue location in degrees
         pub latitude: f64,
+        /// Longitude of the venue location in degrees
         pub longitude: f64,
+        /// Title of the venue
         pub title: String,
+        /// Address of the venue
         pub address: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Foursquare identifier of the venue if known
         pub foursquare_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
         pub foursquare_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Google Places identifier of the venue
         pub google_place_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Google Places type of the venue. (See supported types.)
         pub google_place_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the venue
         pub input_message_content: Option<InputMessageContent>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Url of the thumbnail for the result
         pub thumbnail_url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail width
         pub thumbnail_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail height
         pub thumbnail_height: Option<i64>,
     }
     impl InlineQueryResultVenue {
@@ -6683,6 +8592,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a contact with a phone number. By default, this contact will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the contact.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultcontact>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultContactTag {
@@ -6694,22 +8605,32 @@ pub mod types {
     pub struct InlineQueryResultContact {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultContactTag,
+        /// Unique identifier for this result, 1-64 Bytes
         pub id: String,
+        /// Contact's phone number
         pub phone_number: String,
+        /// Contact's first name
         pub first_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Contact's last name
         pub last_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
         pub vcard: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the contact
         pub input_message_content: Option<InputMessageContent>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Url of the thumbnail for the result
         pub thumbnail_url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail width
         pub thumbnail_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Thumbnail height
         pub thumbnail_height: Option<i64>,
     }
     impl InlineQueryResultContact {
@@ -6764,6 +8685,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a Game.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultgame>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultGameTag {
@@ -6775,9 +8698,12 @@ pub mod types {
     pub struct InlineQueryResultGame {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultGameTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// Short name of the game
         pub game_short_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl InlineQueryResultGame {
@@ -6795,6 +8721,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a photo stored on the Telegram servers. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedphoto>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedPhotoTag {
@@ -6806,23 +8734,33 @@ pub mod types {
     pub struct InlineQueryResultCachedPhoto {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedPhotoTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid file identifier of the photo
         pub photo_file_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title for the result
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Short description of the result
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the photo to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the photo caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the photo
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultCachedPhoto {
@@ -6882,6 +8820,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedgif>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedGifTag {
@@ -6893,21 +8833,30 @@ pub mod types {
     pub struct InlineQueryResultCachedGif {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedGifTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid file identifier for the GIF file
         pub gif_file_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title for the result
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the GIF file to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the GIF animation
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultCachedGif {
@@ -6961,6 +8910,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a video animation (H.264/MPEG-4 AVC video without sound) stored on the Telegram servers. By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the animation.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedmpeg4gif>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedMpeg4GifTag {
@@ -6972,21 +8923,30 @@ pub mod types {
     pub struct InlineQueryResultCachedMpeg4Gif {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedMpeg4GifTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid file identifier for the MPEG4 file
         pub mpeg4_file_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Title for the result
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the MPEG-4 file to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the video animation
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultCachedMpeg4Gif {
@@ -7040,6 +9000,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a sticker stored on the Telegram servers. By default, this sticker will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the sticker.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedsticker>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedStickerTag {
@@ -7051,11 +9013,15 @@ pub mod types {
     pub struct InlineQueryResultCachedSticker {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedStickerTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid file identifier of the sticker
         pub sticker_file_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the sticker
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultCachedSticker {
@@ -7079,6 +9045,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a file stored on the Telegram servers. By default, this file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the file.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultcacheddocument>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedDocumentTag {
@@ -7090,20 +9058,29 @@ pub mod types {
     pub struct InlineQueryResultCachedDocument {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedDocumentTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// Title for the result
         pub title: String,
+        /// A valid file identifier for the file
         pub document_file_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Short description of the result
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the document to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the document caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the file
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultCachedDocument {
@@ -7152,6 +9129,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a video file stored on the Telegram servers. By default, this video file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the video.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedvideo>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedVideoTag {
@@ -7163,22 +9142,32 @@ pub mod types {
     pub struct InlineQueryResultCachedVideo {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedVideoTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid file identifier for the video file
         pub video_file_id: String,
+        /// Title for the result
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Short description of the result
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the video to be sent, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the video caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the video
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultCachedVideo {
@@ -7233,6 +9222,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to a voice message stored on the Telegram servers. By default, this voice message will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the voice message.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedvoice>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedVoiceTag {
@@ -7244,18 +9235,26 @@ pub mod types {
     pub struct InlineQueryResultCachedVoice {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedVoiceTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid file identifier for the voice message
         pub voice_file_id: String,
+        /// Voice message title
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the voice message caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the voice message
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultCachedVoice {
@@ -7298,6 +9297,8 @@ pub mod types {
             self
         }
     }
+    /// Represents a link to an MP3 audio file stored on the Telegram servers. By default, this audio file will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified content instead of the audio.
+    ///
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedaudio>
     #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedAudioTag {
@@ -7309,17 +9310,24 @@ pub mod types {
     pub struct InlineQueryResultCachedAudio {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedAudioTag,
+        /// Unique identifier for this result, 1-64 bytes
         pub id: String,
+        /// A valid file identifier for the audio file
         pub audio_file_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the audio caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Inline keyboard attached to the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the message to be sent instead of the audio
         pub input_message_content: Option<InputMessageContent>,
     }
     impl InlineQueryResultCachedAudio {
@@ -7361,6 +9369,8 @@ pub mod types {
             self
         }
     }
+    /// This object represents the content of a message to be sent as a result of an inline query. Telegram clients currently support the following types:
+    ///
     /// <https://core.telegram.org/bots/api#inputmessagecontent>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(untagged)]
@@ -7414,15 +9424,21 @@ pub mod types {
             Self::InputLocationMessageContent(Box::new(value))
         }
     }
+    /// Represents the content of a text message to be sent as the result of an inline query.
+    ///
     /// <https://core.telegram.org/bots/api#inputtextmessagecontent>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputTextMessageContent {
+        /// Text of the message to be sent, 1-4096 characters
         pub message_text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the message text. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Link preview generation options for the message
         pub link_preview_options: Option<LinkPreviewOptions>,
     }
     impl InputTextMessageContent {
@@ -7450,9 +9466,12 @@ pub mod types {
             self
         }
     }
+    /// Represents the content of a rich message to be sent as the result of an inline query.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichmessagecontent>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputRichMessageContent {
+        /// The message to be sent. Only previously uploaded files may be used in the message.
         pub rich_message: InputRichMessage,
     }
     impl InputRichMessageContent {
@@ -7460,18 +9479,26 @@ pub mod types {
             Self { rich_message }
         }
     }
+    /// Represents the content of a location message to be sent as the result of an inline query.
+    ///
     /// <https://core.telegram.org/bots/api#inputlocationmessagecontent>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputLocationMessageContent {
+        /// Latitude of the location in degrees
         pub latitude: f64,
+        /// Longitude of the location in degrees
         pub longitude: f64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The radius of uncertainty for the location, measured in meters; 0-1500
         pub horizontal_accuracy: Option<f64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Period in seconds during which the location can be updated, must be between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely
         pub live_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
         pub heading: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
         pub proximity_alert_radius: Option<i64>,
     }
     impl InputLocationMessageContent {
@@ -7506,20 +9533,30 @@ pub mod types {
             self
         }
     }
+    /// Represents the content of a venue message to be sent as the result of an inline query.
+    ///
     /// <https://core.telegram.org/bots/api#inputvenuemessagecontent>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputVenueMessageContent {
+        /// Latitude of the venue in degrees
         pub latitude: f64,
+        /// Longitude of the venue in degrees
         pub longitude: f64,
+        /// Name of the venue
         pub title: String,
+        /// Address of the venue
         pub address: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Foursquare identifier of the venue, if known
         pub foursquare_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
         pub foursquare_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Google Places identifier of the venue
         pub google_place_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Google Places type of the venue. (See supported types.)
         pub google_place_type: Option<String>,
     }
     impl InputVenueMessageContent {
@@ -7556,14 +9593,20 @@ pub mod types {
             self
         }
     }
+    /// Represents the content of a contact message to be sent as the result of an inline query.
+    ///
     /// <https://core.telegram.org/bots/api#inputcontactmessagecontent>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputContactMessageContent {
+        /// Contact's phone number
         pub phone_number: String,
+        /// Contact's first name
         pub first_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Contact's last name
         pub last_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
         pub vcard: Option<String>,
     }
     impl InputContactMessageContent {
@@ -7586,43 +9629,65 @@ pub mod types {
             self
         }
     }
+    /// Represents the content of an invoice message to be sent as the result of an inline query.
+    ///
     /// <https://core.telegram.org/bots/api#inputinvoicemessagecontent>
     #[derive(Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputInvoiceMessageContent {
+        /// Product name, 1-32 characters
         pub title: String,
+        /// Product description, 1-255 characters
         pub description: String,
+        /// Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
         pub payload: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
         pub provider_token: Option<String>,
+        /// Three-letter ISO 4217 currency code, see more on currencies. Pass “XTR” for payments in Telegram Stars.
         pub currency: String,
+        /// Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
         pub prices: Vec<LabeledPrice>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
         pub max_tip_amount: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
         pub suggested_tip_amounts: Option<Vec<i64>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A JSON-serialized object for data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
         pub provider_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service.
         pub photo_url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Photo size in bytes
         pub photo_size: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Photo width
         pub photo_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Photo height
         pub photo_height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if you require the user's full name to complete the order. Ignored for payments in Telegram Stars.
         pub need_name: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if you require the user's phone number to complete the order. Ignored for payments in Telegram Stars.
         pub need_phone_number: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if you require the user's email address to complete the order. Ignored for payments in Telegram Stars.
         pub need_email: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if you require the user's shipping address to complete the order. Ignored for payments in Telegram Stars.
         pub need_shipping_address: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the user's phone number should be sent to the provider. Ignored for payments in Telegram Stars.
         pub send_phone_number_to_provider: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the user's email address should be sent to the provider. Ignored for payments in Telegram Stars.
         pub send_email_to_provider: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the final price depends on the shipping method. Ignored for payments in Telegram Stars.
         pub is_flexible: Option<bool>,
     }
     impl std::fmt::Debug for InputInvoiceMessageContent {
@@ -7761,29 +9826,42 @@ pub mod types {
             self
         }
     }
+    /// Represents the content of a message with an HTML widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment.
+    ///
     /// <https://core.telegram.org/bots/api#inputwidgetmessagecontent>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputWidgetMessageContent {
+        /// HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
         pub html: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
         pub height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
         pub public_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Data of the widget, which is specific to the message, 0-1024 bytes
         pub chat_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Widget caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the widget caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the widget
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to allow the widget to send queries to the bot
         pub allow_queries: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to create a shared widget. Each message sent from the result creates a separate shared widget, whose identifier is received by the bot only in the field widget_id of queries from the widget. To send an existing shared widget in response to an inline query, use InputSharedWidgetMessageContent instead.
         pub is_shared: Option<bool>,
     }
     impl InputWidgetMessageContent {
@@ -7853,19 +9931,27 @@ pub mod types {
             self
         }
     }
+    /// Represents the content of a message with a shared widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment.
+    ///
     /// <https://core.telegram.org/bots/api#inputsharedwidgetmessagecontent>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputSharedWidgetMessageContent {
+        /// Unique identifier of the shared widget created by the bot
         pub widget_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Data of the widget, which is specific to the message, 0-1024 bytes
         pub chat_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Widget caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Mode for parsing entities in the widget caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the caption must be shown above the widget
         pub show_caption_above_media: Option<bool>,
     }
     impl InputSharedWidgetMessageContent {
@@ -7905,21 +9991,32 @@ pub mod types {
             self
         }
     }
+    /// Represents a result of an inline query that was chosen by the user and sent to their chat partner.
+    ///
     /// <https://core.telegram.org/bots/api#choseninlineresult>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChosenInlineResult {
+        /// The unique identifier for the result that was chosen
         pub result_id: String,
+        /// The user that chose the result
         pub from: User,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter needs_inline_query_location of the method setMySettings
         pub location: Option<Location>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will also be received in callback queries and can be used to edit the message.
         pub inline_message_id: Option<String>,
+        /// The query that was used to obtain the result
         pub query: String,
     }
+    /// This object represents a portion of the price for goods or services.
+    ///
     /// <https://core.telegram.org/bots/api#labeledprice>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct LabeledPrice {
+        /// Portion label
         pub label: String,
+        /// Price of the product in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
         pub amount: i64,
     }
     impl LabeledPrice {
@@ -7927,42 +10024,68 @@ pub mod types {
             Self { label, amount }
         }
     }
+    /// This object contains basic information about an invoice.
+    ///
     /// <https://core.telegram.org/bots/api#invoice>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Invoice {
+        /// Product name
         pub title: String,
+        /// Product description
         pub description: String,
+        /// Unique bot deep-linking parameter that can be used to generate this invoice
         pub start_parameter: String,
+        /// Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
         pub currency: String,
+        /// Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
         pub total_amount: i64,
     }
+    /// This object represents a shipping address.
+    ///
     /// <https://core.telegram.org/bots/api#shippingaddress>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ShippingAddress {
+        /// Two-letter ISO 3166-1 alpha-2 country code
         pub country_code: String,
+        /// State, if applicable
         pub state: String,
+        /// City
         pub city: String,
+        /// First line for the address
         pub street_line1: String,
+        /// Second line for the address
         pub street_line2: String,
+        /// Address post code
         pub post_code: String,
     }
+    /// This object represents information about an order.
+    ///
     /// <https://core.telegram.org/bots/api#orderinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct OrderInfo {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User name
         pub name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User's phone number
         pub phone_number: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User email
         pub email: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User shipping address
         pub shipping_address: Option<ShippingAddress>,
     }
+    /// This object represents one shipping option.
+    ///
     /// <https://core.telegram.org/bots/api#shippingoption>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ShippingOption {
+        /// Shipping option identifier
         pub id: String,
+        /// Option title
         pub title: String,
+        /// List of price portions
         pub prices: Vec<LabeledPrice>,
     }
     impl ShippingOption {
@@ -7970,62 +10093,102 @@ pub mod types {
             Self { id, title, prices }
         }
     }
+    /// This object contains basic information about a successful payment. Note that if the buyer initiates a chargeback with the relevant payment provider following this transaction, the funds may be debited from your balance. This is outside of Telegram's control.
+    ///
     /// <https://core.telegram.org/bots/api#successfulpayment>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuccessfulPayment {
+        /// Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
         pub currency: String,
+        /// Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
         pub total_amount: i64,
+        /// Bot-specified invoice payload
         pub invoice_payload: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Expiration date of the subscription, in Unix time; for recurring payments only
         pub subscription_expiration_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the payment is a recurring payment for a subscription
         pub is_recurring: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the payment is the first payment for a subscription
         pub is_first_recurring: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the shipping option chosen by the user
         pub shipping_option_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Order information provided by the user
         pub order_info: Option<OrderInfo>,
+        /// Telegram payment identifier
         pub telegram_payment_charge_id: String,
+        /// Provider payment identifier
         pub provider_payment_charge_id: String,
     }
+    /// This object contains basic information about a refunded payment.
+    ///
     /// <https://core.telegram.org/bots/api#refundedpayment>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RefundedPayment {
+        /// Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars. Currently, always “XTR”.
         pub currency: String,
+        /// Total refunded price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
         pub total_amount: i64,
+        /// Bot-specified invoice payload
         pub invoice_payload: String,
+        /// Telegram payment identifier
         pub telegram_payment_charge_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Provider payment identifier
         pub provider_payment_charge_id: Option<String>,
     }
+    /// This object contains information about an incoming shipping query.
+    ///
     /// <https://core.telegram.org/bots/api#shippingquery>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ShippingQuery {
+        /// Unique query identifier
         pub id: String,
+        /// User who sent the query
         pub from: User,
+        /// Bot-specified invoice payload
         pub invoice_payload: String,
+        /// User-specified shipping address
         pub shipping_address: ShippingAddress,
     }
+    /// This object contains information about an incoming pre-checkout query.
+    ///
     /// <https://core.telegram.org/bots/api#precheckoutquery>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PreCheckoutQuery {
+        /// Unique query identifier
         pub id: String,
+        /// User who sent the query
         pub from: User,
+        /// Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
         pub currency: String,
+        /// Total price in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45, total_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
         pub total_amount: i64,
+        /// Bot-specified invoice payload
         pub invoice_payload: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Identifier of the shipping option chosen by the user
         pub shipping_option_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Order information provided by the user
         pub order_info: Option<OrderInfo>,
     }
+    /// This object contains information about a paid media purchase.
+    ///
     /// <https://core.telegram.org/bots/api#paidmediapurchased>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PaidMediaPurchased {
+        /// User who purchased the media
         pub from: User,
+        /// Bot-specified paid media payload
         pub paid_media_payload: String,
     }
+    /// This object describes the state of a revenue withdrawal operation. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#revenuewithdrawalstate>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -8067,33 +10230,50 @@ pub mod types {
             }
         }
     }
+    /// The withdrawal is in progress.
+    ///
     /// <https://core.telegram.org/bots/api#revenuewithdrawalstatepending>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "pending")]
     pub struct RevenueWithdrawalStatePending {}
+    /// The withdrawal succeeded.
+    ///
     /// <https://core.telegram.org/bots/api#revenuewithdrawalstatesucceeded>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "succeeded")]
     pub struct RevenueWithdrawalStateSucceeded {
+        /// Date the withdrawal was completed in Unix time
         pub date: i64,
+        /// An HTTPS URL that can be used to see transaction details
         pub url: String,
     }
+    /// The withdrawal failed and the transaction was refunded.
+    ///
     /// <https://core.telegram.org/bots/api#revenuewithdrawalstatefailed>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "failed")]
     pub struct RevenueWithdrawalStateFailed {}
+    /// Contains information about the affiliate that received a commission via this transaction.
+    ///
     /// <https://core.telegram.org/bots/api#affiliateinfo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct AffiliateInfo {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The bot or the user that received an affiliate commission if it was received by a bot or a user
         pub affiliate_user: Option<User>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The chat that received an affiliate commission if it was received by a chat
         pub affiliate_chat: Option<Chat>,
+        /// The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the bot from referred users
         pub commission_per_mille: i64,
+        /// Integer amount of Telegram Stars received by the affiliate from the transaction, rounded to 0; can be negative for refunds
         pub amount: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of 1/1000000000 shares of Telegram Stars received by the affiliate; from -999999999 to 999999999; can be negative for refunds
         pub nanostar_amount: Option<i64>,
     }
+    /// This object describes the source of a transaction, or its recipient for outgoing transactions. Currently, it can be one of
+    ///
     /// <https://core.telegram.org/bots/api#transactionpartner>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -8167,123 +10347,190 @@ pub mod types {
             }
         }
     }
+    /// Describes a transaction with a user.
+    ///
     /// <https://core.telegram.org/bots/api#transactionpartneruser>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "user")]
     pub struct TransactionPartnerUser {
+        /// Type of the transaction, currently one of “invoice_payment” for payments via invoices, “paid_media_payment” for payments for paid media, “gift_purchase” for gifts sent by the bot, “premium_purchase” for Telegram Premium subscriptions gifted by the bot, “business_account_transfer” for direct transfers from managed business accounts
         pub transaction_type: String,
+        /// Information about the user
         pub user: User,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the affiliate that received a commission via this transaction. Can be available only for “invoice_payment” and “paid_media_payment” transactions.
         pub affiliate: Option<AffiliateInfo>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Bot-specified invoice payload. Can be available only for “invoice_payment” transactions.
         pub invoice_payload: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The duration of the paid subscription. Can be available only for “invoice_payment” transactions.
         pub subscription_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the paid media bought by the user; for “paid_media_payment” transactions only
         pub paid_media: Option<Vec<PaidMedia>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Bot-specified paid media payload. Can be available only for “paid_media_payment” transactions.
         pub paid_media_payload: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The gift sent to the user by the bot; for “gift_purchase” transactions only
         pub gift: Option<Gift>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Number of months the gifted Telegram Premium subscription will be active for; for “premium_purchase” transactions only
         pub premium_subscription_duration: Option<i64>,
     }
+    /// Describes a transaction with a chat.
+    ///
     /// <https://core.telegram.org/bots/api#transactionpartnerchat>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat")]
     pub struct TransactionPartnerChat {
+        /// Information about the chat
         pub chat: Chat,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The gift sent to the chat by the bot
         pub gift: Option<Gift>,
     }
+    /// Describes the affiliate program that issued the affiliate commission received via this transaction.
+    ///
     /// <https://core.telegram.org/bots/api#transactionpartneraffiliateprogram>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "affiliate_program")]
     pub struct TransactionPartnerAffiliateProgram {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Information about the bot that sponsored the affiliate program
         pub sponsor_user: Option<User>,
+        /// The number of Telegram Stars received by the bot for each 1000 Telegram Stars received by the affiliate program sponsor from referred users
         pub commission_per_mille: i64,
     }
+    /// Describes a withdrawal transaction with Fragment.
+    ///
     /// <https://core.telegram.org/bots/api#transactionpartnerfragment>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "fragment")]
     pub struct TransactionPartnerFragment {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. State of the transaction if the transaction is outgoing
         pub withdrawal_state: Option<RevenueWithdrawalState>,
     }
+    /// Describes a withdrawal transaction to the Telegram Ads platform.
+    ///
     /// <https://core.telegram.org/bots/api#transactionpartnertelegramads>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "telegram_ads")]
     pub struct TransactionPartnerTelegramAds {}
+    /// Describes a transaction with payment for paid broadcasting.
+    ///
     /// <https://core.telegram.org/bots/api#transactionpartnertelegramapi>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "telegram_api")]
     pub struct TransactionPartnerTelegramApi {
+        /// The number of successful requests that exceeded regular limits and were therefore billed
         pub request_count: i64,
     }
+    /// Describes a transaction with an unknown source or recipient.
+    ///
     /// <https://core.telegram.org/bots/api#transactionpartnerother>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "other")]
     pub struct TransactionPartnerOther {}
+    /// Describes a Telegram Star transaction. Note that if the buyer initiates a chargeback with the payment provider from whom they acquired Stars (e.g., Apple, Google) following this transaction, the refunded Stars will be deducted from the bot's balance. This is outside of Telegram's control.
+    ///
     /// <https://core.telegram.org/bots/api#startransaction>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StarTransaction {
+        /// Unique identifier of the transaction. Coincides with the identifier of the original transaction for refund transactions. Coincides with SuccessfulPayment.telegram_payment_charge_id for successful incoming payments from users.
         pub id: String,
+        /// Integer amount of Telegram Stars transferred by the transaction
         pub amount: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of 1/1000000000 shares of Telegram Stars transferred by the transaction; from 0 to 999999999
         pub nanostar_amount: Option<i64>,
+        /// Date the transaction was created in Unix time
         pub date: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Source of an incoming transaction (e.g., a user purchasing goods or services, Fragment refunding a failed withdrawal). Only for incoming transactions.
         pub source: Option<TransactionPartner>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Receiver of an outgoing transaction (e.g., a user for a purchase refund, Fragment for a withdrawal). Only for outgoing transactions.
         pub receiver: Option<TransactionPartner>,
     }
+    /// Contains a list of Telegram Star transactions.
+    ///
     /// <https://core.telegram.org/bots/api#startransactions>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StarTransactions {
+        /// The list of transactions
         pub transactions: Vec<StarTransaction>,
     }
+    /// Describes Telegram Passport data shared with the bot by the user.
+    ///
     /// <https://core.telegram.org/bots/api#passportdata>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PassportData {
+        /// Array with information shared with the bot about documents and other Telegram Passport elements
         pub data: Vec<EncryptedPassportElement>,
+        /// Encrypted credentials required to decrypt the data
         pub credentials: EncryptedCredentials,
     }
+    /// This object represents a file uploaded to Telegram Passport. Currently all Telegram Passport files are in JPEG format when decrypted and don't exceed 10MB.
+    ///
     /// <https://core.telegram.org/bots/api#passportfile>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PassportFile {
+        /// Identifier for this file, which can be used to download or reuse the file
         pub file_id: String,
+        /// Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
         pub file_unique_id: String,
+        /// File size in bytes
         pub file_size: i64,
+        /// Unix time when the file was uploaded
         pub file_date: i64,
     }
+    /// Describes documents or other Telegram Passport elements shared with the bot by the user.
+    ///
     /// <https://core.telegram.org/bots/api#encryptedpassportelement>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct EncryptedPassportElement {
+        /// Element type. One of “personal_details”, “passport”, “driver_license”, “identity_card”, “internal_passport”, “address”, “utility_bill”, “bank_statement”, “rental_agreement”, “passport_registration”, “temporary_registration”, “phone_number”, “email”.
         pub r#type: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Base64-encoded encrypted Telegram Passport element data provided by the user; available only for “personal_details”, “passport”, “driver_license”, “identity_card”, “internal_passport” and “address” types. Can be decrypted and verified using the accompanying EncryptedCredentials.
         pub data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User's verified phone number; available only for “phone_number” type
         pub phone_number: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. User's verified email address; available only for “email” type
         pub email: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Array of encrypted files with documents provided by the user; available only for “utility_bill”, “bank_statement”, “rental_agreement”, “passport_registration” and “temporary_registration” types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
         pub files: Option<Vec<PassportFile>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Encrypted file with the front side of the document, provided by the user; available only for “passport”, “driver_license”, “identity_card” and “internal_passport”. The file can be decrypted and verified using the accompanying EncryptedCredentials.
         pub front_side: Option<PassportFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Encrypted file with the reverse side of the document, provided by the user; available only for “driver_license” and “identity_card”. The file can be decrypted and verified using the accompanying EncryptedCredentials.
         pub reverse_side: Option<PassportFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Encrypted file with the selfie of the user holding a document, provided by the user; available if requested for “passport”, “driver_license”, “identity_card” and “internal_passport”. The file can be decrypted and verified using the accompanying EncryptedCredentials.
         pub selfie: Option<PassportFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for “passport”, “driver_license”, “identity_card”, “internal_passport”, “utility_bill”, “bank_statement”, “rental_agreement”, “passport_registration” and “temporary_registration” types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
         pub translation: Option<Vec<PassportFile>>,
+        /// Base64-encoded element hash for using in PassportElementErrorUnspecified
         pub hash: String,
     }
+    /// Describes data required for decrypting and authenticating EncryptedPassportElement. See the Telegram Passport Documentation for a complete description of the data decryption and authentication processes.
+    ///
     /// <https://core.telegram.org/bots/api#encryptedcredentials>
     #[derive(Clone, serde::Serialize, serde::Deserialize)]
     pub struct EncryptedCredentials {
+        /// Base64-encoded encrypted JSON-serialized data with unique user's payload, data hashes and secrets required for EncryptedPassportElement decryption and authentication
         pub data: String,
+        /// Base64-encoded data hash for data authentication
         pub hash: String,
+        /// Base64-encoded secret, encrypted with the bot's public RSA key, required for data decryption
         pub secret: String,
     }
     impl std::fmt::Debug for EncryptedCredentials {
@@ -8295,6 +10542,8 @@ pub mod types {
                 .finish()
         }
     }
+    /// This object represents an error in the Telegram Passport element which was submitted that should be resolved by the user. It should be one of:
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerror>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "source")]
@@ -8384,123 +10633,196 @@ pub mod types {
             }
         }
     }
+    /// Represents an issue in one of the data fields that was provided by the user. The error is considered resolved when the field's value changes.
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerrordatafield>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "data")]
     pub struct PassportElementErrorDataField {
+        /// The section of the user's Telegram Passport which has the error, one of “personal_details”, “passport”, “driver_license”, “identity_card”, “internal_passport”, “address”
         pub r#type: String,
+        /// Name of the data field which has the error
         pub field_name: String,
+        /// Base64-encoded data hash
         pub data_hash: String,
+        /// Error message
         pub message: String,
     }
+    /// Represents an issue with the front side of a document. The error is considered resolved when the file with the front side of the document changes.
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerrorfrontside>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "front_side")]
     pub struct PassportElementErrorFrontSide {
+        /// The section of the user's Telegram Passport which has the issue, one of “passport”, “driver_license”, “identity_card”, “internal_passport”
         pub r#type: String,
+        /// Base64-encoded hash of the file with the front side of the document
         pub file_hash: String,
+        /// Error message
         pub message: String,
     }
+    /// Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerrorreverseside>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "reverse_side")]
     pub struct PassportElementErrorReverseSide {
+        /// The section of the user's Telegram Passport which has the issue, one of “driver_license”, “identity_card”
         pub r#type: String,
+        /// Base64-encoded hash of the file with the reverse side of the document
         pub file_hash: String,
+        /// Error message
         pub message: String,
     }
+    /// Represents an issue with the selfie with a document. The error is considered resolved when the file with the selfie changes.
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerrorselfie>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "selfie")]
     pub struct PassportElementErrorSelfie {
+        /// The section of the user's Telegram Passport which has the issue, one of “passport”, “driver_license”, “identity_card”, “internal_passport”
         pub r#type: String,
+        /// Base64-encoded hash of the file with the selfie
         pub file_hash: String,
+        /// Error message
         pub message: String,
     }
+    /// Represents an issue with a document scan. The error is considered resolved when the file with the document scan changes.
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerrorfile>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "file")]
     pub struct PassportElementErrorFile {
+        /// The section of the user's Telegram Passport which has the issue, one of “utility_bill”, “bank_statement”, “rental_agreement”, “passport_registration”, “temporary_registration”
         pub r#type: String,
+        /// Base64-encoded file hash
         pub file_hash: String,
+        /// Error message
         pub message: String,
     }
+    /// Represents an issue with a list of scans. The error is considered resolved when the list of files containing the scans changes.
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerrorfiles>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "files")]
     pub struct PassportElementErrorFiles {
+        /// The section of the user's Telegram Passport which has the issue, one of “utility_bill”, “bank_statement”, “rental_agreement”, “passport_registration”, “temporary_registration”
         pub r#type: String,
+        /// List of base64-encoded file hashes
         pub file_hashes: Vec<String>,
+        /// Error message
         pub message: String,
     }
+    /// Represents an issue with one of the files that constitute the translation of a document. The error is considered resolved when the file changes.
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerrortranslationfile>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "translation_file")]
     pub struct PassportElementErrorTranslationFile {
+        /// Type of element of the user's Telegram Passport which has the issue, one of “passport”, “driver_license”, “identity_card”, “internal_passport”, “utility_bill”, “bank_statement”, “rental_agreement”, “passport_registration”, “temporary_registration”
         pub r#type: String,
+        /// Base64-encoded file hash
         pub file_hash: String,
+        /// Error message
         pub message: String,
     }
+    /// Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerrortranslationfiles>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "translation_files")]
     pub struct PassportElementErrorTranslationFiles {
+        /// Type of element of the user's Telegram Passport which has the issue, one of “passport”, “driver_license”, “identity_card”, “internal_passport”, “utility_bill”, “bank_statement”, “rental_agreement”, “passport_registration”, “temporary_registration”
         pub r#type: String,
+        /// List of base64-encoded file hashes
         pub file_hashes: Vec<String>,
+        /// Error message
         pub message: String,
     }
+    /// Represents an issue in an unspecified place. The error is considered resolved when new data is added.
+    ///
     /// <https://core.telegram.org/bots/api#passportelementerrorunspecified>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "unspecified")]
     pub struct PassportElementErrorUnspecified {
+        /// Type of element of the user's Telegram Passport which has the issue
         pub r#type: String,
+        /// Base64-encoded element hash
         pub element_hash: String,
+        /// Error message
         pub message: String,
     }
+    /// This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
+    ///
     /// <https://core.telegram.org/bots/api#game>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Game {
+        /// Title of the game
         pub title: String,
+        /// Description of the game
         pub description: String,
+        /// Photo that will be displayed in the game message in chats
         pub photo: Vec<PhotoSize>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Brief description of the game or high scores included in the game message. Can be automatically edited to include current high scores for the game when the bot calls setGameScore, or manually edited using editMessageText. 0-4096 characters.
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Special entities that appear in text, such as usernames, URLs, bot commands, etc.
         pub text_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Animation that will be displayed in the game message in chats. Upload via BotFather.
         pub animation: Option<Animation>,
     }
+    /// A placeholder, currently holds no information. Use BotFather to set up your game.
+    ///
     /// <https://core.telegram.org/bots/api#callbackgame>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct CallbackGame {}
+    /// This object represents one row of the high scores table for a game.
+    ///
     /// <https://core.telegram.org/bots/api#gamehighscore>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GameHighScore {
+        /// Position in high score table for the game
         pub position: i64,
+        /// User
         pub user: User,
+        /// Score
         pub score: i64,
     }
+    /// Rich formatted message.
+    ///
     /// <https://core.telegram.org/bots/api#richmessage>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichMessage {
+        /// Content of the message
         pub blocks: Vec<RichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the rich message must be shown right-to-left
         pub is_rtl: Option<bool>,
     }
+    /// Describes a rich message to be sent. Exactly one of the fields html, markdown, or blocks must be used.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichmessage>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct InputRichMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the rich message to send described as a list of blocks
         pub blocks: Option<Vec<InputRichBlock>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the rich message to send described using HTML formatting. See rich message formatting options for more details. Use the media field to specify the media used in the message.
         pub html: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Content of the rich message to send described using Markdown formatting. See rich message formatting options for more details. Use the media field to specify the media used in the message.
         pub markdown: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. List of media that are specified in the markdown or html fields using tg://photo?id=, tg://video?id=, tg://document?id=, and tg://audio?id= links
         pub media: Option<Vec<InputRichMessageMedia>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the rich message must be shown right-to-left
         pub is_rtl: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True to skip automatic detection of entities (e.g., URLs, email addresses, username mentions, hashtags, cashtags, bot commands, or phone numbers) in the text
         pub skip_entity_detection: Option<bool>,
     }
     impl InputRichMessage {
@@ -8535,10 +10857,14 @@ pub mod types {
             self
         }
     }
+    /// Describes a media element embedded in an outgoing rich message.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichmessagemedia>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputRichMessageMedia {
+        /// Unique identifier of the media used in a tg://photo?id=, tg://video?id=, tg://document?id=, or tg://audio?id= link. 1-64 characters, only A-Z, a-z, 0-9, \_ and - are allowed.
         pub id: String,
+        /// The media to be sent. Everything except the media itself and its properties is ignored.
         pub media: RichMedia,
     }
     impl InputRichMessageMedia {
@@ -8546,31 +10872,46 @@ pub mod types {
             Self { id, media }
         }
     }
+    /// This object represents a button in a RichMessage. Exactly one of the fields other than text and style must be used to specify the type of the button.
+    ///
     /// <https://core.telegram.org/bots/api#richmessagebutton>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichMessageButton {
+        /// Text of the button. May contain only plain text, RichTextCustomEmoji and RichTextDateTime entities.
         pub text: RichText,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Style of the button. Must be one of “danger”, “success”, “primary”, or “link” (the button is shown as a regular link without borders). Apps may use theme-specific colors for the button background and text based on the style. The style “link” is allowed only for callback buttons.
         pub style: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. HTTP or tg:// URL to be opened when the button is pressed. Links tg://user?id=\<user_id\> can be used to mention a user by their identifier without using a username, if this is allowed by their privacy settings.
         pub url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Data to be sent in a callback query to the bot when the button is pressed, 1-64 bytes
         pub callback_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account.
         pub web_app: Option<WebAppInfo>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the Telegram Login Widget. Not supported for ephemeral messages.
         pub login_url: Option<LoginUrl>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If set, pressing the button will prompt the user to select one of their chats, open that chat and insert the bot's username and the specified inline query in the input field. May be empty, in which case just the bot's username will be inserted. Not supported for messages sent in channel direct messages chats and on behalf of a business account.
         pub switch_inline_query: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If set, pressing the button will insert the bot's username and the specified inline query in the current chat's input field. May be empty, in which case only the bot's username will be inserted. Not supported in channels and for messages sent in channel direct messages chats and on behalf of a business account.
         pub switch_inline_query_current_chat: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If set, pressing the button will prompt the user to select one of their chats of the specified type, open that chat and insert the bot's username and the specified inline query in the input field. Not supported for messages sent in channel direct messages chats and on behalf of a business account.
         pub switch_inline_query_chosen_chat: Option<SwitchInlineQueryChosenChat>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. A button that copies the specified text to the clipboard
         pub copy_text: Option<CopyTextButton>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. If set, then the button is disabled and does nothing
         pub disabled: Option<DisabledButton>,
     }
+    /// This object represents a rich formatted text. Currently, it can be either a String for plain text, an Array of RichText, or any of the following types:
+    ///
     /// <https://core.telegram.org/bots/api#richtext>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(untagged)]
@@ -8811,219 +11152,338 @@ pub mod types {
             }
         }
     }
+    /// A bold text.
+    ///
     /// <https://core.telegram.org/bots/api#richtextbold>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "bold")]
     pub struct RichTextBold {
+        /// The text
         pub text: RichText,
     }
+    /// An italicized text.
+    ///
     /// <https://core.telegram.org/bots/api#richtextitalic>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "italic")]
     pub struct RichTextItalic {
+        /// The text
         pub text: RichText,
     }
+    /// An underlined text.
+    ///
     /// <https://core.telegram.org/bots/api#richtextunderline>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "underline")]
     pub struct RichTextUnderline {
+        /// The text
         pub text: RichText,
     }
+    /// A strikethrough text.
+    ///
     /// <https://core.telegram.org/bots/api#richtextstrikethrough>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "strikethrough")]
     pub struct RichTextStrikethrough {
+        /// The text
         pub text: RichText,
     }
+    /// A text covered by a spoiler.
+    ///
     /// <https://core.telegram.org/bots/api#richtextspoiler>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "spoiler")]
     pub struct RichTextSpoiler {
+        /// The text
         pub text: RichText,
     }
+    /// Formatted date and time.
+    ///
     /// <https://core.telegram.org/bots/api#richtextdatetime>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "date_time")]
     pub struct RichTextDateTime {
+        /// The text
         pub text: RichText,
+        /// The Unix time associated with the entity
         pub unix_time: i64,
+        /// The string that defines the formatting of the date and time. See date-time entity formatting for more details.
         pub date_time_format: String,
     }
+    /// A mention of a Telegram user by their identifier.
+    ///
     /// <https://core.telegram.org/bots/api#richtexttextmention>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "text_mention")]
     pub struct RichTextTextMention {
+        /// The text
         pub text: RichText,
+        /// The mentioned user
         pub user: User,
     }
+    /// A subscript text.
+    ///
     /// <https://core.telegram.org/bots/api#richtextsubscript>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "subscript")]
     pub struct RichTextSubscript {
+        /// The text
         pub text: RichText,
     }
+    /// A superscript text.
+    ///
     /// <https://core.telegram.org/bots/api#richtextsuperscript>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "superscript")]
     pub struct RichTextSuperscript {
+        /// The text
         pub text: RichText,
     }
+    /// A marked text.
+    ///
     /// <https://core.telegram.org/bots/api#richtextmarked>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "marked")]
     pub struct RichTextMarked {
+        /// The text
         pub text: RichText,
     }
+    /// A monowidth text.
+    ///
     /// <https://core.telegram.org/bots/api#richtextcode>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "code")]
     pub struct RichTextCode {
+        /// The text
         pub text: RichText,
     }
+    /// A custom emoji.
+    ///
     /// <https://core.telegram.org/bots/api#richtextcustomemoji>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "custom_emoji")]
     pub struct RichTextCustomEmoji {
+        /// Unique identifier of the custom emoji. Use getCustomEmojiStickers to get full information about the sticker.
         pub custom_emoji_id: String,
+        /// Alternative emoji for the custom emoji
         pub alternative_text: String,
     }
+    /// A mathematical expression.
+    ///
     /// <https://core.telegram.org/bots/api#richtextmathematicalexpression>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "mathematical_expression")]
     pub struct RichTextMathematicalExpression {
+        /// The expression in LaTeX format
         pub expression: String,
     }
+    /// A text with a link.
+    ///
     /// <https://core.telegram.org/bots/api#richtexturl>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "url")]
     pub struct RichTextUrl {
+        /// The text
         pub text: RichText,
+        /// URL of the link
         pub url: String,
     }
+    /// A text with an email address.
+    ///
     /// <https://core.telegram.org/bots/api#richtextemailaddress>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "email_address")]
     pub struct RichTextEmailAddress {
+        /// The text
         pub text: RichText,
+        /// The email address
         pub email_address: String,
     }
+    /// A text with a phone number.
+    ///
     /// <https://core.telegram.org/bots/api#richtextphonenumber>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "phone_number")]
     pub struct RichTextPhoneNumber {
+        /// The text
         pub text: RichText,
+        /// The phone number
         pub phone_number: String,
     }
+    /// A text with a bank card number.
+    ///
     /// <https://core.telegram.org/bots/api#richtextbankcardnumber>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "bank_card_number")]
     pub struct RichTextBankCardNumber {
+        /// The text
         pub text: RichText,
+        /// The bank card number
         pub bank_card_number: String,
     }
+    /// An address in the TON blockchain.
+    ///
     /// <https://core.telegram.org/bots/api#richtexttonaddress>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "ton_address")]
     pub struct RichTextTonAddress {
+        /// Text of the address
         pub text: RichText,
+        /// The address
         pub address: String,
     }
+    /// A mention by a username.
+    ///
     /// <https://core.telegram.org/bots/api#richtextmention>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "mention")]
     pub struct RichTextMention {
+        /// The text
         pub text: RichText,
+        /// The username
         pub username: String,
     }
+    /// A hashtag.
+    ///
     /// <https://core.telegram.org/bots/api#richtexthashtag>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "hashtag")]
     pub struct RichTextHashtag {
+        /// The text
         pub text: RichText,
+        /// The hashtag
         pub hashtag: String,
     }
+    /// A cashtag.
+    ///
     /// <https://core.telegram.org/bots/api#richtextcashtag>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "cashtag")]
     pub struct RichTextCashtag {
+        /// The text
         pub text: RichText,
+        /// The cashtag
         pub cashtag: String,
     }
+    /// A bot command.
+    ///
     /// <https://core.telegram.org/bots/api#richtextbotcommand>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "bot_command")]
     pub struct RichTextBotCommand {
+        /// The text
         pub text: RichText,
+        /// The bot command
         pub bot_command: String,
     }
+    /// A button.
+    ///
     /// <https://core.telegram.org/bots/api#richtextbutton>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "button")]
     pub struct RichTextButton {
+        /// The button
         pub button: RichMessageButton,
     }
+    /// An anchor.
+    ///
     /// <https://core.telegram.org/bots/api#richtextanchor>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "anchor")]
     pub struct RichTextAnchor {
+        /// The name of the anchor
         pub name: String,
     }
+    /// A link to an anchor.
+    ///
     /// <https://core.telegram.org/bots/api#richtextanchorlink>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "anchor_link")]
     pub struct RichTextAnchorLink {
+        /// The link text
         pub text: RichText,
+        /// The name of the anchor. If the name is empty, then the link brings the user back to the top of the message.
         pub anchor_name: String,
     }
+    /// A reference.
+    ///
     /// <https://core.telegram.org/bots/api#richtextreference>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "reference")]
     pub struct RichTextReference {
+        /// Text of the reference
         pub text: RichText,
+        /// The name of the reference
         pub name: String,
     }
+    /// A link to a reference.
+    ///
     /// <https://core.telegram.org/bots/api#richtextreferencelink>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "reference_link")]
     pub struct RichTextReferenceLink {
+        /// The link text
         pub text: RichText,
+        /// The name of the reference
         pub reference_name: String,
     }
+    /// Caption of a rich formatted block.
+    ///
     /// <https://core.telegram.org/bots/api#richblockcaption>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichBlockCaption {
+        /// Block caption
         pub text: RichText,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Block credit which corresponds to the HTML tag \<cite\>
         pub credit: Option<RichText>,
     }
+    /// Cell in a table.
+    ///
     /// <https://core.telegram.org/bots/api#richblocktablecell>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichBlockTableCell {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Text in the cell. If omitted, then the cell is invisible.
         pub text: Option<RichText>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the cell is a header cell
         pub is_header: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of columns the cell spans if it is bigger than 1
         pub colspan: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The number of rows the cell spans if it is bigger than 1
         pub rowspan: Option<i64>,
+        /// Horizontal cell content alignment. Currently, must be one of “left”, “center”, or “right”.
         pub align: String,
+        /// Vertical cell content alignment. Currently, must be one of “top”, “middle”, or “bottom”.
         pub valign: String,
     }
+    /// An item of a list.
+    ///
     /// <https://core.telegram.org/bots/api#richblocklistitem>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichBlockListItem {
+        /// Label of the item
         pub label: String,
+        /// The content of the item
         pub blocks: Vec<RichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the item has a checkbox
         pub has_checkbox: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the item has a checked checkbox
         pub is_checked: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For ordered lists, the numeric value of the item label
         pub value: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For ordered lists, the type of the item label; must be one of “a” for lowercase letters, “A” for uppercase letters, “i” for lowercase Roman numerals, “I” for uppercase Roman numerals, or “1” for decimal numbers
         pub r#type: Option<String>,
     }
+    /// This object represents a block in a rich formatted message. Currently, it can be any of the following types:
+    ///
     /// <https://core.telegram.org/bots/api#richblock>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -9233,208 +11693,313 @@ pub mod types {
             }
         }
     }
+    /// A text paragraph, corresponding to the HTML tag \<p\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockparagraph>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "paragraph")]
     pub struct RichBlockParagraph {
+        /// Text of the block
         pub text: RichText,
     }
+    /// A section heading, corresponding to the HTML tags \<h1\>, \<h2\>, \<h3\>, \<h4\>, \<h5\>, or \<h6\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblocksectionheading>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "heading")]
     pub struct RichBlockSectionHeading {
+        /// Text of the block
         pub text: RichText,
+        /// Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
         pub size: i64,
     }
+    /// A preformatted text block, corresponding to the nested HTML tags \<pre\> and \<code\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockpreformatted>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pre")]
     pub struct RichBlockPreformatted {
+        /// Text of the block
         pub text: RichText,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The programming language of the text
         pub language: Option<String>,
     }
+    /// A footer, corresponding to the HTML tag \<footer\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockfooter>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "footer")]
     pub struct RichBlockFooter {
+        /// Text of the block
         pub text: RichText,
     }
+    /// A divider, corresponding to the HTML tag \<hr/\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockdivider>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "divider")]
     pub struct RichBlockDivider {}
+    /// A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag \<tg-math-block\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockmathematicalexpression>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "mathematical_expression")]
     pub struct RichBlockMathematicalExpression {
+        /// The mathematical expression in LaTeX format
         pub expression: String,
     }
+    /// A block with an anchor, corresponding to the HTML tag \<a\> with the attribute name.
+    ///
     /// <https://core.telegram.org/bots/api#richblockanchor>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "anchor")]
     pub struct RichBlockAnchor {
+        /// The name of the anchor
         pub name: String,
     }
+    /// A list of blocks, corresponding to the HTML tag \<ul\> or \<ol\> with multiple nested tags \<li\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblocklist>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "list")]
     pub struct RichBlockList {
+        /// Items of the list
         pub items: Vec<RichBlockListItem>,
     }
+    /// A block quotation, corresponding to the HTML tag \<blockquote\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockblockquotation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "blockquote")]
     pub struct RichBlockBlockQuotation {
+        /// Content of the block
         pub blocks: Vec<RichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Credit of the block
         pub credit: Option<RichText>,
     }
+    /// A block quotation, corresponding to the HTML tag \<blockquote\> with the custom attribute "expandable".
+    ///
     /// <https://core.telegram.org/bots/api#richblockexpandableblockquotation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "expandable_blockquote")]
     pub struct RichBlockExpandableBlockQuotation {
+        /// Content of the block
         pub blocks: Vec<RichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Credit of the block
         pub credit: Option<RichText>,
     }
+    /// A quotation with centered text, loosely corresponding to the HTML tag \<aside\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockpullquotation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pullquote")]
     pub struct RichBlockPullQuotation {
+        /// Text of the block
         pub text: RichText,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Credit of the block
         pub credit: Option<RichText>,
     }
+    /// A collage, corresponding to the custom HTML tag \<tg-collage\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockcollage>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "collage")]
     pub struct RichBlockCollage {
+        /// Elements of the collage
         pub blocks: Vec<RichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
+    /// A slideshow, corresponding to the custom HTML tag \<tg-slideshow\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockslideshow>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "slideshow")]
     pub struct RichBlockSlideshow {
+        /// Elements of the slideshow
         pub blocks: Vec<RichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
+    /// A table, corresponding to the HTML tag \<table\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblocktable>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "table")]
     pub struct RichBlockTable {
+        /// Cells of the table
         pub cells: Vec<Vec<RichBlockTableCell>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the table has borders
         pub is_bordered: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the table is striped
         pub is_striped: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if table cells have smaller indents
         pub is_compact: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the table
         pub caption: Option<RichText>,
     }
+    /// An expandable block for details disclosure, corresponding to the HTML tag \<details\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockdetails>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "details")]
     pub struct RichBlockDetails {
+        /// Always shown summary of the block
         pub summary: RichText,
+        /// Content of the block
         pub blocks: Vec<RichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the content of the block is visible by default
         pub is_open: Option<bool>,
     }
+    /// A block with a map, corresponding to the custom HTML tag \<tg-map\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockmap>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "map")]
     pub struct RichBlockMap {
+        /// Location of the center of the map
         pub location: Location,
+        /// Map zoom level
         pub zoom: i64,
+        /// Expected width of the map
         pub width: i64,
+        /// Expected height of the map
         pub height: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
+    /// A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag \<tg-button-row\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockbuttons>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "buttons")]
     pub struct RichBlockButtons {
+        /// The buttons
         pub buttons: Vec<RichMessageButton>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Horizontal alignment of the buttons. Currently, must be one of “left”, “center”, or “right”.
         pub align: Option<String>,
     }
+    /// A block with an animation, corresponding to the HTML tag \<video\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockanimation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "animation")]
     pub struct RichBlockAnimation {
+        /// The animation
         pub animation: Animation,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the media preview is covered by a spoiler animation
         pub has_spoiler: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
+    /// A block with a music file, corresponding to the HTML tag \<audio\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockaudio>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "audio")]
     pub struct RichBlockAudio {
+        /// The audio
         pub audio: Audio,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
+    /// A block with a general file, corresponding to the custom HTML tag \<tg-document\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockdocument>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "document")]
     pub struct RichBlockDocument {
+        /// The document
         pub document: Document,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
+    /// A block with a photo, corresponding to the HTML tag \<img\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockphoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct RichBlockPhoto {
+        /// Available sizes of the photo
         pub photo: Vec<PhotoSize>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the media preview is covered by a spoiler animation
         pub has_spoiler: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
+    /// A block with a video, corresponding to the HTML tag \<video\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockvideo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct RichBlockVideo {
+        /// The video
         pub video: Video,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. True, if the media preview is covered by a spoiler animation
         pub has_spoiler: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
+    /// A block with a voice note, corresponding to the HTML tag \<audio\>.
+    ///
     /// <https://core.telegram.org/bots/api#richblockvoicenote>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "voice_note")]
     pub struct RichBlockVoiceNote {
+        /// The voice note
         pub voice_note: Voice,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
+    /// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag \<tg-thinking\>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See <https://t.me/addemoji/AIActions> for examples of custom emoji that are recommended for usage in the block.
+    ///
     /// <https://core.telegram.org/bots/api#richblockthinking>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "thinking")]
     pub struct RichBlockThinking {
+        /// Text of the block. See <https://t.me/addemoji/AIActions> for examples of custom emoji that are recommended for usage in the block.
         pub text: RichText,
     }
+    /// An item of a list to be sent.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblocklistitem>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputRichBlockListItem {
+        /// The content of the item
         pub blocks: Vec<InputRichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the item has a checkbox
         pub has_checkbox: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the item has a checked checkbox
         pub is_checked: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For ordered lists, the numeric value of the item label
         pub value: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. For ordered lists, the type of the item label; must be one of “a” for lowercase letters, “A” for uppercase letters, “i” for lowercase Roman numerals, “I” for uppercase Roman numerals, or “1” for decimal numbers
         pub r#type: Option<String>,
     }
     impl InputRichBlockListItem {
@@ -9468,6 +12033,8 @@ pub mod types {
             self
         }
     }
+    /// This object represents a block in a rich formatted message to be sent. Currently, it can be any of the following types:
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblock>
     #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
@@ -9677,10 +12244,13 @@ pub mod types {
             }
         }
     }
+    /// A text paragraph, corresponding to the HTML tag \<p\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockparagraph>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "paragraph")]
     pub struct InputRichBlockParagraph {
+        /// Text of the block
         pub text: RichText,
     }
     impl InputRichBlockParagraph {
@@ -9688,11 +12258,15 @@ pub mod types {
             Self { text }
         }
     }
+    /// A section heading, corresponding to the HTML tags \<h1\>, \<h2\>, \<h3\>, \<h4\>, \<h5\>, or \<h6\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblocksectionheading>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "heading")]
     pub struct InputRichBlockSectionHeading {
+        /// Text of the block
         pub text: RichText,
+        /// Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
         pub size: i64,
     }
     impl InputRichBlockSectionHeading {
@@ -9700,12 +12274,16 @@ pub mod types {
             Self { text, size }
         }
     }
+    /// A preformatted text block, corresponding to the nested HTML tags \<pre\> and \<code\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockpreformatted>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pre")]
     pub struct InputRichBlockPreformatted {
+        /// Text of the block
         pub text: RichText,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. The programming language of the text
         pub language: Option<String>,
     }
     impl InputRichBlockPreformatted {
@@ -9721,10 +12299,13 @@ pub mod types {
             self
         }
     }
+    /// A footer, corresponding to the HTML tag \<footer\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockfooter>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "footer")]
     pub struct InputRichBlockFooter {
+        /// Text of the block
         pub text: RichText,
     }
     impl InputRichBlockFooter {
@@ -9732,14 +12313,19 @@ pub mod types {
             Self { text }
         }
     }
+    /// A divider, corresponding to the HTML tag \<hr/\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockdivider>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "divider")]
     pub struct InputRichBlockDivider {}
+    /// A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag \<tg-math-block\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockmathematicalexpression>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "mathematical_expression")]
     pub struct InputRichBlockMathematicalExpression {
+        /// The mathematical expression in LaTeX format
         pub expression: String,
     }
     impl InputRichBlockMathematicalExpression {
@@ -9747,10 +12333,13 @@ pub mod types {
             Self { expression }
         }
     }
+    /// A block with an anchor, corresponding to the HTML tag \<a\> with the attribute name.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockanchor>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "anchor")]
     pub struct InputRichBlockAnchor {
+        /// The name of the anchor
         pub name: String,
     }
     impl InputRichBlockAnchor {
@@ -9758,10 +12347,13 @@ pub mod types {
             Self { name }
         }
     }
+    /// A list of blocks, corresponding to the HTML tag \<ul\> or \<ol\> with multiple nested tags \<li\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblocklist>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "list")]
     pub struct InputRichBlockList {
+        /// Items of the list
         pub items: Vec<InputRichBlockListItem>,
     }
     impl InputRichBlockList {
@@ -9769,12 +12361,16 @@ pub mod types {
             Self { items }
         }
     }
+    /// A block quotation, corresponding to the HTML tag \<blockquote\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockblockquotation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "blockquote")]
     pub struct InputRichBlockBlockQuotation {
+        /// Content of the block
         pub blocks: Vec<InputRichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Credit of the block
         pub credit: Option<RichText>,
     }
     impl InputRichBlockBlockQuotation {
@@ -9790,12 +12386,16 @@ pub mod types {
             self
         }
     }
+    /// A block quotation, corresponding to the HTML tag \<blockquote\> with the custom attribute "expandable".
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockexpandableblockquotation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "expandable_blockquote")]
     pub struct InputRichBlockExpandableBlockQuotation {
+        /// Content of the block
         pub blocks: Vec<InputRichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Credit of the block
         pub credit: Option<RichText>,
     }
     impl InputRichBlockExpandableBlockQuotation {
@@ -9811,12 +12411,16 @@ pub mod types {
             self
         }
     }
+    /// A quotation with centered text, loosely corresponding to the HTML tag \<aside\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockpullquotation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pullquote")]
     pub struct InputRichBlockPullQuotation {
+        /// Text of the block
         pub text: RichText,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Credit of the block
         pub credit: Option<RichText>,
     }
     impl InputRichBlockPullQuotation {
@@ -9829,12 +12433,16 @@ pub mod types {
             self
         }
     }
+    /// A collage, corresponding to the custom HTML tag \<tg-collage\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockcollage>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "collage")]
     pub struct InputRichBlockCollage {
+        /// Elements of the collage
         pub blocks: Vec<InputRichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
     impl InputRichBlockCollage {
@@ -9850,12 +12458,16 @@ pub mod types {
             self
         }
     }
+    /// A slideshow, corresponding to the custom HTML tag \<tg-slideshow\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockslideshow>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "slideshow")]
     pub struct InputRichBlockSlideshow {
+        /// Elements of the slideshow
         pub blocks: Vec<InputRichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
     impl InputRichBlockSlideshow {
@@ -9871,18 +12483,25 @@ pub mod types {
             self
         }
     }
+    /// A table, corresponding to the HTML tag \<table\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblocktable>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "table")]
     pub struct InputRichBlockTable {
+        /// Cells of the table
         pub cells: Vec<Vec<RichBlockTableCell>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the table has borders
         pub is_bordered: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the table is striped
         pub is_striped: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if table cells must have smaller indents
         pub is_compact: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the table
         pub caption: Option<RichText>,
     }
     impl InputRichBlockTable {
@@ -9916,13 +12535,18 @@ pub mod types {
             self
         }
     }
+    /// An expandable block for details disclosure, corresponding to the HTML tag \<details\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockdetails>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "details")]
     pub struct InputRichBlockDetails {
+        /// Always shown summary of the block
         pub summary: RichText,
+        /// Content of the block
         pub blocks: Vec<InputRichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Pass True if the content of the block is visible by default
         pub is_open: Option<bool>,
     }
     impl InputRichBlockDetails {
@@ -9939,18 +12563,25 @@ pub mod types {
             self
         }
     }
+    /// A block with a map, corresponding to the custom HTML tag \<tg-map\>. The map's width and height must not exceed 10000 in total. The width and height ratio must be at most 20.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockmap>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "map")]
     pub struct InputRichBlockMap {
+        /// Location of the center of the map
         pub location: Location,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Map zoom level; 0-24
         pub zoom: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Map width; 0-10000
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Map height; 0-10000
         pub height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
     impl InputRichBlockMap {
@@ -9984,12 +12615,16 @@ pub mod types {
             self
         }
     }
+    /// A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag \<tg-button-row\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockbuttons>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "buttons")]
     pub struct InputRichBlockButtons {
+        /// List of 1-8 buttons to send
         pub buttons: Vec<RichMessageButton>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Horizontal alignment of the buttons. Currently, must be one of “left”, “center”, or “right”.
         pub align: Option<String>,
     }
     impl InputRichBlockButtons {
@@ -10005,12 +12640,16 @@ pub mod types {
             self
         }
     }
+    /// A block with an animation, corresponding to the HTML tag \<video\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockanimation>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "animation")]
     pub struct InputRichBlockAnimation {
+        /// The animation. Caption is ignored.
         pub animation: InputMediaAnimation,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
     impl InputRichBlockAnimation {
@@ -10026,12 +12665,16 @@ pub mod types {
             self
         }
     }
+    /// A block with a music file, corresponding to the HTML tag \<audio\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockaudio>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "audio")]
     pub struct InputRichBlockAudio {
+        /// The audio. Caption is ignored.
         pub audio: InputMediaAudio,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
     impl InputRichBlockAudio {
@@ -10047,12 +12690,16 @@ pub mod types {
             self
         }
     }
+    /// A block with a general file, corresponding to the custom HTML tag \<tg-document\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockdocument>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "document")]
     pub struct InputRichBlockDocument {
+        /// The document. Caption is ignored.
         pub document: InputMediaDocument,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
     impl InputRichBlockDocument {
@@ -10068,12 +12715,16 @@ pub mod types {
             self
         }
     }
+    /// A block with a photo, corresponding to the HTML tag \<img\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockphoto>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct InputRichBlockPhoto {
+        /// The photo. Caption is ignored.
         pub photo: InputMediaPhoto,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
     impl InputRichBlockPhoto {
@@ -10089,12 +12740,16 @@ pub mod types {
             self
         }
     }
+    /// A block with a video, corresponding to the HTML tag \<video\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockvideo>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct InputRichBlockVideo {
+        /// The video. Caption is ignored.
         pub video: InputMediaVideo,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
     impl InputRichBlockVideo {
@@ -10110,12 +12765,16 @@ pub mod types {
             self
         }
     }
+    /// A block with a voice note, corresponding to the HTML tag \<audio\>.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockvoicenote>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "voice_note")]
     pub struct InputRichBlockVoiceNote {
+        /// The voice note. Caption is ignored.
         pub voice_note: InputMediaVoiceNote,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Optional. Caption of the block
         pub caption: Option<RichBlockCaption>,
     }
     impl InputRichBlockVoiceNote {
@@ -10131,10 +12790,13 @@ pub mod types {
             self
         }
     }
+    /// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag \<tg-thinking\>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See <https://t.me/addemoji/AIActions> for examples of custom emoji that are recommended for usage in the block.
+    ///
     /// <https://core.telegram.org/bots/api#inputrichblockthinking>
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "thinking")]
     pub struct InputRichBlockThinking {
+        /// Text of the block. See <https://t.me/addemoji/AIActions> for examples of custom emoji that are recommended for usage in the block.
         pub text: RichText,
     }
     impl InputRichBlockThinking {
@@ -10147,16 +12809,22 @@ pub mod methods {
     use super::types::*;
     use crate::ChatId;
     use crate::{MessageOrTrue, Request};
+    /// Use this method to receive incoming updates using long polling (wiki). Returns an Array of Update objects.
+    ///
     /// <https://core.telegram.org/bots/api#getupdates>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetUpdates {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the first update to be returned. Must be greater by one than the highest among the identifiers of previously received updates. By default, updates starting with the earliest unconfirmed update are returned. An update is considered confirmed as soon as getUpdates is called with an offset higher than its update_id. The negative offset can be specified to retrieve updates starting from -offset update from the end of the updates queue. All previous updates will be forgotten.
         pub offset: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Limits the number of updates to be retrieved. Values between 1-100 are accepted. Defaults to 100.
         pub limit: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only.
         pub timeout: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of the update types you want your bot to receive. For example, specify \["message", "edited_channel_post", "callback_query"\] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used.Please note that this parameter doesn't affect updates created before the call to getUpdates, so unwanted updates may be received for a short period of time.
         pub allowed_updates: Option<Vec<String>>,
     }
     impl GetUpdates {
@@ -10193,21 +12861,30 @@ pub mod methods {
         const NAME: &'static str = "getUpdates";
         type Output = Vec<Update>;
     }
+    /// Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from 2XY), we will repeat the request and give up after a reasonable number of attempts. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setwebhook>
     #[derive(Clone, serde::Serialize)]
     pub struct SetWebhook {
+        /// HTTPS URL to send updates to. Use an empty string to remove webhook integration.
         pub url: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Upload your public key certificate so that the root certificate in use can be checked. See our self-signed guide for details.
         pub certificate: Option<InputFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The fixed IP address which will be used to send webhook requests instead of the IP address resolved through DNS
         pub ip_address: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit the load on your bot's server, and higher values to increase your bot's throughput.
         pub max_connections: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of the update types you want your bot to receive. For example, specify \["message", "edited_channel_post", "callback_query"\] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used.Please note that this parameter doesn't affect updates created before the call to setWebhook, so unwanted updates may be received for a short period of time.
         pub allowed_updates: Option<Vec<String>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to drop all pending updates
         pub drop_pending_updates: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A secret token to be sent in a header “X-Telegram-Bot-Api-Secret-Token” in every webhook request, 1-256 characters. Only characters A-Z, a-z, 0-9, \_ and - are allowed. The header is useful to ensure that the request comes from a webhook set by you.
         pub secret_token: Option<String>,
     }
     impl std::fmt::Debug for SetWebhook {
@@ -10280,10 +12957,13 @@ pub mod methods {
         const NAME: &'static str = "setWebhook";
         type Output = bool;
     }
+    /// Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletewebhook>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct DeleteWebhook {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to drop all pending updates
         pub drop_pending_updates: Option<bool>,
     }
     impl DeleteWebhook {
@@ -10297,6 +12977,8 @@ pub mod methods {
         const NAME: &'static str = "deleteWebhook";
         type Output = bool;
     }
+    /// Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty.
+    ///
     /// <https://core.telegram.org/bots/api#getwebhookinfo>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetWebhookInfo {}
@@ -10304,6 +12986,8 @@ pub mod methods {
         const NAME: &'static str = "getWebhookInfo";
         type Output = WebhookInfo;
     }
+    /// A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
+    ///
     /// <https://core.telegram.org/bots/api#getme>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMe {}
@@ -10311,6 +12995,8 @@ pub mod methods {
         const NAME: &'static str = "getMe";
         type Output = BotFullInfo;
     }
+    /// Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
+    ///
     /// <https://core.telegram.org/bots/api#logout>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct LogOut {}
@@ -10318,6 +13004,8 @@ pub mod methods {
         const NAME: &'static str = "logOut";
         type Output = bool;
     }
+    /// Use this method to close the bot instance before moving it from one local server to another. You need to delete the webhook before calling this method to ensure that the bot isn't launched again after server restart. The method will return error 429 in the first 10 minutes after the bot is launched. Returns True on success. Requires no parameters.
+    ///
     /// <https://core.telegram.org/bots/api#close>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct Close {}
@@ -10325,39 +13013,57 @@ pub mod methods {
         const NAME: &'static str = "close";
         type Output = bool;
     }
+    /// Use this method to send text messages. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendmessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Text of the message to be sent, 1-4096 characters after entities parsing
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the message text. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Link preview generation options for the message
         pub link_preview_options: Option<LinkPreviewOptions>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendMessage {
@@ -10481,25 +13187,37 @@ pub mod methods {
         const NAME: &'static str = "sendMessage";
         type Output = Message;
     }
+    /// Use this method to forward messages of any kind. Service messages and messages with protected content can't be forwarded. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#forwardmessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ForwardMessage {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be forwarded; required if the message is forwarded to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
+        /// Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format @username)
         pub from_chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New start timestamp for the forwarded video in the message
         pub video_start_timestamp: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the forwarded message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; only available when forwarding to private chats
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
+        /// Message identifier in the chat specified in from_chat_id
         pub message_id: i64,
     }
     impl ForwardMessage {
@@ -10560,19 +13278,28 @@ pub mod methods {
         const NAME: &'static str = "forwardMessage";
         type Output = Message;
     }
+    /// Use this method to forward multiple messages of any kind. If some of the specified messages can't be found or forwarded, they are skipped. Service messages and messages with protected content can't be forwarded. Album grouping is kept for forwarded messages. On success, an Array of MessageId of the sent messages is returned.
+    ///
     /// <https://core.telegram.org/bots/api#forwardmessages>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ForwardMessages {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the messages will be forwarded; required if the messages are forwarded to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
+        /// Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format @username)
         pub from_chat_id: ChatId,
+        /// A JSON-serialized list of 1-100 identifiers of messages in the chat from_chat_id to forward. The identifiers must be specified in a strictly increasing order.
         pub message_ids: Vec<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the messages silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the forwarded messages from forwarding and saving
         pub protect_content: Option<bool>,
     }
     impl ForwardMessages {
@@ -10612,39 +13339,58 @@ pub mod methods {
         const NAME: &'static str = "forwardMessages";
         type Output = Vec<MessageId>;
     }
+    /// Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
+    ///
     /// <https://core.telegram.org/bots/api#copymessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct CopyMessage {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
+        /// Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format @username)
         pub from_chat_id: ChatId,
+        /// Message identifier in the chat specified in from_chat_id
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New start timestamp for the copied video in the message
         pub video_start_timestamp: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept.
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the new caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the new caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the message media. Ignored if a new caption isn't specified.
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; only available when copying to private chats
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl CopyMessage {
@@ -10747,21 +13493,31 @@ pub mod methods {
         const NAME: &'static str = "copyMessage";
         type Output = MessageId;
     }
+    /// Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
+    ///
     /// <https://core.telegram.org/bots/api#copymessages>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct CopyMessages {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the messages will be sent; required if the messages are sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
+        /// Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format @username)
         pub from_chat_id: ChatId,
+        /// A JSON-serialized list of 1-100 identifiers of messages in the chat from_chat_id to copy. The identifiers must be specified in a strictly increasing order.
         pub message_ids: Vec<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the messages silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent messages from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to copy the messages without their captions
         pub remove_caption: Option<bool>,
     }
     impl CopyMessages {
@@ -10807,43 +13563,63 @@ pub mod methods {
         const NAME: &'static str = "copyMessages";
         type Output = Vec<MessageId>;
     }
+    /// Use this method to send photos. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendphoto>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendPhoto {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data. The photo must be at most 10 MB in size. The photo's width and height must not exceed 10000 in total. Width and height ratio must be at most 20. More information on Sending Files »
         pub photo: InputFile,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the photo caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the photo needs to be covered with a spoiler animation
         pub has_spoiler: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendPhoto {
@@ -10979,44 +13755,65 @@ pub mod methods {
         const NAME: &'static str = "sendPhoto";
         type Output = Message;
     }
+    /// Use this method to send live photos. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendlivephoto>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendLivePhoto {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
         pub live_photo: InputFile,
+        /// The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
         pub photo: InputFile,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Live photo caption (may also be used when resending live photos by file_id), 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the live photo caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the live photo needs to be covered with a spoiler animation
         pub has_spoiler: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendLivePhoto {
@@ -11153,47 +13950,69 @@ pub mod methods {
         const NAME: &'static str = "sendLivePhoto";
         type Output = Message;
     }
+    /// Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
+    ///
     /// <https://core.telegram.org/bots/api#sendaudio>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendAudio {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an audio file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files »
         pub audio: InputFile,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Audio caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the audio caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Duration of the audio in seconds
         pub duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Performer
         pub performer: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Track name
         pub title: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<InputFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendAudio {
@@ -11341,43 +14160,63 @@ pub mod methods {
         const NAME: &'static str = "sendAudio";
         type Output = Message;
     }
+    /// Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
+    ///
     /// <https://core.telegram.org/bots/api#senddocument>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendDocument {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files »
         pub document: InputFile,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<InputFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Document caption (may also be used when resending documents by file_id), 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the document caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Disables automatic server-side content type detection for files uploaded using multipart/form-data
         pub disable_content_type_detection: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendDocument {
@@ -11513,57 +14352,84 @@ pub mod methods {
         const NAME: &'static str = "sendDocument";
         type Output = Message;
     }
+    /// Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
+    ///
     /// <https://core.telegram.org/bots/api#sendvideo>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendVideo {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Video to send. Pass a file_id as String to send a video that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a video from the Internet, or upload a new video using multipart/form-data. More information on Sending Files »
         pub video: InputFile,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Duration of sent video in seconds
         pub duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Video width
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Video height
         pub height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<InputFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://\<file_attach_name\>” to upload a new one using multipart/form-data under \<file_attach_name\> name. More information on Sending Files »
         pub cover: Option<InputFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Start timestamp for the video in the message
         pub start_timestamp: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Video caption (may also be used when resending videos by file_id), 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the video caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the video needs to be covered with a spoiler animation
         pub has_spoiler: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the uploaded video is suitable for streaming
         pub supports_streaming: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendVideo {
@@ -11741,51 +14607,75 @@ pub mod methods {
         const NAME: &'static str = "sendVideo";
         type Output = Message;
     }
+    /// Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
+    ///
     /// <https://core.telegram.org/bots/api#sendanimation>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendAnimation {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload a new animation using multipart/form-data. More information on Sending Files »
         pub animation: InputFile,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Duration of sent animation in seconds
         pub duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Animation width
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Animation height
         pub height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<InputFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Animation caption (may also be used when resending animations by file_id), 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the animation caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the animation needs to be covered with a spoiler animation
         pub has_spoiler: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendAnimation {
@@ -11945,41 +14835,60 @@ pub mod methods {
         const NAME: &'static str = "sendAnimation";
         type Output = Message;
     }
+    /// Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
+    ///
     /// <https://core.telegram.org/bots/api#sendvoice>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendVoice {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Audio file to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files »
         pub voice: InputFile,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Voice message caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the voice message caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Duration of the voice message in seconds
         pub duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendVoice {
@@ -12109,39 +15018,57 @@ pub mod methods {
         const NAME: &'static str = "sendVoice";
         type Output = Message;
     }
+    /// Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendvideonote>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendVideoNote {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending video notes by a URL is currently unsupported.
         pub video_note: InputFile,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Duration of sent video in seconds
         pub duration: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Video width and height, i.e. diameter of the video message
         pub length: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://\<file_attach_name\>” if the thumbnail was uploaded using multipart/form-data under \<file_attach_name\>. More information on Sending Files »
         pub thumbnail: Option<InputFile>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendVideoNote {
@@ -12265,44 +15192,65 @@ pub mod methods {
         const NAME: &'static str = "sendVideoNote";
         type Output = Message;
     }
+    /// Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendwidget>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendWidget {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
+        /// HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
         pub html: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
         pub width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
         pub height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
         pub public_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Data of the widget, which is specific to the message, 0-1024 bytes
         pub chat_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Widget caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the widget caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the widget
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow the widget to send queries to the bot
         pub allow_queries: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to create a shared widget, which can be sent again using the method sendSharedWidget
         pub is_shared: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendWidget {
@@ -12419,34 +15367,50 @@ pub mod methods {
         const NAME: &'static str = "sendWidget";
         type Output = Message;
     }
+    /// Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendsharedwidget>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendSharedWidget {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
+        /// Unique identifier of the shared widget
         pub widget_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Data of the widget, which is specific to the message, 0-1024 bytes
         pub chat_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Widget caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the widget caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the widget
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendSharedWidget {
@@ -12533,39 +15497,58 @@ pub mod methods {
         const NAME: &'static str = "sendSharedWidget";
         type Output = Message;
     }
+    /// Use this method to send paid media. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendpaidmedia>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendPaidMedia {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
+        /// The number of Telegram Stars that must be paid to buy access to the media; 1-25000
         pub star_count: i64,
+        /// A JSON-serialized Array describing the media to be sent; up to 10 items
         pub media: Vec<InputPaidMedia>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.
         pub payload: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Media caption, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the media caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the message media
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendPaidMedia {
@@ -12668,26 +15651,38 @@ pub mod methods {
         const NAME: &'static str = "sendPaidMedia";
         type Output = Message;
     }
+    /// Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendmediagroup>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendMediaGroup {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the messages will be sent; required if the messages are sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
+        /// A JSON-serialized Array describing messages to be sent, must include 2-10 items
         pub media: Vec<AlbumMedia>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends messages silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent messages from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
     }
     impl SendMediaGroup {
@@ -12756,42 +15751,62 @@ pub mod methods {
         const NAME: &'static str = "sendMediaGroup";
         type Output = Vec<Message>;
     }
+    /// Use this method to send a point on the map. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendlocation>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendLocation {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Latitude of the location
         pub latitude: f64,
+        /// Longitude of the location
         pub longitude: f64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The radius of uncertainty for the location, measured in meters; 0-1500
         pub horizontal_accuracy: Option<f64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Period in seconds during which the location will be updated (see Live Locations), must be between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely. Must be 0 for ephemeral messages.
         pub live_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
         pub heading: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
         pub proximity_alert_radius: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendLocation {
@@ -12922,44 +15937,66 @@ pub mod methods {
         const NAME: &'static str = "sendLocation";
         type Output = Message;
     }
+    /// Use this method to send information about a venue. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendvenue>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendVenue {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Latitude of the venue
         pub latitude: f64,
+        /// Longitude of the venue
         pub longitude: f64,
+        /// Name of the venue
         pub title: String,
+        /// Address of the venue
         pub address: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Foursquare identifier of the venue
         pub foursquare_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Foursquare type of the venue, if known. (For example, “arts_entertainment/default”, “arts_entertainment/aquarium” or “food/icecream”.)
         pub foursquare_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Google Places identifier of the venue
         pub google_place_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Google Places type of the venue. (See supported types.)
         pub google_place_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendVenue {
@@ -13092,38 +16129,56 @@ pub mod methods {
         const NAME: &'static str = "sendVenue";
         type Output = Message;
     }
+    /// Use this method to send phone contacts. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendcontact>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendContact {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Contact's phone number
         pub phone_number: String,
+        /// Contact's first name
         pub first_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Contact's last name
         pub last_name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional data about the contact in the form of a vCard, 0-2048 bytes
         pub vcard: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendContact {
@@ -13242,73 +16297,109 @@ pub mod methods {
         const NAME: &'static str = "sendContact";
         type Output = Message;
     }
+    /// Use this method to send a native poll. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendpoll>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendPoll {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. Polls can't be sent to channel direct messages chats.
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
+        /// Poll question, 1-300 characters
         pub question: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the question. See formatting options for more details. Currently, only custom emoji entities are allowed.
         pub question_parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the poll question. It can be specified instead of question_parse_mode.
         pub question_entities: Option<Vec<MessageEntity>>,
+        /// A JSON-serialized list of 1-12 answer options
         pub options: Vec<InputPollOption>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// True, if the poll needs to be anonymous, defaults to True
         pub is_anonymous: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Poll type, “quiz” or “regular”, defaults to “regular”
         pub r#type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the poll allows multiple answers, defaults to False
         pub allows_multiple_answers: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the poll allows changing the chosen answer options, defaults to False for quizzes and to True for regular polls
         pub allows_revoting: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the poll options must be shown in random order
         pub shuffle_options: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if answer options can be added to the poll after creation; not supported for anonymous polls and quizzes
         pub allow_adding_options: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if poll results must be shown only after the poll closes
         pub hide_results_until_closes: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if voting is limited to users who have been members of the chat where the poll is being sent for more than 24 hours; for channel chats only
         pub members_only: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of 0-12 two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which users can vote in the poll; for channel chats only. Use “FT” as a country code to allow users with anonymous numbers to vote. If omitted or empty, then users from any country can participate in the poll.
         pub country_codes: Option<Vec<String>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of monotonically increasing 0-based identifiers of the correct answer options, required for polls in quiz mode
         pub correct_option_ids: Option<Vec<i64>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters with at most 2 line feeds after entities parsing
         pub explanation: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the explanation. See formatting options for more details.
         pub explanation_parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the poll explanation. It can be specified instead of explanation_parse_mode.
         pub explanation_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Media added to the quiz explanation
         pub explanation_media: Option<InputPollMedia>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Amount of time in seconds the poll will be active after creation, 5-2628000. Can't be used together with close_date.
         pub open_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Point in time (Unix timestamp) when the poll will be automatically closed. Must be at least 5 and no more than 2628000 seconds in the future. Can't be used together with open_period.
         pub close_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the poll needs to be immediately closed. This can be useful for poll preview.
         pub is_closed: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the poll to be sent, 0-1024 characters after entities parsing
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the poll description. See formatting options for more details.
         pub description_parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the poll description, which can be specified instead of description_parse_mode
         pub description_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Media added to the poll description
         pub media: Option<InputPollMedia>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendPoll {
@@ -13510,21 +16601,31 @@ pub mod methods {
         const NAME: &'static str = "sendPoll";
         type Output = Message;
     }
+    /// Use this method to send a checklist on behalf of a connected business account. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendchecklist>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendChecklist {
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: String,
+        /// Unique identifier for the target chat or username of the target bot in the format @username
         pub chat_id: ChatId,
+        /// A JSON-serialized object for the checklist to send
         pub checklist: InputChecklist,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl SendChecklist {
@@ -13574,31 +16675,45 @@ pub mod methods {
         const NAME: &'static str = "sendChecklist";
         type Output = Message;
     }
+    /// Use this method to send an animated emoji that will display a random value. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#senddice>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendDice {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Emoji on which the dice throw animation is based. Currently, must be one of “”, “”, “”, “”, “”, or “”. Dice can have values 1-6 for “”, “” and “”, values 1-5 for “” and “”, and values 1-64 for “”. Defaults to “”.
         pub emoji: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendDice {
@@ -13681,22 +16796,32 @@ pub mod methods {
         const NAME: &'static str = "sendDice";
         type Output = Message;
     }
+    /// Use this method to stream a partial message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30-second preview - once the output is finalized, you must call sendMessage with the complete message to persist it in the user's chat. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#sendmessagedraft>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendMessageDraft {
+        /// Unique identifier for the target private chat
         pub chat_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread
         pub message_thread_id: Option<i64>,
+        /// Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
         pub draft_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Text of the message to be sent, 0-4096 characters after entities parsing. Pass an empty text to show a “Thinking…” placeholder.
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the message text. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to show the user a button to stop further drafts. The bot will receive an Update “stopped_message_generation” if the user presses the button.
         pub can_stop: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.
         pub keep_on_stop: Option<bool>,
     }
     impl SendMessageDraft {
@@ -13747,14 +16872,20 @@ pub mod methods {
         const NAME: &'static str = "sendMessageDraft";
         type Output = bool;
     }
+    /// Use this method when you need to tell the user that something is happening on the bot's side. The status is set for 5 seconds or less (when a message arrives from your bot, Telegram clients clear its typing status). Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#sendchataction>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendChatAction {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the action will be sent
         pub business_connection_id: Option<String>,
+        /// Unique identifier for the target chat or username of the target bot or supergroup in the format @username. Channel chats and channel direct messages chats aren't supported.
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread or topic of a forum; for supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
+        /// Type of action to broadcast. Choose one, depending on what the user is about to receive: typing for text messages, upload_photo for photos, record_video or upload_video for videos, record_voice or upload_voice for voice notes, upload_document for general files, choose_sticker for stickers, find_location for location data, record_video_note or upload_video_note for video notes.
         pub action: String,
     }
     impl SendChatAction {
@@ -13781,14 +16912,20 @@ pub mod methods {
         const NAME: &'static str = "sendChatAction";
         type Output = bool;
     }
+    /// Use this method to change the chosen reactions on a message. Service messages of some types can't be reacted to. Automatically forwarded messages from a channel to its discussion group have the same available reactions as messages in the channel. Bots can't use paid reactions. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setmessagereaction>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetMessageReaction {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
+        /// Identifier of the target message. If the message belongs to a media group, the reaction is set to the first non-deleted message in the group instead.
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of reaction types to set on the message. Currently, as non-premium users, bots can set up to one reaction per message. A custom emoji reaction can be used if it is either already present on the message or explicitly allowed by chat administrators. Paid reactions can't be used by bots.
         pub reaction: Option<Vec<ReactionType>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to set the reaction with a big animation
         pub is_big: Option<bool>,
     }
     impl SetMessageReaction {
@@ -13815,13 +16952,18 @@ pub mod methods {
         const NAME: &'static str = "setMessageReaction";
         type Output = bool;
     }
+    /// Use this method to get a list of profile pictures for a user. Returns a UserProfilePhotos object.
+    ///
     /// <https://core.telegram.org/bots/api#getuserprofilephotos>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserProfilePhotos {
+        /// Unique identifier of the target user
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sequential number of the first photo to be returned. By default, all photos are returned.
         pub offset: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Limits the number of photos to be retrieved. Values between 1-100 are accepted. Defaults to 100.
         pub limit: Option<i64>,
     }
     impl GetUserProfilePhotos {
@@ -13847,13 +16989,18 @@ pub mod methods {
         const NAME: &'static str = "getUserProfilePhotos";
         type Output = UserProfilePhotos;
     }
+    /// Use this method to get a list of profile audios for a user. Returns a UserProfileAudios object.
+    ///
     /// <https://core.telegram.org/bots/api#getuserprofileaudios>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserProfileAudios {
+        /// Unique identifier of the target user
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sequential number of the first audio to be returned. By default, all audios are returned.
         pub offset: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Limits the number of audios to be retrieved. Values between 1-100 are accepted. Defaults to 100.
         pub limit: Option<i64>,
     }
     impl GetUserProfileAudios {
@@ -13879,13 +17026,18 @@ pub mod methods {
         const NAME: &'static str = "getUserProfileAudios";
         type Output = UserProfileAudios;
     }
+    /// Changes the emoji status for a given user that previously allowed the bot to manage their emoji status via the Mini App method requestEmojiStatusAccess. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setuseremojistatus>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetUserEmojiStatus {
+        /// Unique identifier of the target user
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Custom emoji identifier of the emoji status to set. Pass an empty string to remove the status.
         pub emoji_status_custom_emoji_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Expiration date of the emoji status, if any
         pub emoji_status_expiration_date: Option<i64>,
     }
     impl SetUserEmojiStatus {
@@ -13911,9 +17063,12 @@ pub mod methods {
         const NAME: &'static str = "setUserEmojiStatus";
         type Output = bool;
     }
+    /// Use this method to get basic information about a file and prepare it for downloading. For the moment, bots can download files of up to 20MB in size. On success, a File object is returned. The file can then be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>`, where \<file_path\> is taken from the response. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling getFile again.
+    ///
     /// <https://core.telegram.org/bots/api#getfile>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetFile {
+        /// File identifier to get information about
         pub file_id: String,
     }
     impl GetFile {
@@ -13925,14 +17080,20 @@ pub mod methods {
         const NAME: &'static str = "getFile";
         type Output = File;
     }
+    /// Use this method to ban a user in a group, a supergroup or a channel. In the case of supergroups and channels, the user will not be able to return to the chat on their own using invite links, etc., unless unbanned first. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#banchatmember>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct BanChatMember {
+        /// Unique identifier for the target group or username of the target supergroup or channel in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only.
         pub until_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to delete all messages from the chat for the user that is being removed. If False, the user will be able to see messages in the group that were sent before the user was removed. Always True for supergroups and channels.
         pub revoke_messages: Option<bool>,
     }
     impl BanChatMember {
@@ -13959,12 +17120,17 @@ pub mod methods {
         const NAME: &'static str = "banChatMember";
         type Output = bool;
     }
+    /// Use this method to unban a previously banned user in a supergroup or channel. The user will not return to the group or channel automatically, but will be able to join via link, etc. The bot must be an administrator for this to work. By default, this method guarantees that after the call the user is not a member of the chat, but will be able to join it. So if the user is a member of the chat they will also be removed from the chat. If you don't want this, use the parameter only_if_banned. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#unbanchatmember>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnbanChatMember {
+        /// Unique identifier for the target group or username of the target supergroup or channel in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Do nothing if the user is not banned
         pub only_if_banned: Option<bool>,
     }
     impl UnbanChatMember {
@@ -13985,15 +17151,22 @@ pub mod methods {
         const NAME: &'static str = "unbanChatMember";
         type Output = bool;
     }
+    /// Use this method to restrict a user in a supergroup. The bot must be an administrator in the supergroup for this to work and must have the appropriate administrator rights. Pass True for all permissions to lift restrictions from a user. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#restrictchatmember>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct RestrictChatMember {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
+        /// A JSON-serialized object for new user permissions
         pub permissions: ChatPermissions,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if chat permissions are set independently. Otherwise, the can_send_other_messages and can_add_web_page_previews permissions will imply the can_send_messages, can_send_audios, can_send_documents, can_send_photos, can_send_videos, can_send_video_notes, and can_send_voice_notes permissions; the can_send_polls permission will imply the can_send_messages permission.
         pub use_independent_chat_permissions: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Date when restrictions will be lifted for the user; Unix time. If the user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
         pub until_date: Option<i64>,
     }
     impl RestrictChatMember {
@@ -14021,46 +17194,68 @@ pub mod methods {
         const NAME: &'static str = "restrictChatMember";
         type Output = bool;
     }
+    /// Use this method to promote or demote a user in a supergroup or a channel. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Pass False for all boolean parameters to demote a user. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#promotechatmember>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct PromoteChatMember {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator's presence in the chat is hidden
         pub is_anonymous: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can access the chat event log, get boost list, see hidden supergroup and channel members, report spam messages, ignore slow mode, and send messages to the chat without paying Telegram Stars. Implied by any other administrator privilege.
         pub can_manage_chat: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can delete messages of other users
         pub can_delete_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can manage video chats
         pub can_manage_video_chats: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can restrict, ban or unban chat members, or access supergroup statistics. For backward compatibility, defaults to True for promotions of channel administrators.
         pub can_restrict_members: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can add new administrators with a subset of their own privileges or demote administrators that they have promoted, directly or indirectly (promoted by administrators that were appointed by him)
         pub can_promote_members: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can change the chat title, photo and other settings
         pub can_change_info: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can invite new users to the chat
         pub can_invite_users: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can post stories to the chat
         pub can_post_stories: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access the chat's story archive
         pub can_edit_stories: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can delete stories posted by other users
         pub can_delete_stories: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can post messages in the channel, approve suggested posts, or access channel statistics; for channels only
         pub can_post_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can edit messages of other users and can pin messages; for channels only
         pub can_edit_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can pin messages; for supergroups only
         pub can_pin_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the user is allowed to create, rename, close, and reopen forum topics; for supergroups only
         pub can_manage_topics: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can manage direct messages within the channel and decline suggested posts; for channels only
         pub can_manage_direct_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can edit the tags of regular members; for groups and supergroups only
         pub can_manage_tags: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the administrator can manage chat welcome messages or directly send them in the case of bots
         pub can_send_welcome_messages: Option<bool>,
     }
     impl PromoteChatMember {
@@ -14183,11 +17378,16 @@ pub mod methods {
         const NAME: &'static str = "promoteChatMember";
         type Output = bool;
     }
+    /// Use this method to set a custom title for an administrator in a supergroup promoted by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setchatadministratorcustomtitle>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatAdministratorCustomTitle {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
+        /// New custom title for the administrator; 0-16 characters, emoji are not allowed
         pub custom_title: String,
     }
     impl SetChatAdministratorCustomTitle {
@@ -14203,12 +17403,17 @@ pub mod methods {
         const NAME: &'static str = "setChatAdministratorCustomTitle";
         type Output = bool;
     }
+    /// Use this method to set a tag for a regular member in a group or a supergroup. The bot must be an administrator in the chat for this to work and must have the can_manage_tags administrator right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setchatmembertag>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatMemberTag {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New tag for the member; 0-16 characters, emoji are not allowed
         pub tag: Option<String>,
     }
     impl SetChatMemberTag {
@@ -14229,10 +17434,14 @@ pub mod methods {
         const NAME: &'static str = "setChatMemberTag";
         type Output = bool;
     }
+    /// Use this method to ban a channel chat in a supergroup or a channel. Until the chat is unbanned, the owner of the banned chat won't be able to send messages on behalf of any of their channels. The bot must be an administrator in the supergroup or channel for this to work and must have the appropriate administrator rights. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#banchatsenderchat>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct BanChatSenderChat {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target sender chat
         pub sender_chat_id: i64,
     }
     impl BanChatSenderChat {
@@ -14247,10 +17456,14 @@ pub mod methods {
         const NAME: &'static str = "banChatSenderChat";
         type Output = bool;
     }
+    /// Use this method to unban a previously banned channel chat in a supergroup or channel. The bot must be an administrator for this to work and must have the appropriate administrator rights. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#unbanchatsenderchat>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnbanChatSenderChat {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target sender chat
         pub sender_chat_id: i64,
     }
     impl UnbanChatSenderChat {
@@ -14265,12 +17478,17 @@ pub mod methods {
         const NAME: &'static str = "unbanChatSenderChat";
         type Output = bool;
     }
+    /// Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setchatpermissions>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatPermissions {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// A JSON-serialized object for new default chat permissions
         pub permissions: ChatPermissions,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if chat permissions are set independently. Otherwise, the can_send_other_messages and can_add_web_page_previews permissions will imply the can_send_messages, can_send_audios, can_send_documents, can_send_photos, can_send_videos, can_send_video_notes, and can_send_voice_notes permissions; the can_send_polls permission will imply the can_send_messages permission.
         pub use_independent_chat_permissions: Option<bool>,
     }
     impl SetChatPermissions {
@@ -14291,9 +17509,12 @@ pub mod methods {
         const NAME: &'static str = "setChatPermissions";
         type Output = bool;
     }
+    /// Use this method to generate a new primary invite link for a chat; any previously generated primary link is revoked. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the new invite link as String on success.
+    ///
     /// <https://core.telegram.org/bots/api#exportchatinvitelink>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ExportChatInviteLink {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
     }
     impl ExportChatInviteLink {
@@ -14305,17 +17526,24 @@ pub mod methods {
         const NAME: &'static str = "exportChatInviteLink";
         type Output = String;
     }
+    /// Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
+    ///
     /// <https://core.telegram.org/bots/api#createchatinvitelink>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct CreateChatInviteLink {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Invite link name; 0-32 characters
         pub name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Point in time (Unix timestamp) when the link will expire
         pub expire_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
         pub member_limit: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// True, if users joining the chat via the link need to be approved by chat administrators. If True, member_limit can't be specified.
         pub creates_join_request: Option<bool>,
     }
     impl CreateChatInviteLink {
@@ -14364,18 +17592,26 @@ pub mod methods {
         const NAME: &'static str = "createChatInviteLink";
         type Output = ChatInviteLink;
     }
+    /// Use this method to edit a non-primary invite link created by the bot. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the edited invite link as a ChatInviteLink object.
+    ///
     /// <https://core.telegram.org/bots/api#editchatinvitelink>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditChatInviteLink {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// The invite link to edit
         pub invite_link: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Invite link name; 0-32 characters
         pub name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Point in time (Unix timestamp) when the link will expire
         pub expire_date: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
         pub member_limit: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// True, if users joining the chat via the link need to be approved by chat administrators. If True, member_limit can't be specified.
         pub creates_join_request: Option<bool>,
     }
     impl EditChatInviteLink {
@@ -14425,13 +17661,19 @@ pub mod methods {
         const NAME: &'static str = "editChatInviteLink";
         type Output = ChatInviteLink;
     }
+    /// Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
+    ///
     /// <https://core.telegram.org/bots/api#createchatsubscriptioninvitelink>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct CreateChatSubscriptionInviteLink {
+        /// Unique identifier for the target channel chat or username of the target channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Invite link name; 0-32 characters
         pub name: Option<String>,
+        /// The number of seconds the subscription will be active for before the next payment. Currently, it must always be 2592000 (30 days).
         pub subscription_period: i64,
+        /// The amount of Telegram Stars a user must pay initially and after each subsequent subscription period to be a member of the chat; 1-10000
         pub subscription_price: i64,
     }
     impl CreateChatSubscriptionInviteLink {
@@ -14453,12 +17695,17 @@ pub mod methods {
         const NAME: &'static str = "createChatSubscriptionInviteLink";
         type Output = ChatInviteLink;
     }
+    /// Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator right. Returns the edited invite link as a ChatInviteLink object.
+    ///
     /// <https://core.telegram.org/bots/api#editchatsubscriptioninvitelink>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditChatSubscriptionInviteLink {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// The invite link to edit
         pub invite_link: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Invite link name; 0-32 characters
         pub name: Option<String>,
     }
     impl EditChatSubscriptionInviteLink {
@@ -14479,10 +17726,14 @@ pub mod methods {
         const NAME: &'static str = "editChatSubscriptionInviteLink";
         type Output = ChatInviteLink;
     }
+    /// Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.
+    ///
     /// <https://core.telegram.org/bots/api#revokechatinvitelink>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct RevokeChatInviteLink {
+        /// Unique identifier of the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// The invite link to revoke
         pub invite_link: String,
     }
     impl RevokeChatInviteLink {
@@ -14497,10 +17748,14 @@ pub mod methods {
         const NAME: &'static str = "revokeChatInviteLink";
         type Output = ChatInviteLink;
     }
+    /// Use this method to approve a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#approvechatjoinrequest>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ApproveChatJoinRequest {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
     }
     impl ApproveChatJoinRequest {
@@ -14512,10 +17767,14 @@ pub mod methods {
         const NAME: &'static str = "approveChatJoinRequest";
         type Output = bool;
     }
+    /// Use this method to decline a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#declinechatjoinrequest>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeclineChatJoinRequest {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
     }
     impl DeclineChatJoinRequest {
@@ -14527,10 +17786,14 @@ pub mod methods {
         const NAME: &'static str = "declineChatJoinRequest";
         type Output = bool;
     }
+    /// Use this method to process a received chat join request query. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#answerchatjoinrequestquery>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerChatJoinRequestQuery {
+        /// Unique identifier of the join request query
         pub chat_join_request_query_id: String,
+        /// Result of the query. Must be either “approve” to allow the user to join the chat, “decline” to disallow the user to join the chat, or “queue” to leave the decision to other administrators.
         pub result: String,
     }
     impl AnswerChatJoinRequestQuery {
@@ -14545,10 +17808,14 @@ pub mod methods {
         const NAME: &'static str = "answerChatJoinRequestQuery";
         type Output = bool;
     }
+    /// Use this method to process a received chat join request query by showing a Mini App to the user before deciding the outcome. Call answerChatJoinRequestQuery to resolve the join request query based on the user interaction with the Mini App. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#sendchatjoinrequestwebapp>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendChatJoinRequestWebApp {
+        /// Unique identifier of the join request query
         pub chat_join_request_query_id: String,
+        /// An HTTPS URL of a Web App to be opened with additional data as specified in Initializing Web Apps
         pub web_app_url: String,
     }
     impl SendChatJoinRequestWebApp {
@@ -14563,10 +17830,14 @@ pub mod methods {
         const NAME: &'static str = "sendChatJoinRequestWebApp";
         type Output = bool;
     }
+    /// Use this method to set a new profile photo for the chat. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setchatphoto>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatPhoto {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// New chat photo, uploaded using multipart/form-data
         pub photo: InputFile,
     }
     impl SetChatPhoto {
@@ -14578,9 +17849,12 @@ pub mod methods {
         const NAME: &'static str = "setChatPhoto";
         type Output = bool;
     }
+    /// Use this method to delete a chat photo. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletechatphoto>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteChatPhoto {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
     }
     impl DeleteChatPhoto {
@@ -14592,10 +17866,14 @@ pub mod methods {
         const NAME: &'static str = "deleteChatPhoto";
         type Output = bool;
     }
+    /// Use this method to change the title of a chat. Titles can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setchattitle>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatTitle {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// New chat title, 1-128 characters
         pub title: String,
     }
     impl SetChatTitle {
@@ -14607,11 +17885,15 @@ pub mod methods {
         const NAME: &'static str = "setChatTitle";
         type Output = bool;
     }
+    /// Use this method to change the description of a group, a supergroup or a channel. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setchatdescription>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatDescription {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New chat description, 0-255 characters
         pub description: Option<String>,
     }
     impl SetChatDescription {
@@ -14631,14 +17913,20 @@ pub mod methods {
         const NAME: &'static str = "setChatDescription";
         type Output = bool;
     }
+    /// Use this method to add a message to the list of pinned messages in a chat. In private chats and channel direct messages chats, all non-service messages can be pinned. Conversely, the bot must be an administrator with the 'can_pin_messages' right or the 'can_edit_messages' right to pin messages in groups and channels respectively. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#pinchatmessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct PinChatMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be pinned
         pub business_connection_id: Option<String>,
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
+        /// Identifier of a message to pin
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if it is not necessary to send a notification to all chat members about the new pinned message. Notifications are always disabled in channels and private chats.
         pub disable_notification: Option<bool>,
     }
     impl PinChatMessage {
@@ -14665,13 +17953,18 @@ pub mod methods {
         const NAME: &'static str = "pinChatMessage";
         type Output = bool;
     }
+    /// Use this method to remove a message from the list of pinned messages in a chat. In private chats and channel direct messages chats, all messages can be unpinned. Conversely, the bot must be an administrator with the 'can_pin_messages' right or the 'can_edit_messages' right to unpin messages in groups and channels respectively. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#unpinchatmessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnpinChatMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be unpinned
         pub business_connection_id: Option<String>,
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the message to unpin. Required if business_connection_id is specified. If not specified, the most recent pinned message (by sending date) will be unpinned.
         pub message_id: Option<i64>,
     }
     impl UnpinChatMessage {
@@ -14697,9 +17990,12 @@ pub mod methods {
         const NAME: &'static str = "unpinChatMessage";
         type Output = bool;
     }
+    /// Use this method to clear the list of pinned messages in a chat. In private chats and channel direct messages chats, no additional rights are required to unpin all pinned messages. Conversely, the bot must be an administrator with the 'can_pin_messages' right or the 'can_edit_messages' right to unpin all pinned messages in groups and channels respectively. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#unpinallchatmessages>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnpinAllChatMessages {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
     }
     impl UnpinAllChatMessages {
@@ -14711,9 +18007,12 @@ pub mod methods {
         const NAME: &'static str = "unpinAllChatMessages";
         type Output = bool;
     }
+    /// Use this method for your bot to leave a group, supergroup or channel. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#leavechat>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct LeaveChat {
+        /// Unique identifier for the target chat or username of the target supergroup or channel in the format @username. Channel direct messages chats aren't supported; leave the corresponding channel instead.
         pub chat_id: ChatId,
     }
     impl LeaveChat {
@@ -14725,9 +18024,12 @@ pub mod methods {
         const NAME: &'static str = "leaveChat";
         type Output = bool;
     }
+    /// Use this method to get up-to-date information about the chat. Returns a ChatFullInfo object on success.
+    ///
     /// <https://core.telegram.org/bots/api#getchat>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChat {
+        /// Unique identifier for the target chat or username of the target supergroup or channel in the format @username
         pub chat_id: ChatId,
     }
     impl GetChat {
@@ -14739,11 +18041,15 @@ pub mod methods {
         const NAME: &'static str = "getChat";
         type Output = ChatFullInfo;
     }
+    /// Use this method to get a list of administrators in a chat. Returns an Array of ChatMember objects.
+    ///
     /// <https://core.telegram.org/bots/api#getchatadministrators>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChatAdministrators {
+        /// Unique identifier for the target chat or username of the target supergroup or channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to additionally receive all bots that are administrators of the chat. By default, bots other than the current bot are omitted.
         pub return_bots: Option<bool>,
     }
     impl GetChatAdministrators {
@@ -14763,9 +18069,12 @@ pub mod methods {
         const NAME: &'static str = "getChatAdministrators";
         type Output = Vec<ChatMember>;
     }
+    /// Use this method to get the number of members in a chat. Returns Integer on success.
+    ///
     /// <https://core.telegram.org/bots/api#getchatmembercount>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChatMemberCount {
+        /// Unique identifier for the target chat or username of the target supergroup or channel in the format @username
         pub chat_id: ChatId,
     }
     impl GetChatMemberCount {
@@ -14777,10 +18086,14 @@ pub mod methods {
         const NAME: &'static str = "getChatMemberCount";
         type Output = i64;
     }
+    /// Use this method to get information about a member of a chat. The method is only guaranteed to work for other users if the bot is an administrator in the chat. Returns a ChatMember object on success.
+    ///
     /// <https://core.telegram.org/bots/api#getchatmember>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChatMember {
+        /// Unique identifier for the target chat or username of the target supergroup or channel in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
     }
     impl GetChatMember {
@@ -14792,6 +18105,8 @@ pub mod methods {
         const NAME: &'static str = "getChatMember";
         type Output = ChatMember;
     }
+    /// Use this method to get the list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat. Requires no parameters. Returns a ChatShareThemeBackdrops object.
+    ///
     /// <https://core.telegram.org/bots/api#getchatsharethemebackdrops>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetChatShareThemeBackdrops {}
@@ -14799,10 +18114,14 @@ pub mod methods {
         const NAME: &'static str = "getChatShareThemeBackdrops";
         type Output = ChatShareThemeBackdrops;
     }
+    /// Use this method to get the last messages from the personal chat (i.e., the chat currently added to their profile) of a given user. On success, an Array of Message objects is returned.
+    ///
     /// <https://core.telegram.org/bots/api#getuserpersonalchatmessages>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserPersonalChatMessages {
+        /// Unique identifier for the target user
         pub user_id: i64,
+        /// The maximum number of messages to return; 1-20
         pub limit: i64,
     }
     impl GetUserPersonalChatMessages {
@@ -14814,10 +18133,14 @@ pub mod methods {
         const NAME: &'static str = "getUserPersonalChatMessages";
         type Output = Vec<Message>;
     }
+    /// Use this method to set a new group sticker set for a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can_set_sticker_set optionally returned in getChat requests to check if the bot can use this method. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setchatstickerset>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatStickerSet {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Name of the sticker set to be set as the group sticker set
         pub sticker_set_name: String,
     }
     impl SetChatStickerSet {
@@ -14832,9 +18155,12 @@ pub mod methods {
         const NAME: &'static str = "setChatStickerSet";
         type Output = bool;
     }
+    /// Use this method to delete a group sticker set from a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can_set_sticker_set optionally returned in getChat requests to check if the bot can use this method. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletechatstickerset>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteChatStickerSet {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
     }
     impl DeleteChatStickerSet {
@@ -14846,6 +18172,8 @@ pub mod methods {
         const NAME: &'static str = "deleteChatStickerSet";
         type Output = bool;
     }
+    /// Use this method to get custom emoji stickers, which can be used as a forum topic icon by any user. Requires no parameters. Returns an Array of Sticker objects.
+    ///
     /// <https://core.telegram.org/bots/api#getforumtopiciconstickers>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetForumTopicIconStickers {}
@@ -14853,14 +18181,20 @@ pub mod methods {
         const NAME: &'static str = "getForumTopicIconStickers";
         type Output = Vec<Sticker>;
     }
+    /// Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. In the case of a private chat, a link to the topic can be created in the format `https://t.me/<bot_username>/<message_thread_id>`; the link opens the topic only for the user. Returns information about the created topic as a ForumTopic object.
+    ///
     /// <https://core.telegram.org/bots/api#createforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct CreateForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Topic name, 1-128 characters
         pub name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Color of the topic icon in RGB format. Currently, must be one of 7322096 (0x6FB9F0), 16766590 (0xFFD67E), 13338331 (0xCB86DB), 9367192 (0x8EEE98), 16749490 (0xFF93B2), or 16478047 (0xFB6F5F).
         pub icon_color: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the custom emoji shown as the topic icon. Use getForumTopicIconStickers to get all allowed custom emoji identifiers.
         pub icon_custom_emoji_id: Option<String>,
     }
     impl CreateForumTopic {
@@ -14887,14 +18221,20 @@ pub mod methods {
         const NAME: &'static str = "createForumTopic";
         type Output = ForumTopic;
     }
+    /// Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#editforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier for the target message thread of the forum topic
         pub message_thread_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New topic name, 0-128 characters. If not specified or empty, the current name of the topic will be kept.
         pub name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New unique identifier of the custom emoji shown as the topic icon. Use getForumTopicIconStickers to get all allowed custom emoji identifiers. Pass an empty string to remove the icon. If not specified, the current icon will be kept.
         pub icon_custom_emoji_id: Option<String>,
     }
     impl EditForumTopic {
@@ -14921,10 +18261,14 @@ pub mod methods {
         const NAME: &'static str = "editForumTopic";
         type Output = bool;
     }
+    /// Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#closeforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct CloseForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier for the target message thread of the forum topic
         pub message_thread_id: i64,
     }
     impl CloseForumTopic {
@@ -14939,10 +18283,14 @@ pub mod methods {
         const NAME: &'static str = "closeForumTopic";
         type Output = bool;
     }
+    /// Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#reopenforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReopenForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier for the target message thread of the forum topic
         pub message_thread_id: i64,
     }
     impl ReopenForumTopic {
@@ -14957,10 +18305,14 @@ pub mod methods {
         const NAME: &'static str = "reopenForumTopic";
         type Output = bool;
     }
+    /// Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deleteforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier for the target message thread of the forum topic
         pub message_thread_id: i64,
     }
     impl DeleteForumTopic {
@@ -14975,10 +18327,14 @@ pub mod methods {
         const NAME: &'static str = "deleteForumTopic";
         type Output = bool;
     }
+    /// Use this method to clear the list of pinned messages in a forum topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_pin_messages administrator right in the supergroup. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#unpinallforumtopicmessages>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnpinAllForumTopicMessages {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier for the target message thread of the forum topic
         pub message_thread_id: i64,
     }
     impl UnpinAllForumTopicMessages {
@@ -14993,10 +18349,14 @@ pub mod methods {
         const NAME: &'static str = "unpinAllForumTopicMessages";
         type Output = bool;
     }
+    /// Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#editgeneralforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditGeneralForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// New topic name, 1-128 characters
         pub name: String,
     }
     impl EditGeneralForumTopic {
@@ -15008,9 +18368,12 @@ pub mod methods {
         const NAME: &'static str = "editGeneralForumTopic";
         type Output = bool;
     }
+    /// Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#closegeneralforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct CloseGeneralForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
     }
     impl CloseGeneralForumTopic {
@@ -15022,9 +18385,12 @@ pub mod methods {
         const NAME: &'static str = "closeGeneralForumTopic";
         type Output = bool;
     }
+    /// Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically unhidden if it was hidden. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#reopengeneralforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReopenGeneralForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
     }
     impl ReopenGeneralForumTopic {
@@ -15036,9 +18402,12 @@ pub mod methods {
         const NAME: &'static str = "reopenGeneralForumTopic";
         type Output = bool;
     }
+    /// Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically closed if it was open. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#hidegeneralforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct HideGeneralForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
     }
     impl HideGeneralForumTopic {
@@ -15050,9 +18419,12 @@ pub mod methods {
         const NAME: &'static str = "hideGeneralForumTopic";
         type Output = bool;
     }
+    /// Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#unhidegeneralforumtopic>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnhideGeneralForumTopic {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
     }
     impl UnhideGeneralForumTopic {
@@ -15064,9 +18436,12 @@ pub mod methods {
         const NAME: &'static str = "unhideGeneralForumTopic";
         type Output = bool;
     }
+    /// Use this method to clear the list of pinned messages in a General forum topic. The bot must be an administrator in the chat for this to work and must have the can_pin_messages administrator right in the supergroup. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#unpinallgeneralforumtopicmessages>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnpinAllGeneralForumTopicMessages {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
     }
     impl UnpinAllGeneralForumTopicMessages {
@@ -15078,17 +18453,24 @@ pub mod methods {
         const NAME: &'static str = "unpinAllGeneralForumTopicMessages";
         type Output = bool;
     }
+    /// Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#answercallbackquery>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerCallbackQuery {
+        /// Unique identifier for the query to be answered
         pub callback_query_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Text of the notification. If not specified, nothing will be shown to the user, 0-200 characters.
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// If True, an alert will be shown by the client instead of a notification at the top of the chat screen. Defaults to False.
         pub show_alert: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// URL that will be opened by the user's client. If you have created a Game and accepted the conditions via @BotFather, specify the URL that opens your game - note that this will only work if the query comes from a callback_game button.Otherwise, you may use links like t.me/your_bot?start=XXXX that open your bot with a parameter.
         pub url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum amount of time in seconds that the result of the callback query may be cached client-side. Defaults to 0.
         pub cache_time: Option<i64>,
     }
     impl AnswerCallbackQuery {
@@ -15126,11 +18508,15 @@ pub mod methods {
         const NAME: &'static str = "answerCallbackQuery";
         type Output = bool;
     }
+    /// Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn't change data of the widget; use editMessageWidgetData or editSharedWidgetData to change it. On success, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#answerwidgetquery>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerWidgetQuery {
+        /// Unique identifier for the query to be answered
         pub widget_query_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Data to be returned to the widget, 0-1024 bytes
         pub data: Option<String>,
     }
     impl AnswerWidgetQuery {
@@ -15150,10 +18536,14 @@ pub mod methods {
         const NAME: &'static str = "answerWidgetQuery";
         type Output = bool;
     }
+    /// Use this method to reply to a received guest message. On success, a SentGuestMessage object is returned.
+    ///
     /// <https://core.telegram.org/bots/api#answerguestquery>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerGuestQuery {
+        /// Unique identifier for the query to be answered
         pub guest_query_id: String,
+        /// A JSON-serialized object describing the message to be sent
         pub result: InlineQueryResult,
     }
     impl AnswerGuestQuery {
@@ -15168,10 +18558,14 @@ pub mod methods {
         const NAME: &'static str = "answerGuestQuery";
         type Output = SentGuestMessage;
     }
+    /// Use this method to get the list of boosts added to a chat by a user. Requires administrator rights in the chat. Returns a UserChatBoosts object.
+    ///
     /// <https://core.telegram.org/bots/api#getuserchatboosts>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserChatBoosts {
+        /// Unique identifier for the chat or username of the channel in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier of the target user
         pub user_id: i64,
     }
     impl GetUserChatBoosts {
@@ -15183,9 +18577,12 @@ pub mod methods {
         const NAME: &'static str = "getUserChatBoosts";
         type Output = UserChatBoosts;
     }
+    /// Use this method to get information about the connection of the bot with a business account. Returns a BusinessConnection object on success.
+    ///
     /// <https://core.telegram.org/bots/api#getbusinessconnection>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetBusinessConnection {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
     }
     impl GetBusinessConnection {
@@ -15199,9 +18596,12 @@ pub mod methods {
         const NAME: &'static str = "getBusinessConnection";
         type Output = BusinessConnection;
     }
+    /// Use this method to get the token of a managed bot. Returns the token as String on success.
+    ///
     /// <https://core.telegram.org/bots/api#getmanagedbottoken>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetManagedBotToken {
+        /// User identifier of the managed bot whose token will be returned
         pub user_id: i64,
     }
     impl GetManagedBotToken {
@@ -15213,9 +18613,12 @@ pub mod methods {
         const NAME: &'static str = "getManagedBotToken";
         type Output = String;
     }
+    /// Use this method to revoke the current token of a managed bot and generate a new one. Returns the new token as String on success.
+    ///
     /// <https://core.telegram.org/bots/api#replacemanagedbottoken>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReplaceManagedBotToken {
+        /// User identifier of the managed bot whose token will be replaced
         pub user_id: i64,
     }
     impl ReplaceManagedBotToken {
@@ -15227,9 +18630,12 @@ pub mod methods {
         const NAME: &'static str = "replaceManagedBotToken";
         type Output = String;
     }
+    /// Use this method to get the access settings of a managed bot. Returns a BotAccessSettings object on success.
+    ///
     /// <https://core.telegram.org/bots/api#getmanagedbotaccesssettings>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetManagedBotAccessSettings {
+        /// User identifier of the managed bot whose access settings will be returned
         pub user_id: i64,
     }
     impl GetManagedBotAccessSettings {
@@ -15241,12 +18647,17 @@ pub mod methods {
         const NAME: &'static str = "getManagedBotAccessSettings";
         type Output = BotAccessSettings;
     }
+    /// Use this method to change the access settings of a managed bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setmanagedbotaccesssettings>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetManagedBotAccessSettings {
+        /// User identifier of the managed bot whose access settings will be changed
         pub user_id: i64,
+        /// Pass True if only selected users can access the bot. The bot's owner can always access it.
         pub is_access_restricted: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of up to 10 identifiers of users who will have access to the bot in addition to its owner. Ignored if is_access_restricted is False.
         pub added_user_ids: Option<Vec<i64>>,
     }
     impl SetManagedBotAccessSettings {
@@ -15267,38 +18678,55 @@ pub mod methods {
         const NAME: &'static str = "setManagedBotAccessSettings";
         type Output = bool;
     }
+    /// Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setmysettings>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMySettings {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to enable inline mode for the bot or False to disable it
         pub supports_inline_queries: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder.
         pub inline_query_placeholder: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to request the location of the user with every inline query to the bot or False to stop requesting it
         pub needs_inline_query_location: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of inline_feedback_share_denominator chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.
         pub inline_feedback_share_denominator: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow adding the bot to groups or False to disallow it
         pub can_join_groups: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to disable privacy mode for the bot or False to enable it
         pub can_read_all_group_messages: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow connecting the bot to user accounts to manage them or False to disallow it
         pub can_connect_to_business: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow creating other bots that will be controlled by the bot or False to disallow it
         pub can_manage_bots: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow guest queries to the bot from chats it isn't a member of or False to disallow them
         pub supports_guest_queries: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow assigning the bot to process join request queries or False to disallow it
         pub supports_join_request_queries: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to enable forum topic mode in private chats with the bot or False to disable it
         pub has_topics_enabled: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow users to create and delete topics in private chats with the bot or False to disallow it
         pub allows_users_to_create_topics: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to show topics in private chats with the bot in a sidebar or False to stop showing them in a sidebar
         pub has_topic_sidebar: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow the bot to communicate with other bots in groups, private chats, and through business accounts or False to disallow it
         pub can_communicate_with_bots: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode in which the bot receives callback queries from buttons in messages sent by the bot. Must be one of “default” (the field message is always used and contains an InaccessibleMessage if the message is inaccessible to the bot), “auto” (the field inline_message_id is used instead of the field message if the message is inaccessible to the bot; the field message can still contain an inaccessible message if the message has just been deleted), or “inline” (the field inline_message_id is always used instead of the field message).
         pub callback_query_mode: Option<String>,
     }
     impl SetMySettings {
@@ -15382,13 +18810,18 @@ pub mod methods {
         const NAME: &'static str = "setMySettings";
         type Output = bool;
     }
+    /// Use this method to change the list of the bot's commands. See this manual for more details about bot commands. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setmycommands>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetMyCommands {
+        /// A JSON-serialized list of bot commands to be set as the list of the bot's commands. At most 100 commands can be specified.
         pub commands: Vec<BotCommand>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object, describing scope of users for which the commands are relevant. Defaults to BotCommandScopeDefault.
         pub scope: Option<BotCommandScope>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A two-letter ISO 639-1 language code. If empty, commands will be applied to all users from the given scope, for whose language there are no dedicated commands.
         pub language_code: Option<String>,
     }
     impl SetMyCommands {
@@ -15414,12 +18847,16 @@ pub mod methods {
         const NAME: &'static str = "setMyCommands";
         type Output = bool;
     }
+    /// Use this method to delete the list of the bot's commands for the given scope and user language. After deletion, higher level commands will be shown to affected users. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletemycommands>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct DeleteMyCommands {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object, describing scope of users for which the commands are relevant. Defaults to BotCommandScopeDefault.
         pub scope: Option<BotCommandScope>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A two-letter ISO 639-1 language code. If empty, commands will be applied to all users from the given scope, for whose language there are no dedicated commands.
         pub language_code: Option<String>,
     }
     impl DeleteMyCommands {
@@ -15438,12 +18875,16 @@ pub mod methods {
         const NAME: &'static str = "deleteMyCommands";
         type Output = bool;
     }
+    /// Use this method to get the current list of the bot's commands for the given scope and user language. Returns an Array of BotCommand objects. If commands aren't set, an empty list is returned.
+    ///
     /// <https://core.telegram.org/bots/api#getmycommands>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyCommands {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object, describing scope of users. Defaults to BotCommandScopeDefault.
         pub scope: Option<BotCommandScope>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A two-letter ISO 639-1 language code or an empty string
         pub language_code: Option<String>,
     }
     impl GetMyCommands {
@@ -15462,12 +18903,16 @@ pub mod methods {
         const NAME: &'static str = "getMyCommands";
         type Output = Vec<BotCommand>;
     }
+    /// Use this method to change the bot's name. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setmyname>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMyName {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New bot name; 0-64 characters. Pass an empty string to remove the dedicated name for the given language.
         pub name: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A two-letter ISO 639-1 language code. If empty, the name will be shown to all users for whose language there is no dedicated name.
         pub language_code: Option<String>,
     }
     impl SetMyName {
@@ -15486,10 +18931,13 @@ pub mod methods {
         const NAME: &'static str = "setMyName";
         type Output = bool;
     }
+    /// Use this method to get the current bot name for the given user language. Returns BotName on success.
+    ///
     /// <https://core.telegram.org/bots/api#getmyname>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyName {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A two-letter ISO 639-1 language code or an empty string
         pub language_code: Option<String>,
     }
     impl GetMyName {
@@ -15503,12 +18951,16 @@ pub mod methods {
         const NAME: &'static str = "getMyName";
         type Output = BotName;
     }
+    /// Use this method to change the bot's description, which is shown in the chat with the bot if the chat is empty. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setmydescription>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMyDescription {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New bot description; 0-512 characters. Pass an empty string to remove the dedicated description for the given language.
         pub description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A two-letter ISO 639-1 language code. If empty, the description will be applied to all users for whose language there is no dedicated description.
         pub language_code: Option<String>,
     }
     impl SetMyDescription {
@@ -15527,10 +18979,13 @@ pub mod methods {
         const NAME: &'static str = "setMyDescription";
         type Output = bool;
     }
+    /// Use this method to get the current bot description for the given user language. Returns BotDescription on success.
+    ///
     /// <https://core.telegram.org/bots/api#getmydescription>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyDescription {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A two-letter ISO 639-1 language code or an empty string
         pub language_code: Option<String>,
     }
     impl GetMyDescription {
@@ -15544,12 +18999,16 @@ pub mod methods {
         const NAME: &'static str = "getMyDescription";
         type Output = BotDescription;
     }
+    /// Use this method to change the bot's short description, which is shown on the bot's profile page and is sent together with the link when users share the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setmyshortdescription>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMyShortDescription {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New short description for the bot; 0-120 characters. Pass an empty string to remove the dedicated short description for the given language.
         pub short_description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A two-letter ISO 639-1 language code. If empty, the short description will be applied to all users for whose language there is no dedicated short description.
         pub language_code: Option<String>,
     }
     impl SetMyShortDescription {
@@ -15568,10 +19027,13 @@ pub mod methods {
         const NAME: &'static str = "setMyShortDescription";
         type Output = bool;
     }
+    /// Use this method to get the current bot short description for the given user language. Returns BotShortDescription on success.
+    ///
     /// <https://core.telegram.org/bots/api#getmyshortdescription>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyShortDescription {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A two-letter ISO 639-1 language code or an empty string
         pub language_code: Option<String>,
     }
     impl GetMyShortDescription {
@@ -15585,9 +19047,12 @@ pub mod methods {
         const NAME: &'static str = "getMyShortDescription";
         type Output = BotShortDescription;
     }
+    /// Changes the profile photo of the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setmyprofilephoto>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetMyProfilePhoto {
+        /// The new profile photo to set
         pub photo: InputProfilePhoto,
     }
     impl SetMyProfilePhoto {
@@ -15599,6 +19064,8 @@ pub mod methods {
         const NAME: &'static str = "setMyProfilePhoto";
         type Output = bool;
     }
+    /// Removes the profile photo of the bot. Requires no parameters. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#removemyprofilephoto>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct RemoveMyProfilePhoto {}
@@ -15606,12 +19073,16 @@ pub mod methods {
         const NAME: &'static str = "removeMyProfilePhoto";
         type Output = bool;
     }
+    /// Use this method to change the bot's menu button in a private chat, or the default menu button. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setchatmenubutton>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetChatMenuButton {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target private chat. If not specified, the bot's default menu button will be changed.
         pub chat_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for the bot's new menu button. Defaults to MenuButtonDefault.
         pub menu_button: Option<MenuButton>,
     }
     impl SetChatMenuButton {
@@ -15630,10 +19101,13 @@ pub mod methods {
         const NAME: &'static str = "setChatMenuButton";
         type Output = bool;
     }
+    /// Use this method to get the current value of the bot's menu button in a private chat, or the default menu button. Returns MenuButton on success.
+    ///
     /// <https://core.telegram.org/bots/api#getchatmenubutton>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetChatMenuButton {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target private chat. If not specified, the bot's default menu button will be returned.
         pub chat_id: Option<i64>,
     }
     impl GetChatMenuButton {
@@ -15647,12 +19121,16 @@ pub mod methods {
         const NAME: &'static str = "getChatMenuButton";
         type Output = MenuButton;
     }
+    /// Use this method to change the default administrator rights requested by the bot when it's added as an administrator to groups or channels. These rights will be suggested to users, but they are free to modify the list before adding the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setmydefaultadministratorrights>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMyDefaultAdministratorRights {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object describing new default administrator rights. If not specified, the default administrator rights will be cleared.
         pub rights: Option<ChatAdministratorRights>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to change the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be changed.
         pub for_channels: Option<bool>,
     }
     impl SetMyDefaultAdministratorRights {
@@ -15671,10 +19149,13 @@ pub mod methods {
         const NAME: &'static str = "setMyDefaultAdministratorRights";
         type Output = bool;
     }
+    /// Use this method to get the current default administrator rights of the bot. Returns ChatAdministratorRights on success.
+    ///
     /// <https://core.telegram.org/bots/api#getmydefaultadministratorrights>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyDefaultAdministratorRights {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
         pub for_channels: Option<bool>,
     }
     impl GetMyDefaultAdministratorRights {
@@ -15688,6 +19169,8 @@ pub mod methods {
         const NAME: &'static str = "getMyDefaultAdministratorRights";
         type Output = ChatAdministratorRights;
     }
+    /// Returns the list of gifts that can be sent by the bot to users and channel chats. Requires no parameters. Returns a Gifts object.
+    ///
     /// <https://core.telegram.org/bots/api#getavailablegifts>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetAvailableGifts {}
@@ -15695,21 +19178,30 @@ pub mod methods {
         const NAME: &'static str = "getAvailableGifts";
         type Output = Gifts;
     }
+    /// Sends a gift to the given user or channel chat. The gift can't be converted to Telegram Stars by the receiver. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#sendgift>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendGift {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id is not specified. Unique identifier of the target user who will receive the gift.
         pub user_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if user_id is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format @username.
         pub chat_id: Option<ChatId>,
+        /// Identifier of the gift; limited gifts can't be sent to channel chats
         pub gift_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to pay for the gift upgrade from the bot's balance, thereby making the upgrade free for the receiver
         pub pay_for_upgrade: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Text that will be shown along with the gift; 0-128 characters
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the text. See formatting options for more details. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, “custom_emoji”, and “date_time” are ignored.
         pub text_parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the gift text. It can be specified instead of text_parse_mode. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, “custom_emoji”, and “date_time” are ignored.
         pub text_entities: Option<Vec<MessageEntity>>,
     }
     impl SendGift {
@@ -15765,17 +19257,25 @@ pub mod methods {
         const NAME: &'static str = "sendGift";
         type Output = bool;
     }
+    /// Gifts a Telegram Premium subscription to the given user. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#giftpremiumsubscription>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GiftPremiumSubscription {
+        /// Unique identifier of the target user who will receive a Telegram Premium subscription
         pub user_id: i64,
+        /// Number of months the Telegram Premium subscription will be active for the user; must be one of 3, 6, or 12
         pub month_count: i64,
+        /// Number of Telegram Stars to pay for the Telegram Premium subscription; must be 1000 for 3 months, 1500 for 6 months, and 2500 for 12 months
         pub star_count: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Text that will be shown along with the service message about the subscription; 0-128 characters
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the text. See formatting options for more details. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, “custom_emoji”, and “date_time” are ignored.
         pub text_parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the gift text. It can be specified instead of text_parse_mode. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, “custom_emoji”, and “date_time” are ignored.
         pub text_entities: Option<Vec<MessageEntity>>,
     }
     impl GiftPremiumSubscription {
@@ -15809,15 +19309,21 @@ pub mod methods {
         const NAME: &'static str = "giftPremiumSubscription";
         type Output = bool;
     }
+    /// Verifies a user on behalf of the organization which is represented by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#verifyuser>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct VerifyUser {
+        /// Unique identifier of the target user
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
         pub custom_description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.
         pub custom_description_parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only “text_link” entities are supported.
         pub custom_description_entities: Option<Vec<MessageEntity>>,
     }
     impl VerifyUser {
@@ -15849,15 +19355,21 @@ pub mod methods {
         const NAME: &'static str = "verifyUser";
         type Output = bool;
     }
+    /// Verifies a chat on behalf of the organization which is represented by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#verifychat>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct VerifyChat {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. Channel direct messages chats can't be verified.
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
         pub custom_description: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.
         pub custom_description_parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only “text_link” entities are supported.
         pub custom_description_entities: Option<Vec<MessageEntity>>,
     }
     impl VerifyChat {
@@ -15889,9 +19401,12 @@ pub mod methods {
         const NAME: &'static str = "verifyChat";
         type Output = bool;
     }
+    /// Removes verification from a user who is currently verified on behalf of the organization represented by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#removeuserverification>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct RemoveUserVerification {
+        /// Unique identifier of the target user
         pub user_id: i64,
     }
     impl RemoveUserVerification {
@@ -15903,9 +19418,12 @@ pub mod methods {
         const NAME: &'static str = "removeUserVerification";
         type Output = bool;
     }
+    /// Removes verification from a chat that is currently verified on behalf of the organization represented by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#removechatverification>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct RemoveChatVerification {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
     }
     impl RemoveChatVerification {
@@ -15917,11 +19435,16 @@ pub mod methods {
         const NAME: &'static str = "removeChatVerification";
         type Output = bool;
     }
+    /// Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#readbusinessmessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReadBusinessMessage {
+        /// Unique identifier of the business connection on behalf of which to read the message
         pub business_connection_id: String,
+        /// Unique identifier of the chat in which the message was received. The chat must have been active in the last 24 hours.
         pub chat_id: i64,
+        /// Unique identifier of the message to mark as read
         pub message_id: i64,
     }
     impl ReadBusinessMessage {
@@ -15937,10 +19460,14 @@ pub mod methods {
         const NAME: &'static str = "readBusinessMessage";
         type Output = bool;
     }
+    /// Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletebusinessmessages>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteBusinessMessages {
+        /// Unique identifier of the business connection on behalf of which to delete the messages
         pub business_connection_id: String,
+        /// A JSON-serialized list of 1-100 identifiers of messages to delete. All messages must be from the same chat. See deleteMessage for limitations on which messages can be deleted.
         pub message_ids: Vec<i64>,
     }
     impl DeleteBusinessMessages {
@@ -15955,12 +19482,17 @@ pub mod methods {
         const NAME: &'static str = "deleteBusinessMessages";
         type Output = bool;
     }
+    /// Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setbusinessaccountname>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountName {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// The new value of the first name for the business account; 1-64 characters
         pub first_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The new value of the last name for the business account; 0-64 characters
         pub last_name: Option<String>,
     }
     impl SetBusinessAccountName {
@@ -15981,11 +19513,15 @@ pub mod methods {
         const NAME: &'static str = "setBusinessAccountName";
         type Output = bool;
     }
+    /// Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setbusinessaccountusername>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountUsername {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The new value of the username for the business account; 0-32 characters
         pub username: Option<String>,
     }
     impl SetBusinessAccountUsername {
@@ -16005,11 +19541,15 @@ pub mod methods {
         const NAME: &'static str = "setBusinessAccountUsername";
         type Output = bool;
     }
+    /// Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setbusinessaccountbio>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountBio {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The new value of the bio for the business account; 0-140 characters
         pub bio: Option<String>,
     }
     impl SetBusinessAccountBio {
@@ -16029,12 +19569,17 @@ pub mod methods {
         const NAME: &'static str = "setBusinessAccountBio";
         type Output = bool;
     }
+    /// Changes the profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setbusinessaccountprofilephoto>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountProfilePhoto {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// The new profile photo to set
         pub photo: InputProfilePhoto,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to set the public photo, which will be visible even if the main photo is hidden by the business account's privacy settings. An account can have only one public photo.
         pub is_public: Option<bool>,
     }
     impl SetBusinessAccountProfilePhoto {
@@ -16055,11 +19600,15 @@ pub mod methods {
         const NAME: &'static str = "setBusinessAccountProfilePhoto";
         type Output = bool;
     }
+    /// Removes the current profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#removebusinessaccountprofilephoto>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct RemoveBusinessAccountProfilePhoto {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to remove the public photo, which is visible even if the main photo is hidden by the business account's privacy settings. After the main photo is removed, the previous profile photo (if present) becomes the main photo.
         pub is_public: Option<bool>,
     }
     impl RemoveBusinessAccountProfilePhoto {
@@ -16079,11 +19628,16 @@ pub mod methods {
         const NAME: &'static str = "removeBusinessAccountProfilePhoto";
         type Output = bool;
     }
+    /// Changes the privacy settings pertaining to incoming gifts in a managed business account. Requires the can_change_gift_settings business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setbusinessaccountgiftsettings>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountGiftSettings {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Pass True if a button for sending a gift to the user or by the business account must always be shown in the input field
         pub show_gift_button: bool,
+        /// Types of gifts accepted by the business account
         pub accepted_gift_types: AcceptedGiftTypes,
     }
     impl SetBusinessAccountGiftSettings {
@@ -16103,9 +19657,12 @@ pub mod methods {
         const NAME: &'static str = "setBusinessAccountGiftSettings";
         type Output = bool;
     }
+    /// Returns the amount of Telegram Stars owned by a managed business account. Requires the can_view_gifts_and_stars business bot right. Returns StarAmount on success.
+    ///
     /// <https://core.telegram.org/bots/api#getbusinessaccountstarbalance>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetBusinessAccountStarBalance {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
     }
     impl GetBusinessAccountStarBalance {
@@ -16119,10 +19676,14 @@ pub mod methods {
         const NAME: &'static str = "getBusinessAccountStarBalance";
         type Output = StarAmount;
     }
+    /// Transfers Telegram Stars from the business account balance to the bot's balance. Requires the can_transfer_stars business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#transferbusinessaccountstars>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct TransferBusinessAccountStars {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Number of Telegram Stars to transfer; 1-10000
         pub star_count: i64,
     }
     impl TransferBusinessAccountStars {
@@ -16137,29 +19698,42 @@ pub mod methods {
         const NAME: &'static str = "transferBusinessAccountStars";
         type Output = bool;
     }
+    /// Returns the gifts received and owned by a managed business account. Requires the can_view_gifts_and_stars business bot right. Returns OwnedGifts on success.
+    ///
     /// <https://core.telegram.org/bots/api#getbusinessaccountgifts>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetBusinessAccountGifts {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that aren't saved to the account's profile page
         pub exclude_unsaved: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that are saved to the account's profile page
         pub exclude_saved: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that can be purchased an unlimited number of times
         pub exclude_unlimited: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that can be purchased a limited number of times and can be upgraded to unique
         pub exclude_limited_upgradable: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that can be purchased a limited number of times and can't be upgraded to unique
         pub exclude_limited_non_upgradable: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude unique gifts
         pub exclude_unique: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram
         pub exclude_from_blockchain: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.
         pub sort_by_price: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
         pub offset: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum number of gifts to be returned; 1-100. Defaults to 100.
         pub limit: Option<i64>,
     }
     impl GetBusinessAccountGifts {
@@ -16233,25 +19807,36 @@ pub mod methods {
         const NAME: &'static str = "getBusinessAccountGifts";
         type Output = OwnedGifts;
     }
+    /// Returns the gifts owned and hosted by a user. Returns OwnedGifts on success.
+    ///
     /// <https://core.telegram.org/bots/api#getusergifts>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserGifts {
+        /// Unique identifier of the user
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that can be purchased an unlimited number of times
         pub exclude_unlimited: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that can be purchased a limited number of times and can be upgraded to unique
         pub exclude_limited_upgradable: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that can be purchased a limited number of times and can't be upgraded to unique
         pub exclude_limited_non_upgradable: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram
         pub exclude_from_blockchain: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude unique gifts
         pub exclude_unique: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.
         pub sort_by_price: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
         pub offset: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum number of gifts to be returned; 1-100. Defaults to 100.
         pub limit: Option<i64>,
     }
     impl GetUserGifts {
@@ -16313,29 +19898,42 @@ pub mod methods {
         const NAME: &'static str = "getUserGifts";
         type Output = OwnedGifts;
     }
+    /// Returns the gifts owned by a chat. Returns OwnedGifts on success.
+    ///
     /// <https://core.telegram.org/bots/api#getchatgifts>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChatGifts {
+        /// Unique identifier for the target chat or username of the target channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that aren't saved to the chat's profile page. Always True, unless the bot has the can_post_messages administrator right in the channel.
         pub exclude_unsaved: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that are saved to the chat's profile page. Always False, unless the bot has the can_post_messages administrator right in the channel.
         pub exclude_saved: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that can be purchased an unlimited number of times
         pub exclude_unlimited: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that can be purchased a limited number of times and can be upgraded to unique
         pub exclude_limited_upgradable: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that can be purchased a limited number of times and can't be upgraded to unique
         pub exclude_limited_non_upgradable: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram
         pub exclude_from_blockchain: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to exclude unique gifts
         pub exclude_unique: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.
         pub sort_by_price: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
         pub offset: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum number of gifts to be returned; 1-100. Defaults to 100.
         pub limit: Option<i64>,
     }
     impl GetChatGifts {
@@ -16409,9 +20007,12 @@ pub mod methods {
         const NAME: &'static str = "getChatGifts";
         type Output = OwnedGifts;
     }
+    /// Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.
+    ///
     /// <https://core.telegram.org/bots/api#getuniquegift>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUniqueGift {
+        /// Unique name of the gift
         pub name: String,
     }
     impl GetUniqueGift {
@@ -16423,10 +20024,14 @@ pub mod methods {
         const NAME: &'static str = "getUniqueGift";
         type Output = UniqueGift;
     }
+    /// Converts a given regular gift to Telegram Stars. Requires the can_convert_gifts_to_stars business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#convertgifttostars>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ConvertGiftToStars {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Unique identifier of the regular gift that should be converted to Telegram Stars
         pub owned_gift_id: String,
     }
     impl ConvertGiftToStars {
@@ -16441,14 +20046,20 @@ pub mod methods {
         const NAME: &'static str = "convertGiftToStars";
         type Output = bool;
     }
+    /// Upgrades a given regular gift to a unique gift. Requires the can_transfer_and_upgrade_gifts business bot right. Additionally requires the can_transfer_stars business bot right if the upgrade is paid. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#upgradegift>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct UpgradeGift {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Unique identifier of the regular gift that should be upgraded to a unique one
         pub owned_gift_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to keep the original gift text, sender and receiver in the upgraded gift
         pub keep_original_details: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If gift.prepaid_upgrade_star_count \> 0, then pass 0; otherwise, the can_transfer_stars business bot right is required and gift.upgrade_star_count must be passed.
         pub star_count: Option<i64>,
     }
     impl UpgradeGift {
@@ -16475,13 +20086,19 @@ pub mod methods {
         const NAME: &'static str = "upgradeGift";
         type Output = bool;
     }
+    /// Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#transfergift>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct TransferGift {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Unique identifier of the unique gift that should be transferred
         pub owned_gift_id: String,
+        /// Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours.
         pub new_owner_chat_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The amount of Telegram Stars that will be paid for the transfer from the business account balance. If positive, then the can_transfer_stars business bot right is required.
         pub star_count: Option<i64>,
     }
     impl TransferGift {
@@ -16507,10 +20124,14 @@ pub mod methods {
         const NAME: &'static str = "transferGift";
         type Output = bool;
     }
+    /// Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the can_convert_gifts_to_stars business bot right. The gift can be deleted only if it isn't limited (the field total_count of the Gift is omitted) and wasn't refunded. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletebusinessaccountgift>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteBusinessAccountGift {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Unique identifier of the regular gift that should be deleted
         pub owned_gift_id: String,
     }
     impl DeleteBusinessAccountGift {
@@ -16525,23 +20146,34 @@ pub mod methods {
         const NAME: &'static str = "deleteBusinessAccountGift";
         type Output = bool;
     }
+    /// Posts a story on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns Story on success.
+    ///
     /// <https://core.telegram.org/bots/api#poststory>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct PostStory {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Content of the story
         pub content: InputStoryContent,
+        /// Period after which the story is moved to the archive, in seconds; must be one of 6 \* 3600, 12 \* 3600, 86400, or 2 \* 86400
         pub active_period: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Caption of the story, 0-2048 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the story caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of clickable areas to be shown on the story
         pub areas: Option<Vec<StoryArea>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to keep the story accessible after it expires
         pub post_to_chat_page: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the content of the story must be protected from forwarding and screenshotting
         pub protect_content: Option<bool>,
     }
     impl PostStory {
@@ -16597,16 +20229,24 @@ pub mod methods {
         const NAME: &'static str = "postStory";
         type Output = Story;
     }
+    /// Reposts a story on behalf of a business account from another business account. Both business accounts must be managed by the same bot, and the story on the source account must have been posted (or reposted) by the bot. Requires the can_manage_stories business bot right for both business accounts. Returns Story on success.
+    ///
     /// <https://core.telegram.org/bots/api#repoststory>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct RepostStory {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Unique identifier of the chat which posted the story that should be reposted
         pub from_chat_id: i64,
+        /// Unique identifier of the story that should be reposted
         pub from_story_id: i64,
+        /// Period after which the story is moved to the archive, in seconds; must be one of 6 \* 3600, 12 \* 3600, 86400, or 2 \* 86400
         pub active_period: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to keep the story accessible after it expires
         pub post_to_chat_page: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the content of the story must be protected from forwarding and screenshotting
         pub protect_content: Option<bool>,
     }
     impl RepostStory {
@@ -16640,19 +20280,28 @@ pub mod methods {
         const NAME: &'static str = "repostStory";
         type Output = Story;
     }
+    /// Edits a story previously posted by the bot on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns Story on success.
+    ///
     /// <https://core.telegram.org/bots/api#editstory>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditStory {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Unique identifier of the story to edit
         pub story_id: i64,
+        /// Content of the story
         pub content: InputStoryContent,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Caption of the story, 0-2048 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the story caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of clickable areas to be shown on the story
         pub areas: Option<Vec<StoryArea>>,
     }
     impl EditStory {
@@ -16696,10 +20345,14 @@ pub mod methods {
         const NAME: &'static str = "editStory";
         type Output = Story;
     }
+    /// Deletes a story previously posted by the bot on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletestory>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteStory {
+        /// Unique identifier of the business connection
         pub business_connection_id: String,
+        /// Unique identifier of the story to delete
         pub story_id: i64,
     }
     impl DeleteStory {
@@ -16714,10 +20367,14 @@ pub mod methods {
         const NAME: &'static str = "deleteStory";
         type Output = bool;
     }
+    /// Use this method to set the result of an interaction with a Web App and send a corresponding message on behalf of the user to the chat from which the query originated. On success, a SentWebAppMessage object is returned.
+    ///
     /// <https://core.telegram.org/bots/api#answerwebappquery>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerWebAppQuery {
+        /// Unique identifier for the query to be answered
         pub web_app_query_id: String,
+        /// A JSON-serialized object describing the message to be sent
         pub result: InlineQueryResult,
     }
     impl AnswerWebAppQuery {
@@ -16732,18 +20389,26 @@ pub mod methods {
         const NAME: &'static str = "answerWebAppQuery";
         type Output = SentWebAppMessage;
     }
+    /// Stores a message that can be sent by a user of a Mini App. Returns a PreparedInlineMessage object.
+    ///
     /// <https://core.telegram.org/bots/api#savepreparedinlinemessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SavePreparedInlineMessage {
+        /// Unique identifier of the target user that can use the prepared message
         pub user_id: i64,
+        /// A JSON-serialized object describing the message to be sent
         pub result: InlineQueryResult,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the message can be sent to private chats with users
         pub allow_user_chats: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the message can be sent to private chats with bots
         pub allow_bot_chats: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the message can be sent to group and supergroup chats
         pub allow_group_chats: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the message can be sent to channel chats
         pub allow_channel_chats: Option<bool>,
     }
     impl SavePreparedInlineMessage {
@@ -16782,10 +20447,14 @@ pub mod methods {
         const NAME: &'static str = "savePreparedInlineMessage";
         type Output = PreparedInlineMessage;
     }
+    /// Stores a keyboard button that can be used by a user within a Mini App. Returns a PreparedKeyboardButton object.
+    ///
     /// <https://core.telegram.org/bots/api#savepreparedkeyboardbutton>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SavePreparedKeyboardButton {
+        /// Unique identifier of the target user that can use the button
         pub user_id: i64,
+        /// A JSON-serialized object describing the button to be saved. The button must be of the type request_users, request_chat, or request_managed_bot.
         pub button: KeyboardButton,
     }
     impl SavePreparedKeyboardButton {
@@ -16797,28 +20466,40 @@ pub mod methods {
         const NAME: &'static str = "savePreparedKeyboardButton";
         type Output = PreparedKeyboardButton;
     }
+    /// Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+    ///
     /// <https://core.telegram.org/bots/api#editmessagetext>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct EditMessageText {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message to be edited was sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Identifier of the message to edit.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id and message_id are not specified. Identifier of the inline message.
         pub inline_message_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New text of the message, 1-4096 characters after entity parsing; required if rich_message isn't specified
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the message text. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Link preview generation options for the message
         pub link_preview_options: Option<LinkPreviewOptions>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited.
         pub rich_message: Option<InputRichMessage>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditMessageText {
@@ -16887,26 +20568,37 @@ pub mod methods {
         const NAME: &'static str = "editMessageText";
         type Output = MessageOrTrue;
     }
+    /// Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+    ///
     /// <https://core.telegram.org/bots/api#editmessagecaption>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct EditMessageCaption {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message to be edited was sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Identifier of the message to edit.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id and message_id are not specified. Identifier of the inline message.
         pub inline_message_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New caption of the message, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the message caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditMessageCaption {
@@ -16970,19 +20662,27 @@ pub mod methods {
         const NAME: &'static str = "editMessageCaption";
         type Output = MessageOrTrue;
     }
+    /// Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+    ///
     /// <https://core.telegram.org/bots/api#editmessagemedia>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditMessageMedia {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message to be edited was sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Identifier of the message to edit.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id and message_id are not specified. Identifier of the inline message.
         pub inline_message_id: Option<String>,
+        /// A JSON-serialized object for the new media content of the message
         pub media: InputMedia,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for a new inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditMessageMedia {
@@ -17036,28 +20736,41 @@ pub mod methods {
         const NAME: &'static str = "editMessageMedia";
         type Output = MessageOrTrue;
     }
+    /// Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#editmessagelivelocation>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditMessageLiveLocation {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message to be edited was sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Identifier of the message to edit.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id and message_id are not specified. Identifier of the inline message.
         pub inline_message_id: Option<String>,
+        /// Latitude of new location
         pub latitude: f64,
+        /// Longitude of new location
         pub longitude: f64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New period in seconds during which the location can be updated, starting from the message send date. If 0x7FFFFFFF is specified, then the location can be updated forever. Otherwise, the new value must not exceed the current live_period by more than a day, and the live location expiration date must remain within the next 90 days. If not specified, then live_period remains unchanged.
         pub live_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The radius of uncertainty for the location, measured in meters; 0-1500
         pub horizontal_accuracy: Option<f64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
         pub heading: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
         pub proximity_alert_radius: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for a new inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditMessageLiveLocation {
@@ -17136,18 +20849,25 @@ pub mod methods {
         const NAME: &'static str = "editMessageLiveLocation";
         type Output = MessageOrTrue;
     }
+    /// Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#stopmessagelivelocation>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct StopMessageLiveLocation {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message to be edited was sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Identifier of the message with live location to stop.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id and message_id are not specified. Identifier of the inline message.
         pub inline_message_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for a new inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl StopMessageLiveLocation {
@@ -17191,14 +20911,21 @@ pub mod methods {
         const NAME: &'static str = "stopMessageLiveLocation";
         type Output = MessageOrTrue;
     }
+    /// Use this method to edit a checklist on behalf of a connected business account. On success, the edited Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#editmessagechecklist>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditMessageChecklist {
+        /// Unique identifier of the business connection on behalf of which the message to be edited was sent
         pub business_connection_id: String,
+        /// Unique identifier for the target chat or username of the target bot in the format @username
         pub chat_id: ChatId,
+        /// Unique identifier for the target message
         pub message_id: i64,
+        /// A JSON-serialized object for the new checklist
         pub checklist: InputChecklist,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for the new inline keyboard for the message
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditMessageChecklist {
@@ -17226,18 +20953,25 @@ pub mod methods {
         const NAME: &'static str = "editMessageChecklist";
         type Output = Message;
     }
+    /// Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#editmessagewidgetdata>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct EditMessageWidgetData {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target supergroup in the format @username.
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Identifier of the message with the widget.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id and message_id are not specified. Identifier of the inline message.
         pub inline_message_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data. If omitted, then the public data isn't changed.
         pub public_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New data of the widget, which is specific to the message, 0-1024 bytes; pass an empty string to remove the data. If omitted, then the data isn't changed.
         pub chat_data: Option<String>,
     }
     impl EditMessageWidgetData {
@@ -17281,12 +21015,17 @@ pub mod methods {
         const NAME: &'static str = "editMessageWidgetData";
         type Output = bool;
     }
+    /// Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#editsharedwidgetdata>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditSharedWidgetData {
+        /// Unique identifier of the shared widget
         pub widget_id: String,
+        /// New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data
         pub public_data: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default.
         pub cache_time: Option<i64>,
     }
     impl EditSharedWidgetData {
@@ -17307,18 +21046,25 @@ pub mod methods {
         const NAME: &'static str = "editSharedWidgetData";
         type Output = bool;
     }
+    /// Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+    ///
     /// <https://core.telegram.org/bots/api#editmessagereplymarkup>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct EditMessageReplyMarkup {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message to be edited was sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Identifier of the message to edit.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id and message_id are not specified. Identifier of the inline message.
         pub inline_message_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditMessageReplyMarkup {
@@ -17362,14 +21108,20 @@ pub mod methods {
         const NAME: &'static str = "editMessageReplyMarkup";
         type Output = MessageOrTrue;
     }
+    /// Use this method to stop a poll which was sent by the bot. On success, the stopped Poll is returned.
+    ///
     /// <https://core.telegram.org/bots/api#stoppoll>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct StopPoll {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message to be edited was sent
         pub business_connection_id: Option<String>,
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
+        /// Identifier of the original message with the poll
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for a new message inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl StopPoll {
@@ -17396,23 +21148,34 @@ pub mod methods {
         const NAME: &'static str = "stopPoll";
         type Output = Poll;
     }
+    /// Use this method to edit an ephemeral text or rich message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#editephemeralmessagetext>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditEphemeralMessageText {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Identifier of the user who received the message
         pub receiver_user_id: i64,
+        /// Identifier of the ephemeral message to edit
         pub ephemeral_message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New text of the message, 1-4096 characters after entity parsing; required if rich_message isn't specified
         pub text: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the message text. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
         pub entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New rich content of the message; required if text isn't specified
         pub rich_message: Option<InputRichMessage>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Link preview generation options for the message
         pub link_preview_options: Option<LinkPreviewOptions>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditEphemeralMessageText {
@@ -17464,14 +21227,21 @@ pub mod methods {
         const NAME: &'static str = "editEphemeralMessageText";
         type Output = bool;
     }
+    /// Use this method to edit the media of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#editephemeralmessagemedia>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditEphemeralMessageMedia {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Identifier of the user who received the message
         pub receiver_user_id: i64,
+        /// Identifier of the ephemeral message to edit
         pub ephemeral_message_id: i64,
+        /// A JSON-serialized object for the new media content of the message
         pub media: InputMedia,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditEphemeralMessageMedia {
@@ -17499,21 +21269,31 @@ pub mod methods {
         const NAME: &'static str = "editEphemeralMessageMedia";
         type Output = bool;
     }
+    /// Use this method to edit the caption of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#editephemeralmessagecaption>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditEphemeralMessageCaption {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Identifier of the user who received the message
         pub receiver_user_id: i64,
+        /// Identifier of the ephemeral message to edit
         pub ephemeral_message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// New caption of the message, 0-1024 characters after entities parsing
         pub caption: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Mode for parsing entities in the message caption. See formatting options for more details.
         pub parse_mode: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
         pub caption_entities: Option<Vec<MessageEntity>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages.
         pub show_caption_above_media: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditEphemeralMessageCaption {
@@ -17559,13 +21339,19 @@ pub mod methods {
         const NAME: &'static str = "editEphemeralMessageCaption";
         type Output = bool;
     }
+    /// Use this method to edit only the reply markup of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#editephemeralmessagereplymarkup>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditEphemeralMessageReplyMarkup {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Identifier of the user who received the message
         pub receiver_user_id: i64,
+        /// Identifier of the ephemeral message to edit
         pub ephemeral_message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl EditEphemeralMessageReplyMarkup {
@@ -17587,12 +21373,17 @@ pub mod methods {
         const NAME: &'static str = "editEphemeralMessageReplyMarkup";
         type Output = bool;
     }
+    /// Use this method to approve a suggested post in a direct messages chat. The bot must have the 'can_post_messages' administrator right in the corresponding channel chat. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#approvesuggestedpost>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ApproveSuggestedPost {
+        /// Unique identifier for the target direct messages chat
         pub chat_id: i64,
+        /// Identifier of a suggested post message to approve
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future.
         pub send_date: Option<i64>,
     }
     impl ApproveSuggestedPost {
@@ -17613,12 +21404,17 @@ pub mod methods {
         const NAME: &'static str = "approveSuggestedPost";
         type Output = bool;
     }
+    /// Use this method to decline a suggested post in a direct messages chat. The bot must have the 'can_manage_direct_messages' administrator right in the corresponding channel chat. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#declinesuggestedpost>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeclineSuggestedPost {
+        /// Unique identifier for the target direct messages chat
         pub chat_id: i64,
+        /// Identifier of a suggested post message to decline
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Comment for the creator of the suggested post; 0-128 characters
         pub comment: Option<String>,
     }
     impl DeclineSuggestedPost {
@@ -17639,10 +21435,14 @@ pub mod methods {
         const NAME: &'static str = "declineSuggestedPost";
         type Output = bool;
     }
+    /// Use this method to delete a message, including service messages, with the following limitations:- A message can only be deleted if it was sent less than 48 hours ago.- Service messages about a supergroup, channel, or forum topic creation can't be deleted.- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can delete any message there.- If the bot has the can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.- If the bot has the can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletemessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteMessage {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
+        /// Identifier of the message to delete
         pub message_id: i64,
     }
     impl DeleteMessage {
@@ -17657,10 +21457,14 @@ pub mod methods {
         const NAME: &'static str = "deleteMessage";
         type Output = bool;
     }
+    /// Use this method to delete multiple messages simultaneously. If some of the specified messages can't be found, they are skipped. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletemessages>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteMessages {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
+        /// A JSON-serialized list of 1-100 identifiers of messages to delete. See deleteMessage for limitations on which messages can be deleted.
         pub message_ids: Vec<i64>,
     }
     impl DeleteMessages {
@@ -17675,11 +21479,16 @@ pub mod methods {
         const NAME: &'static str = "deleteMessages";
         type Output = bool;
     }
+    /// Use this method to delete an ephemeral message. Note that it is not guaranteed that the user will receive the message deletion event, especially if they are offline. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deleteephemeralmessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteEphemeralMessage {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Identifier of the user who received the message
         pub receiver_user_id: i64,
+        /// Identifier of the ephemeral message to delete
         pub ephemeral_message_id: i64,
     }
     impl DeleteEphemeralMessage {
@@ -17695,14 +21504,20 @@ pub mod methods {
         const NAME: &'static str = "deleteEphemeralMessage";
         type Output = bool;
     }
+    /// Use this method to remove a reaction from a message in a group or a supergroup chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletemessagereaction>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteMessageReaction {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
+        /// Identifier of the target message
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the user whose reaction will be removed, if the reaction was added by a user
         pub user_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the chat whose reaction will be removed, if the reaction was added by a chat
         pub actor_chat_id: Option<i64>,
     }
     impl DeleteMessageReaction {
@@ -17729,13 +21544,18 @@ pub mod methods {
         const NAME: &'static str = "deleteMessageReaction";
         type Output = bool;
     }
+    /// Use this method to remove up to 10000 recent reactions in a group or a supergroup chat added by a given user or chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deleteallmessagereactions>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteAllMessageReactions {
+        /// Unique identifier for the target chat or username of the target supergroup in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the user whose reactions will be removed, if the reactions were added by a user
         pub user_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the chat whose reactions will be removed, if the reactions were added by a chat
         pub actor_chat_id: Option<i64>,
     }
     impl DeleteAllMessageReactions {
@@ -17761,35 +21581,51 @@ pub mod methods {
         const NAME: &'static str = "deleteAllMessageReactions";
         type Output = bool;
     }
+    /// Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendsticker>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendSticker {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .WEBP sticker from the Internet, or upload a new .WEBP, .TGS, or .WEBM sticker using multipart/form-data. More information on Sending Files ». Video and animated stickers can't be sent via an HTTP URL.
         pub sticker: InputFile,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Emoji associated with the sticker; only for just uploaded stickers
         pub emoji: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendSticker {
@@ -17901,9 +21737,12 @@ pub mod methods {
         const NAME: &'static str = "sendSticker";
         type Output = Message;
     }
+    /// Use this method to get a sticker set. On success, a StickerSet object is returned.
+    ///
     /// <https://core.telegram.org/bots/api#getstickerset>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetStickerSet {
+        /// Name of the sticker set
         pub name: String,
     }
     impl GetStickerSet {
@@ -17915,9 +21754,12 @@ pub mod methods {
         const NAME: &'static str = "getStickerSet";
         type Output = StickerSet;
     }
+    /// Use this method to get information about custom emoji stickers by their identifiers. Returns an Array of Sticker objects.
+    ///
     /// <https://core.telegram.org/bots/api#getcustomemojistickers>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetCustomEmojiStickers {
+        /// A JSON-serialized list of custom emoji identifiers. At most 200 custom emoji identifiers can be specified.
         pub custom_emoji_ids: Vec<String>,
     }
     impl GetCustomEmojiStickers {
@@ -17929,11 +21771,16 @@ pub mod methods {
         const NAME: &'static str = "getCustomEmojiStickers";
         type Output = Vec<Sticker>;
     }
+    /// Use this method to upload a file with a sticker for later use in the createNewStickerSet, addStickerToSet, or replaceStickerInSet methods (the file can be used multiple times). Returns the uploaded File on success.
+    ///
     /// <https://core.telegram.org/bots/api#uploadstickerfile>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct UploadStickerFile {
+        /// User identifier of sticker file owner
         pub user_id: i64,
+        /// A file with the sticker in .WEBP, .PNG, .TGS, or .WEBM format. See <https://core.telegram.org/stickers> for technical requirements. More information on Sending Files »
         pub sticker: InputFile,
+        /// Format of the sticker, must be one of “static”, “animated”, “video”
         pub sticker_format: String,
     }
     impl UploadStickerFile {
@@ -17949,16 +21796,24 @@ pub mod methods {
         const NAME: &'static str = "uploadStickerFile";
         type Output = File;
     }
+    /// Use this method to create a new sticker set owned by a user. The bot will be able to edit the sticker set thus created. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#createnewstickerset>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct CreateNewStickerSet {
+        /// User identifier of created sticker set owner
         pub user_id: i64,
+        /// Short name of sticker set, to be used in t.me/addstickers/ URLs (e.g., animals). Can contain only English letters, digits and underscores. Must begin with a letter, can't contain consecutive underscores and must end in "\_by\_\<bot_username\>". \<bot_username\> is case insensitive. 1-64 characters.
         pub name: String,
+        /// Sticker set title, 1-64 characters
         pub title: String,
+        /// A JSON-serialized list of 1-50 initial stickers to be added to the sticker set
         pub stickers: Vec<InputSticker>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Type of stickers in the set, pass “regular”, “mask”, or “custom_emoji”. By default, a regular sticker set is created.
         pub sticker_type: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if stickers in the sticker set must be repainted to the color of text when used in messages, the accent color if used as emoji status, white on chat photos, or another appropriate color based on context; for custom emoji sticker sets only
         pub needs_repainting: Option<bool>,
     }
     impl CreateNewStickerSet {
@@ -17987,11 +21842,16 @@ pub mod methods {
         const NAME: &'static str = "createNewStickerSet";
         type Output = bool;
     }
+    /// Use this method to add a new sticker to a set created by the bot. Emoji sticker sets can have up to 200 stickers. Other sticker sets can have up to 120 stickers. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#addstickertoset>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct AddStickerToSet {
+        /// User identifier of sticker set owner
         pub user_id: i64,
+        /// Sticker set name
         pub name: String,
+        /// A JSON-serialized object with information about the added sticker. If exactly the same sticker had already been added to the set, then the set isn't changed.
         pub sticker: InputSticker,
     }
     impl AddStickerToSet {
@@ -18007,10 +21867,14 @@ pub mod methods {
         const NAME: &'static str = "addStickerToSet";
         type Output = bool;
     }
+    /// Use this method to move a sticker in a set created by the bot to a specific position. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setstickerpositioninset>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerPositionInSet {
+        /// File identifier of the sticker
         pub sticker: String,
+        /// New sticker position in the set, zero-based
         pub position: i64,
     }
     impl SetStickerPositionInSet {
@@ -18022,9 +21886,12 @@ pub mod methods {
         const NAME: &'static str = "setStickerPositionInSet";
         type Output = bool;
     }
+    /// Use this method to delete a sticker from a set created by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletestickerfromset>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteStickerFromSet {
+        /// File identifier of the sticker
         pub sticker: String,
     }
     impl DeleteStickerFromSet {
@@ -18036,12 +21903,18 @@ pub mod methods {
         const NAME: &'static str = "deleteStickerFromSet";
         type Output = bool;
     }
+    /// Use this method to replace an existing sticker in a sticker set with a new one. The method is equivalent to calling deleteStickerFromSet, then addStickerToSet, then setStickerPositionInSet. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#replacestickerinset>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReplaceStickerInSet {
+        /// User identifier of the sticker set owner
         pub user_id: i64,
+        /// Sticker set name
         pub name: String,
+        /// File identifier of the replaced sticker
         pub old_sticker: String,
+        /// A JSON-serialized object with information about the added sticker. If exactly the same sticker had already been added to the set, then the set remains unchanged.
         pub sticker: InputSticker,
     }
     impl ReplaceStickerInSet {
@@ -18058,10 +21931,14 @@ pub mod methods {
         const NAME: &'static str = "replaceStickerInSet";
         type Output = bool;
     }
+    /// Use this method to change the list of emoji assigned to a regular or custom emoji sticker. The sticker must belong to a sticker set created by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setstickeremojilist>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerEmojiList {
+        /// File identifier of the sticker
         pub sticker: String,
+        /// A JSON-serialized list of 1-20 emoji associated with the sticker
         pub emoji_list: Vec<String>,
     }
     impl SetStickerEmojiList {
@@ -18076,11 +21953,15 @@ pub mod methods {
         const NAME: &'static str = "setStickerEmojiList";
         type Output = bool;
     }
+    /// Use this method to change search keywords assigned to a regular or custom emoji sticker. The sticker must belong to a sticker set created by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setstickerkeywords>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerKeywords {
+        /// File identifier of the sticker
         pub sticker: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters
         pub keywords: Option<Vec<String>>,
     }
     impl SetStickerKeywords {
@@ -18100,11 +21981,15 @@ pub mod methods {
         const NAME: &'static str = "setStickerKeywords";
         type Output = bool;
     }
+    /// Use this method to change the mask position of a mask sticker. The sticker must belong to a sticker set that was created by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setstickermaskposition>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerMaskPosition {
+        /// File identifier of the sticker
         pub sticker: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object with the position where the mask should be placed on faces. Omit the parameter to remove the mask position.
         pub mask_position: Option<MaskPosition>,
     }
     impl SetStickerMaskPosition {
@@ -18124,10 +22009,14 @@ pub mod methods {
         const NAME: &'static str = "setStickerMaskPosition";
         type Output = bool;
     }
+    /// Use this method to set the title of a created sticker set. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setstickersettitle>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerSetTitle {
+        /// Sticker set name
         pub name: String,
+        /// Sticker set title, 1-64 characters
         pub title: String,
     }
     impl SetStickerSetTitle {
@@ -18139,13 +22028,19 @@ pub mod methods {
         const NAME: &'static str = "setStickerSetTitle";
         type Output = bool;
     }
+    /// Use this method to set the thumbnail of a regular or mask sticker set. The format of the thumbnail file must match the format of the stickers in the set. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setstickersetthumbnail>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerSetThumbnail {
+        /// Sticker set name
         pub name: String,
+        /// User identifier of the sticker set owner
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A .WEBP or .PNG image with the thumbnail, must be up to 128 kilobytes in size and have a width and height of exactly 100px, or a .TGS animation with a thumbnail up to 32 kilobytes in size (see <https://core.telegram.org/stickers#animation-requirements> for animated sticker technical requirements), or a .WEBM video with the thumbnail up to 32 kilobytes in size; see <https://core.telegram.org/stickers#video-requirements> for video sticker technical requirements. Pass a file_id as a String to send a file that already exists on the Telegram servers, pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files ». Animated and video sticker set thumbnails can't be uploaded via HTTP URL. If omitted, then the thumbnail is dropped and the first sticker is used as the thumbnail.
         pub thumbnail: Option<InputFile>,
+        /// Format of the thumbnail, must be one of “static” for a .WEBP or .PNG image, “animated” for a .TGS animation, or “video” for a .WEBM video
         pub format: String,
     }
     impl SetStickerSetThumbnail {
@@ -18167,11 +22062,15 @@ pub mod methods {
         const NAME: &'static str = "setStickerSetThumbnail";
         type Output = bool;
     }
+    /// Use this method to set the thumbnail of a custom emoji sticker set. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setcustomemojistickersetthumbnail>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetCustomEmojiStickerSetThumbnail {
+        /// Sticker set name
         pub name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Custom emoji identifier of a sticker from the sticker set; pass an empty string to drop the thumbnail and use the first sticker as the thumbnail
         pub custom_emoji_id: Option<String>,
     }
     impl SetCustomEmojiStickerSetThumbnail {
@@ -18191,9 +22090,12 @@ pub mod methods {
         const NAME: &'static str = "setCustomEmojiStickerSetThumbnail";
         type Output = bool;
     }
+    /// Use this method to delete a sticker set that was created by the bot. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#deletestickerset>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteStickerSet {
+        /// Sticker set name
         pub name: String,
     }
     impl DeleteStickerSet {
@@ -18205,18 +22107,26 @@ pub mod methods {
         const NAME: &'static str = "deleteStickerSet";
         type Output = bool;
     }
+    /// Use this method to send answers to an inline query. On success, True is returned.No more than 50 results per query are allowed.
+    ///
     /// <https://core.telegram.org/bots/api#answerinlinequery>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerInlineQuery {
+        /// Unique identifier for the answered query
         pub inline_query_id: String,
+        /// A JSON-serialized Array of results for the inline query
         pub results: Vec<InlineQueryResult>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum amount of time in seconds that the result of the inline query may be cached on the server. Defaults to 300.
         pub cache_time: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if results may be cached on the server side only for the user that sent the query. By default, results may be returned to any user who sends the same query.
         pub is_personal: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass the offset that a client should send in the next query with the same text to receive more results. Pass an empty string if there are no more results or if you don't support pagination. Offset length can't exceed 64 bytes.
         pub next_offset: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object describing a button to be shown above inline query results
         pub button: Option<InlineQueryResultsButton>,
     }
     impl AnswerInlineQuery {
@@ -18255,64 +22165,97 @@ pub mod methods {
         const NAME: &'static str = "answerInlineQuery";
         type Output = bool;
     }
+    /// Use this method to send invoices. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendinvoice>
     #[derive(Clone, serde::Serialize)]
     pub struct SendInvoice {
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
+        /// Product name, 1-32 characters
         pub title: String,
+        /// Product description, 1-255 characters
         pub description: String,
+        /// Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
         pub payload: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
         pub provider_token: Option<String>,
+        /// Three-letter ISO 4217 currency code, see more on currencies. Pass “XTR” for payments in Telegram Stars.
         pub currency: String,
+        /// Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
         pub prices: Vec<LabeledPrice>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
         pub max_tip_amount: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
         pub suggested_tip_amounts: Option<Vec<i64>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique deep-linking parameter. If left empty, forwarded copies of the sent message will have a Pay button, allowing multiple users to pay directly from the forwarded message, using the same invoice. If non-empty, forwarded copies of the sent message will have a URL button with a deep link to the bot (instead of a Pay button), with the value used as the start parameter.
         pub start_parameter: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
         pub provider_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. People like it better when they see what they are paying for.
         pub photo_url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Photo size in bytes
         pub photo_size: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Photo width
         pub photo_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Photo height
         pub photo_height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if you require the user's full name to complete the order. Ignored for payments in Telegram Stars.
         pub need_name: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if you require the user's phone number to complete the order. Ignored for payments in Telegram Stars.
         pub need_phone_number: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if you require the user's email address to complete the order. Ignored for payments in Telegram Stars.
         pub need_email: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if you require the user's shipping address to complete the order. Ignored for payments in Telegram Stars.
         pub need_shipping_address: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the user's phone number should be sent to the provider. Ignored for payments in Telegram Stars.
         pub send_phone_number_to_provider: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the user's email address should be sent to the provider. Ignored for payments in Telegram Stars.
         pub send_email_to_provider: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the final price depends on the shipping method. Ignored for payments in Telegram Stars.
         pub is_flexible: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard. If empty, one 'Pay total price' button will be shown. If not empty, the first button must be a Pay button.
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl std::fmt::Debug for SendInvoice {
@@ -18531,47 +22474,71 @@ pub mod methods {
         const NAME: &'static str = "sendInvoice";
         type Output = Message;
     }
+    /// Use this method to create a link for an invoice. Returns the created invoice link as String on success.
+    ///
     /// <https://core.telegram.org/bots/api#createinvoicelink>
     #[derive(Clone, serde::Serialize)]
     pub struct CreateInvoiceLink {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the link will be created. For payments in Telegram Stars only.
         pub business_connection_id: Option<String>,
+        /// Product name, 1-32 characters
         pub title: String,
+        /// Product description, 1-255 characters
         pub description: String,
+        /// Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
         pub payload: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
         pub provider_token: Option<String>,
+        /// Three-letter ISO 4217 currency code, see more on currencies. Pass “XTR” for payments in Telegram Stars.
         pub currency: String,
+        /// Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
         pub prices: Vec<LabeledPrice>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must not exceed 10000 Telegram Stars.
         pub subscription_period: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
         pub max_tip_amount: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
         pub suggested_tip_amounts: Option<Vec<i64>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
         pub provider_data: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service.
         pub photo_url: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Photo size in bytes
         pub photo_size: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Photo width
         pub photo_width: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Photo height
         pub photo_height: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if you require the user's full name to complete the order. Ignored for payments in Telegram Stars.
         pub need_name: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if you require the user's phone number to complete the order. Ignored for payments in Telegram Stars.
         pub need_phone_number: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if you require the user's email address to complete the order. Ignored for payments in Telegram Stars.
         pub need_email: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if you require the user's shipping address to complete the order. Ignored for payments in Telegram Stars.
         pub need_shipping_address: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the user's phone number should be sent to the provider. Ignored for payments in Telegram Stars.
         pub send_phone_number_to_provider: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the user's email address should be sent to the provider. Ignored for payments in Telegram Stars.
         pub send_email_to_provider: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the final price depends on the shipping method. Ignored for payments in Telegram Stars.
         pub is_flexible: Option<bool>,
     }
     impl std::fmt::Debug for CreateInvoiceLink {
@@ -18728,14 +22695,20 @@ pub mod methods {
         const NAME: &'static str = "createInvoiceLink";
         type Output = String;
     }
+    /// If you sent an invoice requesting a shipping address and the parameter is_flexible was specified, the Bot API will send an Update with a shipping_query field to the bot. Use this method to reply to shipping queries. On success, True is returned.
+    ///
     /// <https://core.telegram.org/bots/api#answershippingquery>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerShippingQuery {
+        /// Unique identifier for the query to be answered
         pub shipping_query_id: String,
+        /// Pass True if delivery to the specified address is possible and False if there are any problems (for example, if delivery to the specified address is not possible)
         pub ok: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if ok is True. A JSON-serialized Array of available shipping options.
         pub shipping_options: Option<Vec<ShippingOption>>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if ok is False. Error message in human-readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
         pub error_message: Option<String>,
     }
     impl AnswerShippingQuery {
@@ -18762,12 +22735,17 @@ pub mod methods {
         const NAME: &'static str = "answerShippingQuery";
         type Output = bool;
     }
+    /// Once the user has confirmed their payment and shipping details, the Bot API sends the final confirmation in the form of an Update with the field pre_checkout_query. Use this method to respond to such pre-checkout queries. On success, True is returned. Note: The Bot API must receive an answer within 10 seconds after the pre-checkout query was sent.
+    ///
     /// <https://core.telegram.org/bots/api#answerprecheckoutquery>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerPreCheckoutQuery {
+        /// Unique identifier for the query to be answered
         pub pre_checkout_query_id: String,
+        /// Specify True if everything is alright (goods are available, etc.) and the bot is ready to proceed with the order. Use False if there are any problems.
         pub ok: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if ok is False. Error message in human-readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
         pub error_message: Option<String>,
     }
     impl AnswerPreCheckoutQuery {
@@ -18788,6 +22766,8 @@ pub mod methods {
         const NAME: &'static str = "answerPreCheckoutQuery";
         type Output = bool;
     }
+    /// A method to get the current Telegram Stars balance of the bot. Requires no parameters. On success, returns a StarAmount object.
+    ///
     /// <https://core.telegram.org/bots/api#getmystarbalance>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyStarBalance {}
@@ -18795,12 +22775,16 @@ pub mod methods {
         const NAME: &'static str = "getMyStarBalance";
         type Output = StarAmount;
     }
+    /// Returns the bot's Telegram Star transactions in chronological order. On success, returns a StarTransactions object.
+    ///
     /// <https://core.telegram.org/bots/api#getstartransactions>
     #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetStarTransactions {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Number of transactions to skip in the response
         pub offset: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// The maximum number of transactions to be retrieved. Values between 1-100 are accepted. Defaults to 100.
         pub limit: Option<i64>,
     }
     impl GetStarTransactions {
@@ -18819,10 +22803,14 @@ pub mod methods {
         const NAME: &'static str = "getStarTransactions";
         type Output = StarTransactions;
     }
+    /// Refunds a successful payment in Telegram Stars. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#refundstarpayment>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct RefundStarPayment {
+        /// Identifier of the user whose payment will be refunded
         pub user_id: i64,
+        /// Telegram payment identifier
         pub telegram_payment_charge_id: String,
     }
     impl RefundStarPayment {
@@ -18837,11 +22825,16 @@ pub mod methods {
         const NAME: &'static str = "refundStarPayment";
         type Output = bool;
     }
+    /// Allows the bot to cancel or re-enable extension of a subscription paid in Telegram Stars. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#edituserstarsubscription>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditUserStarSubscription {
+        /// Identifier of the user whose subscription will be edited
         pub user_id: i64,
+        /// Telegram payment identifier for the subscription
         pub telegram_payment_charge_id: String,
+        /// Pass True to cancel extension of the user subscription; the subscription must be active up to the end of the current subscription period. Pass False to allow the user to re-enable a subscription that was previously canceled by the bot.
         pub is_canceled: bool,
     }
     impl EditUserStarSubscription {
@@ -18857,10 +22850,14 @@ pub mod methods {
         const NAME: &'static str = "editUserStarSubscription";
         type Output = bool;
     }
+    /// Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#setpassportdataerrors>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetPassportDataErrors {
+        /// User identifier
         pub user_id: i64,
+        /// A JSON-serialized Array describing the errors
         pub errors: Vec<PassportElementError>,
     }
     impl SetPassportDataErrors {
@@ -18872,26 +22869,38 @@ pub mod methods {
         const NAME: &'static str = "setPassportDataErrors";
         type Output = bool;
     }
+    /// Use this method to send a game. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendgame>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendGame {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent
         pub business_connection_id: Option<String>,
+        /// Unique identifier for the target chat or username of the target bot in the format @username. Games can't be sent to channel direct messages chats and channel chats.
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
+        /// Short name of the game, serves as the unique identifier for the game. Set up your games via @BotFather.
         pub game_short_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object for an inline keyboard. If empty, one 'Play game_title' button will be shown. If not empty, the first button must launch the game.
         pub reply_markup: Option<InlineKeyboardMarkup>,
     }
     impl SendGame {
@@ -18954,20 +22963,29 @@ pub mod methods {
         const NAME: &'static str = "sendGame";
         type Output = Message;
     }
+    /// Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
+    ///
     /// <https://core.telegram.org/bots/api#setgamescore>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetGameScore {
+        /// User identifier
         pub user_id: i64,
+        /// New score, must be non-negative
         pub score: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the high score is allowed to decrease. This can be useful when fixing mistakes or banning cheaters.
         pub force: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True if the game message should not be automatically edited to include the current scoreboard
         pub disable_edit_message: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Unique identifier for the target chat.
         pub chat_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Identifier of the sent message.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id and message_id are not specified. Identifier of the inline message.
         pub inline_message_id: Option<String>,
     }
     impl SetGameScore {
@@ -19022,15 +23040,21 @@ pub mod methods {
         const NAME: &'static str = "setGameScore";
         type Output = MessageOrTrue;
     }
+    /// Use this method to get data for high score tables. Will return the score of the specified user and several of their neighbors in a game. Returns an Array of GameHighScore objects.
+    ///
     /// <https://core.telegram.org/bots/api#getgamehighscores>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetGameHighScores {
+        /// Target user id
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Unique identifier for the target chat.
         pub chat_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if inline_message_id is not specified. Identifier of the sent message.
         pub message_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Required if chat_id and message_id are not specified. Identifier of the inline message.
         pub inline_message_id: Option<String>,
     }
     impl GetGameHighScores {
@@ -19072,33 +23096,48 @@ pub mod methods {
         const NAME: &'static str = "getGameHighScores";
         type Output = Vec<GameHighScore>;
     }
+    /// Use this method to send rich messages. If the message contains a block with a media element, then the bot must have the right to send the media to the chat. On success, the sent Message is returned.
+    ///
     /// <https://core.telegram.org/bots/api#sendrichmessage>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendRichMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
         pub business_connection_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
         pub chat_id: Option<ChatId>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
         pub message_thread_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
         pub direct_messages_topic_id: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the ephemeral message to send
         pub ephemeral_message_parameters: Option<EphemeralMessageParameters>,
+        /// The message to be sent
         pub rich_message: InputRichMessage,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Sends the message silently. Users will receive a notification with no sound.
         pub disable_notification: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Protects the contents of the sent message from forwarding and saving
         pub protect_content: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
         pub allow_paid_broadcast: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier of the message effect to be added to the message; for private chats only
         pub message_effect_id: Option<String>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         pub suggested_post_parameters: Option<SuggestedPostParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Description of the message to reply to
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
         pub reply_markup: Option<ReplyMarkup>,
     }
     impl SendRichMessage {
@@ -19204,17 +23243,25 @@ pub mod methods {
         const NAME: &'static str = "sendRichMessage";
         type Output = Message;
     }
+    /// Use this method to stream a partial rich message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30-second preview - once the output is finalized, you must call sendRichMessage with the complete message to persist it in the user's chat. Returns True on success.
+    ///
     /// <https://core.telegram.org/bots/api#sendrichmessagedraft>
     #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendRichMessageDraft {
+        /// Unique identifier for the target private chat
         pub chat_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Unique identifier for the target message thread
         pub message_thread_id: Option<i64>,
+        /// Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
         pub draft_id: i64,
+        /// The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported.
         pub rich_message: InputRichMessage,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to show the user a button to stop further drafts. The bot will receive an Update “stopped_message_generation” if the user presses the button.
         pub can_stop: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        /// Pass True to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.
         pub keep_on_stop: Option<bool>,
     }
     impl SendRichMessageDraft {
