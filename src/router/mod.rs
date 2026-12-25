@@ -6,7 +6,11 @@ mod order;
 #[cfg(feature = "polling")]
 mod polling;
 
-use crate::{Bot, Error, types::Update};
+use crate::{
+    Bot, Error,
+    storage::{DialogKey, DialogStore},
+    types::Update,
+};
 #[cfg(any(feature = "polling", feature = "webhook"))]
 use crate::{
     RawUpdate,
@@ -42,15 +46,21 @@ struct Routes {
 }
 
 impl Routes {
+    async fn failed(&self, id: i64, error: Error) -> Result<(), Error> {
+        match &self.on_error {
+            Some(handler) => handler(id, error).await,
+            None => Err(error),
+        }
+    }
     async fn run(self: Arc<Self>, ctx: Context) -> Result<(), Error> {
         let id = ctx.update.update_id;
         let next = Next {
             routes: self.clone(),
             index: 0,
         };
-        match (next.run(ctx).await, &self.on_error) {
-            (Err(error), Some(handler)) => handler(id, error).await,
-            (result, _) => result,
+        match next.run(ctx).await {
+            Ok(()) => Ok(()),
+            Err(error) => self.failed(id, error).await,
         }
     }
     fn resolve(&self, ctx: &Context) -> Option<&Action> {
@@ -102,6 +112,7 @@ impl Next {
 pub struct Router {
     bot: Bot,
     routes: Arc<Routes>,
+    dialogs: Option<Arc<dyn DialogStore>>,
     lanes: Arc<order::Lanes>,
     slots: Arc<Semaphore>,
     #[cfg(feature = "multibot")]
@@ -137,6 +148,7 @@ impl Router {
         Self {
             bot,
             routes: Arc::default(),
+            dialogs: None,
             lanes: Arc::default(),
             slots: Arc::new(Semaphore::new(32)),
             #[cfg(feature = "multibot")]
@@ -270,6 +282,40 @@ impl Router {
             },
         )
     }
+    /// Keep conversation state per chat and user. The state is loaded once per update,
+    /// before filters. Storage errors are passed to `on_error`.
+    pub fn dialogs(mut self, store: Arc<dyn DialogStore>) -> Self {
+        self.dialogs = Some(store);
+        self
+    }
+    /// Match events of a user whose conversation state satisfies the condition. Routes are
+    /// checked in registration order, so register commands such as /cancel first.
+    /// A state of another type does not match.
+    pub fn on_state<S, F, Fut>(
+        self,
+        condition: impl Fn(&S) -> bool + Send + Sync + 'static,
+        handler: F,
+    ) -> Self
+    where
+        S: serde::de::DeserializeOwned + Send + 'static,
+        F: Fn(Context, S) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        let handler = Arc::new(handler);
+        self.on_if(
+            move |ctx| matches!(ctx.state::<S>(), Ok(Some(state)) if condition(&state)),
+            move |ctx| {
+                let state = ctx.state::<S>();
+                let handler = handler.clone();
+                async move {
+                    match state? {
+                        Some(state) => handler(ctx, state).await,
+                        None => Ok(()),
+                    }
+                }
+            },
+        )
+    }
     /// Add a group of routes with its own filters, middleware and error handler.
     /// If the condition, the filters or all routes reject an update, matching continues
     /// after the group. Settings of the inner router outside its routes are ignored.
@@ -386,6 +432,26 @@ impl Router {
         }
     }
 
+    async fn dialog(&self, update: &Update) -> Result<Option<context::Dialog>, Error> {
+        let (Some(store), Some(chat_id), Some(user)) = (
+            &self.dialogs,
+            context::chat_id(update),
+            context::user(update),
+        ) else {
+            return Ok(None);
+        };
+        let key = DialogKey {
+            bot_id: self.bot.id,
+            chat_id,
+            user_id: user.id,
+        };
+        Ok(Some(context::Dialog {
+            state: store.load(key).await?.into(),
+            store: store.clone(),
+            key,
+        }))
+    }
+
     /// Run one update, serialized in lock arrival order by chat, or by user
     /// if there is no chat. Unmatched updates are acknowledged by default.
     pub async fn dispatch(&self, update: Update) -> Result<(), Error> {
@@ -406,10 +472,15 @@ impl Router {
             ),
             None => None,
         };
+        let dialog = match self.dialog(&update).await {
+            Ok(dialog) => dialog,
+            Err(error) => return self.routes.failed(update.update_id, error).await,
+        };
         let ctx = Context {
             bot: self.bot.clone(),
             update,
             username: self.routes.username.clone(),
+            dialog,
         };
         if !self.routes.filters.iter().all(|allow| allow(&ctx)) {
             return Ok(());

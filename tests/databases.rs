@@ -70,3 +70,55 @@ async fn redis_roundtrip() {
         exercise(RedisOffsets::new(conn, format!("tgbot:test:{size}")), size).await;
     }
 }
+
+#[cfg(feature = "postgres")]
+async fn postgres() -> std::sync::Arc<tokio_postgres::Client> {
+    let url = std::env::var("TG_TEST_PG").unwrap();
+    let (client, connection) = tokio_postgres::connect(&url, tokio_postgres::NoTls)
+        .await
+        .unwrap();
+    tokio::spawn(async move { connection.await.unwrap() });
+    client.into()
+}
+#[cfg(feature = "redis")]
+async fn redis_connection() -> redis::aio::MultiplexedConnection {
+    let client = redis::Client::open(std::env::var("TG_TEST_REDIS").unwrap()).unwrap();
+    client.get_multiplexed_async_connection().await.unwrap()
+}
+
+async fn dialogs(store: impl tgbot_rs::storage::DialogStore) {
+    let key = |user_id| tgbot_rs::storage::DialogKey {
+        bot_id: 1,
+        chat_id: -100,
+        user_id,
+    };
+    store.remove(key(1)).await.unwrap();
+    assert_eq!(store.load(key(1)).await.unwrap(), None);
+    for state in [r#"{"a":"я"}"#, "\"b\""] {
+        store.save(key(1), state.into()).await.unwrap();
+        assert_eq!(store.load(key(1)).await.unwrap().as_deref(), Some(state));
+    }
+    assert_eq!(store.load(key(2)).await.unwrap(), None);
+    store.remove(key(1)).await.unwrap();
+    assert_eq!(store.load(key(1)).await.unwrap(), None);
+}
+#[cfg(feature = "postgres")]
+#[tokio::test]
+#[ignore = "requires disposable PostgreSQL"]
+async fn postgres_dialogs() {
+    use tgbot_rs::storage::PostgresDialogs;
+    let client = postgres().await;
+    client.batch_execute(PostgresDialogs::SCHEMA).await.unwrap();
+    dialogs(PostgresDialogs::new(client, "test").await.unwrap()).await;
+}
+#[cfg(feature = "redis")]
+#[tokio::test]
+#[ignore = "requires disposable Redis"]
+async fn redis_dialogs() {
+    use tgbot_rs::storage::RedisDialogs;
+    let conn = redis_connection().await;
+    dialogs(RedisDialogs::new(conn.clone(), "tgbot:dialog", None)).await;
+    let ttl = std::time::Duration::from_secs(60);
+    let store = RedisDialogs::new(conn.clone(), "tgbot:ttl", Some(ttl));
+    dialogs(store).await;
+}

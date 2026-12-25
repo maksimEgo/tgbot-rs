@@ -93,6 +93,8 @@ fn valid_secret(s: &str) -> bool {
 pub mod borrowed;
 mod incoming;
 mod stats;
+#[cfg(feature = "router")]
+pub mod storage;
 pub mod text;
 pub use incoming::RawUpdate;
 pub use stats::Stats;

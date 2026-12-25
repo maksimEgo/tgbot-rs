@@ -1,3 +1,4 @@
+use crate::storage::{DialogKey, DialogStore};
 use crate::{
     Bot, Error, MaybeInaccessibleMessage, MessageOrTrue,
     methods::{
@@ -12,6 +13,14 @@ pub struct Context {
     pub bot: Bot,
     pub update: Update,
     pub(super) username: Option<std::sync::Arc<str>>,
+    pub(super) dialog: Option<Dialog>,
+}
+
+/// Conversation loaded before routing. Handlers of one chat never overlap.
+pub(super) struct Dialog {
+    pub store: std::sync::Arc<dyn DialogStore>,
+    pub key: DialogKey,
+    pub state: std::sync::Mutex<Option<String>>,
 }
 
 /// Parsed from a new text message, borrowing its contents.
@@ -153,6 +162,36 @@ impl Context {
             name,
             args: args.trim_start(),
         })
+    }
+    /// Current conversation state, or None before the first `set_state`. Fails if the
+    /// saved value belongs to another type or an incompatible version.
+    pub fn state<S: serde::de::DeserializeOwned>(&self) -> Result<Option<S>, Error> {
+        let Some(dialog) = &self.dialog else {
+            return Ok(None);
+        };
+        let state = dialog.state.lock().unwrap();
+        Ok(state.as_deref().map(serde_json::from_str).transpose()?)
+    }
+    /// Save the next conversation step. Requires `Router::dialogs` and an event with
+    /// both a chat and a user. Saved at once, even if the handler fails later.
+    pub async fn set_state<S: serde::Serialize>(&self, state: &S) -> Result<(), Error> {
+        let dialog = self.dialog()?;
+        let state = serde_json::to_string(state)?;
+        dialog.store.save(dialog.key, state.clone()).await?;
+        *dialog.state.lock().unwrap() = Some(state);
+        Ok(())
+    }
+    /// Finish the conversation.
+    pub async fn clear_state(&self) -> Result<(), Error> {
+        let dialog = self.dialog()?;
+        dialog.store.remove(dialog.key).await?;
+        *dialog.state.lock().unwrap() = None;
+        Ok(())
+    }
+    fn dialog(&self) -> Result<&Dialog, Error> {
+        self.dialog
+            .as_ref()
+            .ok_or(Error::Invalid("no dialog store, chat or user"))
     }
     /// Preserve the source message's topic and business connection when available.
     pub async fn reply(&self, text: impl Into<String>) -> Result<Message, Error> {
