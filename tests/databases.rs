@@ -164,3 +164,56 @@ async fn redis_dedup() {
         .unwrap();
     assert!((1..=60).contains(&left));
 }
+
+async fn broadcasts(store: impl tgbot_rs::broadcast::BroadcastStore) {
+    use tgbot_rs::broadcast::{Outcome, Summary};
+    // A fresh name per run keeps repeated runs independent.
+    let started = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap();
+    let name = &started.as_nanos().to_string();
+    assert_eq!(store.summary(name).await.unwrap(), Summary::default());
+    assert!(store.pending(name, 10).await.unwrap().is_empty());
+    let chats: Vec<i64> = (-1200..1200).collect();
+    store.add(name, &chats).await.unwrap();
+    let page = store.pending(name, 100).await.unwrap();
+    let unique: std::collections::HashSet<_> = page.iter().collect();
+    assert_eq!(unique.len(), 100);
+    for (chat, outcome) in [
+        (-5, Outcome::Sent),
+        (6, Outcome::Blocked),
+        (7, Outcome::Failed(400)),
+        (8, Outcome::Unknown),
+    ] {
+        store.record(name, chat, outcome).await.unwrap();
+    }
+    store.add(name, &chats).await.unwrap();
+    let expected = Summary {
+        pending: 2396,
+        sent: 1,
+        blocked: 1,
+        failed: 1,
+        unknown: 1,
+    };
+    assert_eq!(store.summary(name).await.unwrap(), expected);
+    assert_eq!(store.blocked(name).await.unwrap(), [6]);
+    let rest = store.pending(name, 5000).await.unwrap();
+    assert!(rest.len() == 2396 && !rest.contains(&6));
+}
+#[cfg(feature = "postgres")]
+#[tokio::test]
+#[ignore = "requires disposable PostgreSQL"]
+async fn postgres_broadcasts() {
+    use tgbot_rs::broadcast::PostgresBroadcasts;
+    let client = postgres().await;
+    let schema = PostgresBroadcasts::SCHEMA;
+    client.batch_execute(schema).await.unwrap();
+    broadcasts(PostgresBroadcasts::new(client, "test").await.unwrap()).await;
+}
+#[cfg(feature = "redis")]
+#[tokio::test]
+#[ignore = "requires disposable Redis"]
+async fn redis_broadcasts() {
+    use tgbot_rs::broadcast::RedisBroadcasts;
+    broadcasts(RedisBroadcasts::new(redis_connection().await, "tgbot:cast")).await;
+}

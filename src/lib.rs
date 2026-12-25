@@ -91,6 +91,8 @@ fn valid_secret(s: &str) -> bool {
 }
 
 pub mod borrowed;
+#[cfg(feature = "broadcast")]
+pub mod broadcast;
 mod incoming;
 mod stats;
 #[cfg(feature = "router")]

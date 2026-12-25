@@ -9,8 +9,9 @@ readme = "README.md"
 publish = false
 
 [features]
-postgres = ["multibot", "dep:tokio-postgres"]
-redis = ["multibot", "dep:redis"]
+broadcast = ["router", "limits", "dep:futures-util"]
+postgres = ["multibot", "broadcast", "dep:tokio-postgres"]
+redis = ["multibot", "broadcast", "dep:redis"]
 multibot = ["router", "polling", "tokio/rt", "tokio/macros"]
 router = ["tokio/sync"]
 mimalloc = ["dep:mimalloc"]

@@ -53,6 +53,11 @@ impl Limiter {
         })
     }
 
+    #[cfg(feature = "broadcast")]
+    pub fn concurrency(&self) -> usize {
+        self.policy.concurrency
+    }
+
     pub async fn permit(&self, chat: Option<&ChatId>) -> tokio::sync::SemaphorePermit<'_> {
         loop {
             let permit = self.slots.acquire().await.expect("private semaphore");
