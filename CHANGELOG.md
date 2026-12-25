@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.10.0
+
+### Reliability
+
+- One update that does not match the typed model no longer stops a bot. It is skipped
+  and acknowledged by default. Use `on_decode_error` on `Router`, `Poller` or `Webhook`
+  to inspect the original JSON or to stop.
+- Stop a single bot with `Router::run_until`. It finishes the received page and confirms
+  the offset to Telegram.
+- Skip repeated deliveries with `Router::deduplicate` (memory, PostgreSQL, Redis).
+- Document polling delays when a fleet has more bots than `max_polls`.
+
+### API
+
+- Implement `Debug` and `Clone` for all types and methods. Credentials are redacted.
+- Include Telegram's descriptions of types, methods and fields in rustdoc.
+- Apply limits to every call of a bot with `Bot::with_limits`, including router replies
+  and uploads. `LimitedBot` keeps its API.
+- Add conversations: `Router::dialogs`, `on_state` and `Context::set_state`.
+- Add typed buttons (`CallbackData`), nested routes (`Router::nest`), inline query and
+  payment handlers, `Context::edit_text` and escaping helpers in `text`.
+
+### Operations
+
+- Serve many bots from one HTTP endpoint with `multibot::WebhookManager`.
+- Send resumable mailings with the `broadcast` feature (memory, PostgreSQL, Redis).
+- Count requests with `Client::stats`. Emit events with the `tracing` feature.
+  Report queue age in `Status::lag`.
+
+### Migration
+
+- Malformed updates are now skipped. Restore the previous behavior with
+  `.on_decode_error(|_, err| async { Err(err) })`.
+- Applications constructing `multibot::Status` must initialize `undecodable` and `lag`.
+- Tokens whose numeric prefix does not fit in `i64` are rejected with `Error::Token`.
+- A failed Hyper connection attempt now has `ErrorKind::NotConnected`.
+- `postgres` and `redis` also enable `broadcast` and `limits`.
+
 ## 0.9.1
 
 - Generated tagged enums accept unrecognized tags as `Unknown`. Update exhaustive

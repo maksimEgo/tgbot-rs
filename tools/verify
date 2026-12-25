@@ -17,6 +17,6 @@ cargo clippy --locked --all-targets --all-features -- -D warnings
 cargo test --locked --all-features
 cargo fmt --manifest-path comparison/Cargo.toml --check
 cargo check --locked --no-default-features
-for feature in files polling limits webhook hyper simd mimalloc router router,polling router,webhook multibot postgres redis; do
+for feature in files polling limits webhook hyper simd mimalloc router router,polling router,webhook multibot multibot,webhook broadcast tracing postgres redis; do
     cargo check --locked --no-default-features --features "$feature"
 done
