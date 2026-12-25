@@ -22,7 +22,7 @@ pub mod webhook;
 /// Unparsed JSON for custom methods.
 pub type Raw = Box<serde_json::value::RawValue>;
 
-#[derive(Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ChatId {
     Id(i64),
@@ -45,7 +45,7 @@ impl From<&str> for ChatId {
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 #[serde(untagged)]
 pub enum MessageOrTrue {
     Updated(Box<types::Message>),
@@ -540,7 +540,7 @@ impl Bot {
 }
 
 /// File ID, URL or a named part of a multipart request.
-#[derive(Serialize, Deserialize, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct InputFile(String);
 impl From<String> for InputFile {
@@ -560,7 +560,7 @@ impl InputFile {
 }
 
 /// Telegram marks inaccessible messages with date zero.
-#[derive(Serialize)]
+#[derive(Debug, Clone, Serialize)]
 #[serde(untagged)]
 pub enum MaybeInaccessibleMessage {
     Message(Box<types::Message>),

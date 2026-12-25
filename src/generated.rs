@@ -175,7 +175,7 @@ pub struct UpdateView<'a> {
 pub const API_VERSION: &str = "10.5";
 pub mod types {
     use crate::ChatId;
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(untagged)]
     pub enum ReplyMarkup {
         InlineKeyboardMarkup(Box<InlineKeyboardMarkup>),
@@ -203,7 +203,7 @@ pub mod types {
             Self::ForceReply(Box::new(value))
         }
     }
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum AlbumMedia {
         #[serde(rename = "audio")]
@@ -259,7 +259,7 @@ pub mod types {
             }
         }
     }
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum RichMedia {
         #[serde(rename = "animation")]
@@ -323,7 +323,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#update>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Update {
         pub update_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -386,7 +386,7 @@ pub mod types {
         pub stopped_message_generation: Option<Box<MessageGenerationStopped>>,
     }
     /// <https://core.telegram.org/bots/api#webhookinfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WebhookInfo {
         pub url: String,
         pub has_custom_certificate: bool,
@@ -405,7 +405,7 @@ pub mod types {
         pub allowed_updates: Option<Vec<String>>,
     }
     /// <https://core.telegram.org/bots/api#botfullinfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotFullInfo {
         pub id: i64,
         pub is_bot: bool,
@@ -430,7 +430,7 @@ pub mod types {
         pub supports_join_request_queries: bool,
     }
     /// <https://core.telegram.org/bots/api#user>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct User {
         pub id: i64,
         pub is_bot: bool,
@@ -447,7 +447,7 @@ pub mod types {
         pub added_to_attachment_menu: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#chat>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Chat {
         pub id: i64,
         pub r#type: String,
@@ -465,7 +465,7 @@ pub mod types {
         pub is_direct_messages: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#chatfullinfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatFullInfo {
         pub id: i64,
         pub r#type: String,
@@ -574,7 +574,7 @@ pub mod types {
         pub share_theme: Option<ChatShareTheme>,
     }
     /// <https://core.telegram.org/bots/api#message>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Message {
         pub message_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -821,12 +821,12 @@ pub mod types {
         pub reply_markup: Option<Box<InlineKeyboardMarkup>>,
     }
     /// <https://core.telegram.org/bots/api#messageid>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageId {
         pub message_id: i64,
     }
     /// <https://core.telegram.org/bots/api#inaccessiblemessage>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InaccessibleMessage {
         pub chat: Chat,
         pub message_id: i64,
@@ -835,7 +835,7 @@ pub mod types {
     /// <https://core.telegram.org/bots/api#maybeinaccessiblemessage>
     pub use crate::MaybeInaccessibleMessage;
     /// <https://core.telegram.org/bots/api#messageentity>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageEntity {
         pub r#type: String,
         pub offset: i64,
@@ -899,7 +899,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#textquote>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TextQuote {
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -911,7 +911,7 @@ pub mod types {
         pub is_manual: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#externalreplyinfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ExternalReplyInfo {
         pub origin: MessageOrigin,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -968,7 +968,7 @@ pub mod types {
         pub venue: Option<Venue>,
     }
     /// <https://core.telegram.org/bots/api#replyparameters>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ReplyParameters {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub message_id: Option<i64>,
@@ -1051,7 +1051,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#ephemeralmessageparameters>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct EphemeralMessageParameters {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub receiver_user_id: Option<i64>,
@@ -1061,7 +1061,7 @@ pub mod types {
         pub replace_callback_query_message: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#messageorigin>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum MessageOrigin {
         #[serde(rename = "user")]
@@ -1110,21 +1110,21 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#messageoriginuser>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "user")]
     pub struct MessageOriginUser {
         pub date: i64,
         pub sender_user: User,
     }
     /// <https://core.telegram.org/bots/api#messageoriginhiddenuser>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "hidden_user")]
     pub struct MessageOriginHiddenUser {
         pub date: i64,
         pub sender_user_name: String,
     }
     /// <https://core.telegram.org/bots/api#messageoriginchat>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat")]
     pub struct MessageOriginChat {
         pub date: i64,
@@ -1133,7 +1133,7 @@ pub mod types {
         pub author_signature: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#messageoriginchannel>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "channel")]
     pub struct MessageOriginChannel {
         pub date: i64,
@@ -1143,7 +1143,7 @@ pub mod types {
         pub author_signature: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#photosize>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PhotoSize {
         pub file_id: String,
         pub file_unique_id: String,
@@ -1153,7 +1153,7 @@ pub mod types {
         pub file_size: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#animation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Animation {
         pub file_id: String,
         pub file_unique_id: String,
@@ -1170,7 +1170,7 @@ pub mod types {
         pub file_size: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#audio>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Audio {
         pub file_id: String,
         pub file_unique_id: String,
@@ -1189,7 +1189,7 @@ pub mod types {
         pub thumbnail: Option<PhotoSize>,
     }
     /// <https://core.telegram.org/bots/api#document>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Document {
         pub file_id: String,
         pub file_unique_id: String,
@@ -1203,7 +1203,7 @@ pub mod types {
         pub file_size: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#livephoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct LivePhoto {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub photo: Option<Vec<PhotoSize>>,
@@ -1218,13 +1218,13 @@ pub mod types {
         pub file_size: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#story>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Story {
         pub chat: Chat,
         pub id: i64,
     }
     /// <https://core.telegram.org/bots/api#videoquality>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoQuality {
         pub file_id: String,
         pub file_unique_id: String,
@@ -1235,7 +1235,7 @@ pub mod types {
         pub file_size: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#video>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Video {
         pub file_id: String,
         pub file_unique_id: String,
@@ -1258,7 +1258,7 @@ pub mod types {
         pub file_size: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#videonote>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoNote {
         pub file_id: String,
         pub file_unique_id: String,
@@ -1270,7 +1270,7 @@ pub mod types {
         pub file_size: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#voice>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Voice {
         pub file_id: String,
         pub file_unique_id: String,
@@ -1281,7 +1281,7 @@ pub mod types {
         pub file_size: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#widget>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Widget {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub id: Option<String>,
@@ -1296,13 +1296,13 @@ pub mod types {
         pub chat_data: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#paidmediainfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PaidMediaInfo {
         pub star_count: i64,
         pub paid_media: Vec<PaidMedia>,
     }
     /// <https://core.telegram.org/bots/api#paidmedia>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum PaidMedia {
         #[serde(rename = "live_photo")]
@@ -1351,19 +1351,19 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#paidmedialivephoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "live_photo")]
     pub struct PaidMediaLivePhoto {
         pub live_photo: LivePhoto,
     }
     /// <https://core.telegram.org/bots/api#paidmediaphoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct PaidMediaPhoto {
         pub photo: Vec<PhotoSize>,
     }
     /// <https://core.telegram.org/bots/api#paidmediapreview>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "preview")]
     pub struct PaidMediaPreview {
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -1374,13 +1374,13 @@ pub mod types {
         pub duration: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#paidmediavideo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct PaidMediaVideo {
         pub video: Video,
     }
     /// <https://core.telegram.org/bots/api#contact>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Contact {
         pub phone_number: String,
         pub first_name: String,
@@ -1392,18 +1392,18 @@ pub mod types {
         pub vcard: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#dice>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Dice {
         pub emoji: String,
         pub value: i64,
     }
     /// <https://core.telegram.org/bots/api#link>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Link {
         pub url: String,
     }
     /// <https://core.telegram.org/bots/api#pollmedia>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct PollMedia {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub animation: Option<Animation>,
@@ -1427,7 +1427,7 @@ pub mod types {
         pub video: Option<Video>,
     }
     /// <https://core.telegram.org/bots/api#inputpollmedia>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum InputPollMedia {
         #[serde(rename = "animation")]
@@ -1508,7 +1508,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputpolloptionmedia>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum InputPollOptionMedia {
         #[serde(rename = "animation")]
@@ -1589,7 +1589,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#polloption>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PollOption {
         pub persistent_id: String,
         pub text: String,
@@ -1606,7 +1606,7 @@ pub mod types {
         pub addition_date: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#inputpolloption>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputPollOption {
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -1642,7 +1642,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#pollanswer>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PollAnswer {
         pub poll_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -1653,7 +1653,7 @@ pub mod types {
         pub option_persistent_ids: Vec<String>,
     }
     /// <https://core.telegram.org/bots/api#poll>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Poll {
         pub id: String,
         pub question: String,
@@ -1689,7 +1689,7 @@ pub mod types {
         pub media: Option<PollMedia>,
     }
     /// <https://core.telegram.org/bots/api#checklisttask>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChecklistTask {
         pub id: i64,
         pub text: String,
@@ -1703,7 +1703,7 @@ pub mod types {
         pub completion_date: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#checklist>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Checklist {
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -1715,7 +1715,7 @@ pub mod types {
         pub others_can_mark_tasks_as_done: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#inputchecklisttask>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputChecklistTask {
         pub id: i64,
         pub text: String,
@@ -1745,7 +1745,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputchecklist>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputChecklist {
         pub title: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -1791,7 +1791,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#location>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Location {
         pub latitude: f64,
         pub longitude: f64,
@@ -1805,7 +1805,7 @@ pub mod types {
         pub proximity_alert_radius: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#venue>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Venue {
         pub location: Location,
         pub title: String,
@@ -1820,43 +1820,43 @@ pub mod types {
         pub google_place_type: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#webappdata>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WebAppData {
         pub data: String,
         pub button_text: String,
     }
     /// <https://core.telegram.org/bots/api#proximityalerttriggered>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ProximityAlertTriggered {
         pub traveler: User,
         pub watcher: User,
         pub distance: i64,
     }
     /// <https://core.telegram.org/bots/api#messageautodeletetimerchanged>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageAutoDeleteTimerChanged {
         pub message_auto_delete_time: i64,
     }
     /// <https://core.telegram.org/bots/api#managedbotcreated>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ManagedBotCreated {
         pub bot: User,
     }
     /// <https://core.telegram.org/bots/api#managedbotupdated>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ManagedBotUpdated {
         pub user: User,
         pub bot: User,
     }
     /// <https://core.telegram.org/bots/api#botsubscriptionupdated>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotSubscriptionUpdated {
         pub user: User,
         pub invoice_payload: String,
         pub state: String,
     }
     /// <https://core.telegram.org/bots/api#messagegenerationstopped>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageGenerationStopped {
         pub chat: Chat,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -1864,7 +1864,7 @@ pub mod types {
         pub draft_id: i64,
     }
     /// <https://core.telegram.org/bots/api#polloptionadded>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PollOptionAdded {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub poll_message: Option<MaybeInaccessibleMessage>,
@@ -1874,7 +1874,7 @@ pub mod types {
         pub option_text_entities: Option<Vec<MessageEntity>>,
     }
     /// <https://core.telegram.org/bots/api#polloptiondeleted>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PollOptionDeleted {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub poll_message: Option<MaybeInaccessibleMessage>,
@@ -1884,12 +1884,12 @@ pub mod types {
         pub option_text_entities: Option<Vec<MessageEntity>>,
     }
     /// <https://core.telegram.org/bots/api#chatboostadded>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBoostAdded {
         pub boost_count: i64,
     }
     /// <https://core.telegram.org/bots/api#backgroundfill>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum BackgroundFill {
         #[serde(rename = "solid")]
@@ -1930,13 +1930,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#backgroundfillsolid>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "solid")]
     pub struct BackgroundFillSolid {
         pub color: i64,
     }
     /// <https://core.telegram.org/bots/api#backgroundfillgradient>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "gradient")]
     pub struct BackgroundFillGradient {
         pub top_color: i64,
@@ -1944,13 +1944,13 @@ pub mod types {
         pub rotation_angle: i64,
     }
     /// <https://core.telegram.org/bots/api#backgroundfillfreeformgradient>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "freeform_gradient")]
     pub struct BackgroundFillFreeformGradient {
         pub colors: Vec<i64>,
     }
     /// <https://core.telegram.org/bots/api#backgroundtype>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum BackgroundType {
         #[serde(rename = "fill")]
@@ -1999,14 +1999,14 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#backgroundtypefill>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "fill")]
     pub struct BackgroundTypeFill {
         pub fill: BackgroundFill,
         pub dark_theme_dimming: i64,
     }
     /// <https://core.telegram.org/bots/api#backgroundtypewallpaper>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "wallpaper")]
     pub struct BackgroundTypeWallpaper {
         pub document: Document,
@@ -2017,7 +2017,7 @@ pub mod types {
         pub is_moving: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#backgroundtypepattern>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pattern")]
     pub struct BackgroundTypePattern {
         pub document: Document,
@@ -2029,18 +2029,18 @@ pub mod types {
         pub is_moving: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#backgroundtypechattheme>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat_theme")]
     pub struct BackgroundTypeChatTheme {
         pub theme_name: String,
     }
     /// <https://core.telegram.org/bots/api#chatbackground>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBackground {
         pub r#type: BackgroundType,
     }
     /// <https://core.telegram.org/bots/api#checklisttasksdone>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ChecklistTasksDone {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub checklist_message: Option<Box<Message>>,
@@ -2050,27 +2050,27 @@ pub mod types {
         pub marked_as_not_done_task_ids: Option<Vec<i64>>,
     }
     /// <https://core.telegram.org/bots/api#checklisttasksadded>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChecklistTasksAdded {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub checklist_message: Option<Box<Message>>,
         pub tasks: Vec<ChecklistTask>,
     }
     /// <https://core.telegram.org/bots/api#communitychatadded>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct CommunityChatAdded {
         pub community: Community,
     }
     /// <https://core.telegram.org/bots/api#communitychatjoined>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct CommunityChatJoined {
         pub community: Community,
     }
     /// <https://core.telegram.org/bots/api#communitychatremoved>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct CommunityChatRemoved {}
     /// <https://core.telegram.org/bots/api#forumtopiccreated>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ForumTopicCreated {
         pub name: String,
         pub icon_color: i64,
@@ -2080,10 +2080,10 @@ pub mod types {
         pub is_name_implicit: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#forumtopicclosed>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ForumTopicClosed {}
     /// <https://core.telegram.org/bots/api#forumtopicedited>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ForumTopicEdited {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub name: Option<String>,
@@ -2091,16 +2091,16 @@ pub mod types {
         pub icon_custom_emoji_id: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#forumtopicreopened>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ForumTopicReopened {}
     /// <https://core.telegram.org/bots/api#generalforumtopichidden>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct GeneralForumTopicHidden {}
     /// <https://core.telegram.org/bots/api#generalforumtopicunhidden>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct GeneralForumTopicUnhidden {}
     /// <https://core.telegram.org/bots/api#shareduser>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SharedUser {
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2113,13 +2113,13 @@ pub mod types {
         pub photo: Option<Vec<PhotoSize>>,
     }
     /// <https://core.telegram.org/bots/api#usersshared>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UsersShared {
         pub request_id: i64,
         pub users: Vec<SharedUser>,
     }
     /// <https://core.telegram.org/bots/api#chatshared>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatShared {
         pub request_id: i64,
         pub chat_id: i64,
@@ -2131,7 +2131,7 @@ pub mod types {
         pub photo: Option<Vec<PhotoSize>>,
     }
     /// <https://core.telegram.org/bots/api#writeaccessallowed>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct WriteAccessAllowed {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub from_request: Option<bool>,
@@ -2143,37 +2143,37 @@ pub mod types {
         pub inviter: Option<User>,
     }
     /// <https://core.telegram.org/bots/api#videochatscheduled>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoChatScheduled {
         pub start_date: i64,
     }
     /// <https://core.telegram.org/bots/api#videochatstarted>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct VideoChatStarted {}
     /// <https://core.telegram.org/bots/api#videochatended>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoChatEnded {
         pub duration: i64,
     }
     /// <https://core.telegram.org/bots/api#videochatparticipantsinvited>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct VideoChatParticipantsInvited {
         pub users: Vec<User>,
     }
     /// <https://core.telegram.org/bots/api#paidmessagepricechanged>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PaidMessagePriceChanged {
         pub paid_message_star_count: i64,
     }
     /// <https://core.telegram.org/bots/api#directmessagepricechanged>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct DirectMessagePriceChanged {
         pub are_direct_messages_enabled: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub direct_message_star_count: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#suggestedpostapproved>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostApproved {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub suggested_post_message: Option<Box<Message>>,
@@ -2182,14 +2182,14 @@ pub mod types {
         pub send_date: i64,
     }
     /// <https://core.telegram.org/bots/api#suggestedpostapprovalfailed>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostApprovalFailed {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub suggested_post_message: Option<Box<Message>>,
         pub price: SuggestedPostPrice,
     }
     /// <https://core.telegram.org/bots/api#suggestedpostdeclined>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct SuggestedPostDeclined {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub suggested_post_message: Option<Box<Message>>,
@@ -2197,7 +2197,7 @@ pub mod types {
         pub comment: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#suggestedpostpaid>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostPaid {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub suggested_post_message: Option<Box<Message>>,
@@ -2208,17 +2208,17 @@ pub mod types {
         pub star_amount: Option<StarAmount>,
     }
     /// <https://core.telegram.org/bots/api#suggestedpostrefunded>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostRefunded {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub suggested_post_message: Option<Box<Message>>,
         pub reason: String,
     }
     /// <https://core.telegram.org/bots/api#paidmessageswaived>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct PaidMessagesWaived {}
     /// <https://core.telegram.org/bots/api#tonwallettransfer>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonWalletTransfer {
         pub transaction_id: String,
         pub peer_address: String,
@@ -2227,13 +2227,13 @@ pub mod types {
         pub comment: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#giveawaycreated>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct GiveawayCreated {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub prize_star_count: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#giveaway>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Giveaway {
         pub chats: Vec<Chat>,
         pub winners_selection_date: i64,
@@ -2252,7 +2252,7 @@ pub mod types {
         pub premium_subscription_month_count: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#giveawaywinners>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GiveawayWinners {
         pub chat: Chat,
         pub giveaway_message_id: i64,
@@ -2275,7 +2275,7 @@ pub mod types {
         pub prize_description: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#giveawaycompleted>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GiveawayCompleted {
         pub winner_count: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2286,7 +2286,7 @@ pub mod types {
         pub is_star_giveaway: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#linkpreviewoptions>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct LinkPreviewOptions {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub is_disabled: Option<bool>,
@@ -2327,13 +2327,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#suggestedpostprice>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostPrice {
         pub currency: String,
         pub amount: i64,
     }
     /// <https://core.telegram.org/bots/api#suggestedpostinfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuggestedPostInfo {
         pub state: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2342,7 +2342,7 @@ pub mod types {
         pub send_date: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#suggestedpostparameters>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct SuggestedPostParameters {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub price: Option<SuggestedPostPrice>,
@@ -2350,26 +2350,26 @@ pub mod types {
         pub send_date: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#directmessagestopic>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct DirectMessagesTopic {
         pub topic_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub user: Option<User>,
     }
     /// <https://core.telegram.org/bots/api#userprofilephotos>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UserProfilePhotos {
         pub total_count: i64,
         pub photos: Vec<Vec<PhotoSize>>,
     }
     /// <https://core.telegram.org/bots/api#userprofileaudios>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UserProfileAudios {
         pub total_count: i64,
         pub audios: Vec<Audio>,
     }
     /// <https://core.telegram.org/bots/api#file>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct File {
         pub file_id: String,
         pub file_unique_id: String,
@@ -2379,7 +2379,7 @@ pub mod types {
         pub file_path: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#webappinfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WebAppInfo {
         pub url: String,
     }
@@ -2389,7 +2389,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#replykeyboardmarkup>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ReplyKeyboardMarkup {
         pub keyboard: Vec<Vec<KeyboardButton>>,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2449,7 +2449,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#keyboardbutton>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct KeyboardButton {
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2536,7 +2536,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#keyboardbuttonrequestusers>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct KeyboardButtonRequestUsers {
         pub request_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2596,7 +2596,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#keyboardbuttonrequestchat>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct KeyboardButtonRequestChat {
         pub request_id: i64,
         pub chat_is_channel: bool,
@@ -2688,7 +2688,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#keyboardbuttonrequestmanagedbot>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct KeyboardButtonRequestManagedBot {
         pub request_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2716,7 +2716,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#keyboardbuttonpolltype>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct KeyboardButtonPollType {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub r#type: Option<String>,
@@ -2729,7 +2729,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#replykeyboardremove>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ReplyKeyboardRemove {
         pub remove_keyboard: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2749,7 +2749,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinekeyboardmarkup>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineKeyboardMarkup {
         pub inline_keyboard: Vec<Vec<InlineKeyboardButton>>,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2769,7 +2769,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinekeyboardbutton>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineKeyboardButton {
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2888,7 +2888,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#loginurl>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct LoginUrl {
         pub url: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -2899,7 +2899,7 @@ pub mod types {
         pub request_write_access: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#switchinlinequerychosenchat>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct SwitchInlineQueryChosenChat {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub query: Option<String>,
@@ -2913,15 +2913,15 @@ pub mod types {
         pub allow_channel_chats: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#copytextbutton>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct CopyTextButton {
         pub text: String,
     }
     /// <https://core.telegram.org/bots/api#disabledbutton>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct DisabledButton {}
     /// <https://core.telegram.org/bots/api#callbackquery>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct CallbackQuery {
         pub id: String,
         pub from: User,
@@ -2936,7 +2936,7 @@ pub mod types {
         pub game_short_name: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#widgetquerytype>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum WidgetQueryType {
         #[serde(rename = "data")]
@@ -2977,28 +2977,28 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#widgetquerytypedata>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "data")]
     pub struct WidgetQueryTypeData {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub wallet_card: Option<TonWalletCard>,
     }
     /// <https://core.telegram.org/bots/api#widgetquerytypesigndata>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "sign_data")]
     pub struct WidgetQueryTypeSignData {
         pub wallet: WidgetQueryWallet,
         pub sign_data: String,
     }
     /// <https://core.telegram.org/bots/api#widgetquerytypesenttransaction>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "sent_transaction")]
     pub struct WidgetQueryTypeSentTransaction {
         pub wallet: WidgetQueryWallet,
         pub msg_hash: String,
     }
     /// <https://core.telegram.org/bots/api#widgetquerywallet>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WidgetQueryWallet {
         pub address: String,
         pub amount: String,
@@ -3008,7 +3008,7 @@ pub mod types {
         pub state_init: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#widgetquery>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct WidgetQuery {
         pub id: String,
         pub from: User,
@@ -3027,7 +3027,7 @@ pub mod types {
         pub widget_id: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#sharedwidgetquery>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SharedWidgetQuery {
         pub id: String,
         pub from: User,
@@ -3036,7 +3036,7 @@ pub mod types {
         pub widget_id: String,
     }
     /// <https://core.telegram.org/bots/api#forcereply>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ForceReply {
         pub force_reply: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -3064,13 +3064,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#community>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Community {
         pub id: i64,
         pub name: String,
     }
     /// <https://core.telegram.org/bots/api#chatphoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatPhoto {
         pub small_file_id: String,
         pub small_file_unique_id: String,
@@ -3078,7 +3078,7 @@ pub mod types {
         pub big_file_unique_id: String,
     }
     /// <https://core.telegram.org/bots/api#chatinvitelink>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatInviteLink {
         pub invite_link: String,
         pub creator: User,
@@ -3099,7 +3099,7 @@ pub mod types {
         pub subscription_price: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#chatadministratorrights>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatAdministratorRights {
         pub is_anonymous: bool,
         pub can_manage_chat: bool,
@@ -3127,7 +3127,7 @@ pub mod types {
         pub can_send_welcome_messages: bool,
     }
     /// <https://core.telegram.org/bots/api#chatmemberupdated>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatMemberUpdated {
         pub chat: Chat,
         pub from: User,
@@ -3142,7 +3142,7 @@ pub mod types {
         pub via_chat_folder_invite_link: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#chatmember>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "status")]
     pub enum ChatMember {
         #[serde(rename = "creator")]
@@ -3207,7 +3207,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#chatmemberowner>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "creator")]
     pub struct ChatMemberOwner {
         pub user: User,
@@ -3216,7 +3216,7 @@ pub mod types {
         pub custom_title: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#chatmemberadministrator>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "administrator")]
     pub struct ChatMemberAdministrator {
         pub user: User,
@@ -3249,7 +3249,7 @@ pub mod types {
         pub custom_title: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#chatmembermember>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "member")]
     pub struct ChatMemberMember {
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -3259,7 +3259,7 @@ pub mod types {
         pub until_date: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#chatmemberrestricted>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "restricted")]
     pub struct ChatMemberRestricted {
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -3285,20 +3285,20 @@ pub mod types {
         pub until_date: i64,
     }
     /// <https://core.telegram.org/bots/api#chatmemberleft>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "left")]
     pub struct ChatMemberLeft {
         pub user: User,
     }
     /// <https://core.telegram.org/bots/api#chatmemberbanned>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "status", rename = "kicked")]
     pub struct ChatMemberBanned {
         pub user: User,
         pub until_date: i64,
     }
     /// <https://core.telegram.org/bots/api#chatjoinrequest>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatJoinRequest {
         pub chat: Chat,
         pub from: User,
@@ -3312,7 +3312,7 @@ pub mod types {
         pub query_id: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#chatpermissions>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ChatPermissions {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub can_send_messages: Option<bool>,
@@ -3430,7 +3430,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#birthdate>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Birthdate {
         pub day: i64,
         pub month: i64,
@@ -3438,7 +3438,7 @@ pub mod types {
         pub year: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#businessintro>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct BusinessIntro {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub title: Option<String>,
@@ -3448,26 +3448,26 @@ pub mod types {
         pub sticker: Option<Sticker>,
     }
     /// <https://core.telegram.org/bots/api#businesslocation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessLocation {
         pub address: String,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub location: Option<Location>,
     }
     /// <https://core.telegram.org/bots/api#businessopeninghoursinterval>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessOpeningHoursInterval {
         pub opening_minute: i64,
         pub closing_minute: i64,
     }
     /// <https://core.telegram.org/bots/api#businessopeninghours>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessOpeningHours {
         pub time_zone_name: String,
         pub opening_hours: Vec<BusinessOpeningHoursInterval>,
     }
     /// <https://core.telegram.org/bots/api#userrating>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UserRating {
         pub level: i64,
         pub rating: i64,
@@ -3476,7 +3476,7 @@ pub mod types {
         pub next_level_rating: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#areaposition>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct AreaPosition {
         pub x_percentage: f64,
         pub y_percentage: f64,
@@ -3486,7 +3486,7 @@ pub mod types {
         pub corner_radius_percentage: f64,
     }
     /// <https://core.telegram.org/bots/api#tonnft>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonNft {
         pub address: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -3500,19 +3500,19 @@ pub mod types {
         pub gift: Option<UniqueGift>,
     }
     /// <https://core.telegram.org/bots/api#tonnftattribute>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonNftAttribute {
         pub trait_type: String,
         pub value: String,
     }
     /// <https://core.telegram.org/bots/api#tonwalletcardsticker>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonWalletCardSticker {
         pub position: AreaPosition,
         pub nft: TonNft,
     }
     /// <https://core.telegram.org/bots/api#tonwalletcard>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct TonWalletCard {
         pub address: String,
         pub amount: String,
@@ -3521,7 +3521,7 @@ pub mod types {
         pub background_nft_address: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#emojitype>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum EmojiType {
         #[serde(rename = "emoji")]
@@ -3554,19 +3554,19 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#emojitypeemoji>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "emoji")]
     pub struct EmojiTypeEmoji {
         pub emoji: String,
     }
     /// <https://core.telegram.org/bots/api#emojitypecustomemoji>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "custom_emoji")]
     pub struct EmojiTypeCustomEmoji {
         pub custom_emoji_id: String,
     }
     /// <https://core.telegram.org/bots/api#chatsharetheme>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum ChatShareTheme {
         #[serde(rename = "emoji")]
@@ -3599,7 +3599,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#chatsharethemeemoji>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "emoji")]
     pub struct ChatShareThemeEmoji {
         pub emojis: Vec<EmojiType>,
@@ -3607,25 +3607,25 @@ pub mod types {
         pub background_backdrop_id: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#chatsharethemeuniquegift>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "unique_gift")]
     pub struct ChatShareThemeUniqueGift {
         pub gift: UniqueGift,
     }
     /// <https://core.telegram.org/bots/api#chatsharethemebackdrops>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatShareThemeBackdrops {
         pub backdrops: Vec<ChatShareThemeBackdrop>,
     }
     /// <https://core.telegram.org/bots/api#chatsharethemebackdrop>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatShareThemeBackdrop {
         pub id: i64,
         pub name: String,
         pub colors: UniqueGiftBackdropColors,
     }
     /// <https://core.telegram.org/bots/api#locationaddress>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct LocationAddress {
         pub country_code: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -3636,7 +3636,7 @@ pub mod types {
         pub street: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#storyareatype>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum StoryAreaType {
         #[serde(rename = "location")]
@@ -3693,7 +3693,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#storyareatypelocation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "location")]
     pub struct StoryAreaTypeLocation {
         pub latitude: f64,
@@ -3702,7 +3702,7 @@ pub mod types {
         pub address: Option<LocationAddress>,
     }
     /// <https://core.telegram.org/bots/api#storyareatypesuggestedreaction>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "suggested_reaction")]
     pub struct StoryAreaTypeSuggestedReaction {
         pub reaction_type: ReactionType,
@@ -3712,13 +3712,13 @@ pub mod types {
         pub is_flipped: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#storyareatypelink>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "link")]
     pub struct StoryAreaTypeLink {
         pub url: String,
     }
     /// <https://core.telegram.org/bots/api#storyareatypeweather>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "weather")]
     pub struct StoryAreaTypeWeather {
         pub temperature: f64,
@@ -3726,25 +3726,25 @@ pub mod types {
         pub background_color: i64,
     }
     /// <https://core.telegram.org/bots/api#storyareatypeuniquegift>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "unique_gift")]
     pub struct StoryAreaTypeUniqueGift {
         pub name: String,
     }
     /// <https://core.telegram.org/bots/api#storyarea>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StoryArea {
         pub position: AreaPosition,
         pub r#type: StoryAreaType,
     }
     /// <https://core.telegram.org/bots/api#chatlocation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatLocation {
         pub location: Location,
         pub address: String,
     }
     /// <https://core.telegram.org/bots/api#reactiontype>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum ReactionType {
         #[serde(rename = "emoji")]
@@ -3785,7 +3785,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#reactiontypeemoji>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "emoji")]
     pub struct ReactionTypeEmoji {
         pub emoji: String,
@@ -3796,7 +3796,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#reactiontypecustomemoji>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "custom_emoji")]
     pub struct ReactionTypeCustomEmoji {
         pub custom_emoji_id: String,
@@ -3807,17 +3807,17 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#reactiontypepaid>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "paid")]
     pub struct ReactionTypePaid {}
     /// <https://core.telegram.org/bots/api#reactioncount>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ReactionCount {
         pub r#type: ReactionType,
         pub total_count: i64,
     }
     /// <https://core.telegram.org/bots/api#messagereactionupdated>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageReactionUpdated {
         pub chat: Chat,
         pub message_id: i64,
@@ -3830,7 +3830,7 @@ pub mod types {
         pub new_reaction: Vec<ReactionType>,
     }
     /// <https://core.telegram.org/bots/api#messagereactioncountupdated>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MessageReactionCountUpdated {
         pub chat: Chat,
         pub message_id: i64,
@@ -3838,7 +3838,7 @@ pub mod types {
         pub reactions: Vec<ReactionCount>,
     }
     /// <https://core.telegram.org/bots/api#forumtopic>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ForumTopic {
         pub message_thread_id: i64,
         pub name: String,
@@ -3849,14 +3849,14 @@ pub mod types {
         pub is_name_implicit: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#giftbackground>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GiftBackground {
         pub center_color: i64,
         pub edge_color: i64,
         pub text_color: i64,
     }
     /// <https://core.telegram.org/bots/api#gift>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Gift {
         pub id: String,
         pub sticker: Sticker,
@@ -3883,12 +3883,12 @@ pub mod types {
         pub publisher_chat: Option<Chat>,
     }
     /// <https://core.telegram.org/bots/api#gifts>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Gifts {
         pub gifts: Vec<Gift>,
     }
     /// <https://core.telegram.org/bots/api#uniquegiftmodel>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftModel {
         pub name: String,
         pub sticker: Sticker,
@@ -3897,14 +3897,14 @@ pub mod types {
         pub rarity: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#uniquegiftsymbol>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftSymbol {
         pub name: String,
         pub sticker: Sticker,
         pub rarity_per_mille: i64,
     }
     /// <https://core.telegram.org/bots/api#uniquegiftbackdropcolors>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftBackdropColors {
         pub center_color: i64,
         pub edge_color: i64,
@@ -3912,14 +3912,14 @@ pub mod types {
         pub text_color: i64,
     }
     /// <https://core.telegram.org/bots/api#uniquegiftbackdrop>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftBackdrop {
         pub name: String,
         pub colors: UniqueGiftBackdropColors,
         pub rarity_per_mille: i64,
     }
     /// <https://core.telegram.org/bots/api#uniquegiftcolors>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftColors {
         pub model_custom_emoji_id: String,
         pub symbol_custom_emoji_id: String,
@@ -3929,7 +3929,7 @@ pub mod types {
         pub dark_theme_other_colors: Vec<i64>,
     }
     /// <https://core.telegram.org/bots/api#uniquegift>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGift {
         pub gift_id: String,
         pub base_name: String,
@@ -3950,7 +3950,7 @@ pub mod types {
         pub publisher_chat: Option<Chat>,
     }
     /// <https://core.telegram.org/bots/api#giftinfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GiftInfo {
         pub gift: Gift,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -3973,7 +3973,7 @@ pub mod types {
         pub unique_gift_number: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#uniquegiftinfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UniqueGiftInfo {
         pub gift: UniqueGift,
         pub origin: String,
@@ -3995,7 +3995,7 @@ pub mod types {
         pub next_transfer_date: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#ownedgift>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum OwnedGift {
         #[serde(rename = "regular")]
@@ -4028,7 +4028,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#ownedgiftregular>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "regular")]
     pub struct OwnedGiftRegular {
         pub gift: Gift,
@@ -4059,7 +4059,7 @@ pub mod types {
         pub unique_gift_number: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#ownedgiftunique>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "unique")]
     pub struct OwnedGiftUnique {
         pub gift: UniqueGift,
@@ -4078,7 +4078,7 @@ pub mod types {
         pub next_transfer_date: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#ownedgifts>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct OwnedGifts {
         pub total_count: i64,
         pub gifts: Vec<OwnedGift>,
@@ -4086,14 +4086,14 @@ pub mod types {
         pub next_offset: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#botaccesssettings>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotAccessSettings {
         pub is_access_restricted: bool,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub added_users: Option<Vec<User>>,
     }
     /// <https://core.telegram.org/bots/api#acceptedgifttypes>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct AcceptedGiftTypes {
         pub unlimited_gifts: bool,
         pub limited_gifts: bool,
@@ -4102,14 +4102,14 @@ pub mod types {
         pub gifts_from_channels: bool,
     }
     /// <https://core.telegram.org/bots/api#staramount>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StarAmount {
         pub amount: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub nanostar_amount: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#botcommand>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotCommand {
         pub command: String,
         pub description: String,
@@ -4131,7 +4131,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#botcommandscope>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum BotCommandScope {
         #[serde(rename = "default")]
@@ -4204,23 +4204,23 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#botcommandscopedefault>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "default")]
     pub struct BotCommandScopeDefault {}
     /// <https://core.telegram.org/bots/api#botcommandscopeallprivatechats>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "all_private_chats")]
     pub struct BotCommandScopeAllPrivateChats {}
     /// <https://core.telegram.org/bots/api#botcommandscopeallgroupchats>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "all_group_chats")]
     pub struct BotCommandScopeAllGroupChats {}
     /// <https://core.telegram.org/bots/api#botcommandscopeallchatadministrators>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "all_chat_administrators")]
     pub struct BotCommandScopeAllChatAdministrators {}
     /// <https://core.telegram.org/bots/api#botcommandscopechat>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat")]
     pub struct BotCommandScopeChat {
         pub chat_id: ChatId,
@@ -4231,7 +4231,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#botcommandscopechatadministrators>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat_administrators")]
     pub struct BotCommandScopeChatAdministrators {
         pub chat_id: ChatId,
@@ -4242,7 +4242,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#botcommandscopechatmember>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat_member")]
     pub struct BotCommandScopeChatMember {
         pub chat_id: ChatId,
@@ -4254,22 +4254,22 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#botname>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotName {
         pub name: String,
     }
     /// <https://core.telegram.org/bots/api#botdescription>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotDescription {
         pub description: String,
     }
     /// <https://core.telegram.org/bots/api#botshortdescription>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BotShortDescription {
         pub short_description: String,
     }
     /// <https://core.telegram.org/bots/api#menubutton>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum MenuButton {
         #[serde(rename = "commands")]
@@ -4310,11 +4310,11 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#menubuttoncommands>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "commands")]
     pub struct MenuButtonCommands {}
     /// <https://core.telegram.org/bots/api#menubuttonwebapp>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "web_app")]
     pub struct MenuButtonWebApp {
         pub text: String,
@@ -4326,11 +4326,11 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#menubuttondefault>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "default")]
     pub struct MenuButtonDefault {}
     /// <https://core.telegram.org/bots/api#chatboostsource>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "source")]
     pub enum ChatBoostSource {
         #[serde(rename = "premium")]
@@ -4371,19 +4371,19 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#chatboostsourcepremium>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "premium")]
     pub struct ChatBoostSourcePremium {
         pub user: User,
     }
     /// <https://core.telegram.org/bots/api#chatboostsourcegiftcode>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "gift_code")]
     pub struct ChatBoostSourceGiftCode {
         pub user: User,
     }
     /// <https://core.telegram.org/bots/api#chatboostsourcegiveaway>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "giveaway")]
     pub struct ChatBoostSourceGiveaway {
         pub giveaway_message_id: i64,
@@ -4395,7 +4395,7 @@ pub mod types {
         pub is_unclaimed: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#chatboost>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBoost {
         pub boost_id: String,
         pub add_date: i64,
@@ -4403,13 +4403,13 @@ pub mod types {
         pub source: ChatBoostSource,
     }
     /// <https://core.telegram.org/bots/api#chatboostupdated>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBoostUpdated {
         pub chat: Chat,
         pub boost: ChatBoost,
     }
     /// <https://core.telegram.org/bots/api#chatboostremoved>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatBoostRemoved {
         pub chat: Chat,
         pub boost_id: String,
@@ -4417,23 +4417,23 @@ pub mod types {
         pub source: ChatBoostSource,
     }
     /// <https://core.telegram.org/bots/api#chatownerleft>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ChatOwnerLeft {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub new_owner: Option<User>,
     }
     /// <https://core.telegram.org/bots/api#chatownerchanged>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChatOwnerChanged {
         pub new_owner: User,
     }
     /// <https://core.telegram.org/bots/api#userchatboosts>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct UserChatBoosts {
         pub boosts: Vec<ChatBoost>,
     }
     /// <https://core.telegram.org/bots/api#businessbotrights>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct BusinessBotRights {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub can_reply: Option<bool>,
@@ -4465,7 +4465,7 @@ pub mod types {
         pub can_manage_stories: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#businessconnection>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessConnection {
         pub id: String,
         pub user: User,
@@ -4476,36 +4476,36 @@ pub mod types {
         pub is_enabled: bool,
     }
     /// <https://core.telegram.org/bots/api#businessmessagesdeleted>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct BusinessMessagesDeleted {
         pub business_connection_id: String,
         pub chat: Chat,
         pub message_ids: Vec<i64>,
     }
     /// <https://core.telegram.org/bots/api#sentwebappmessage>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct SentWebAppMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub inline_message_id: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#sentguestmessage>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SentGuestMessage {
         pub inline_message_id: String,
     }
     /// <https://core.telegram.org/bots/api#preparedinlinemessage>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PreparedInlineMessage {
         pub id: String,
         pub expiration_date: i64,
     }
     /// <https://core.telegram.org/bots/api#preparedkeyboardbutton>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PreparedKeyboardButton {
         pub id: String,
     }
     /// <https://core.telegram.org/bots/api#responseparameters>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct ResponseParameters {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub migrate_to_chat_id: Option<i64>,
@@ -4513,7 +4513,7 @@ pub mod types {
         pub retry_after: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#inputmedia>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum InputMedia {
         #[serde(rename = "animation")]
@@ -4578,7 +4578,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmediaanimation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "animation")]
     pub struct InputMediaAnimation {
         pub media: String,
@@ -4663,7 +4663,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmediaaudio>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "audio")]
     pub struct InputMediaAudio {
         pub media: String,
@@ -4732,7 +4732,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmediadocument>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "document")]
     pub struct InputMediaDocument {
         pub media: String,
@@ -4785,7 +4785,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmedialink>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "link")]
     pub struct InputMediaLink {
         pub url: String,
@@ -4796,7 +4796,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmedialivephoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "live_photo")]
     pub struct InputMediaLivePhoto {
         pub media: String,
@@ -4851,7 +4851,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmedialocation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "location")]
     pub struct InputMediaLocation {
         pub latitude: f64,
@@ -4874,7 +4874,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmediaphoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct InputMediaPhoto {
         pub media: String,
@@ -4927,7 +4927,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmediasticker>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "sticker")]
     pub struct InputMediaSticker {
         pub media: String,
@@ -4945,7 +4945,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmediavenue>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "venue")]
     pub struct InputMediaVenue {
         pub latitude: f64,
@@ -4996,7 +4996,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmediavideo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct InputMediaVideo {
         pub media: String,
@@ -5105,7 +5105,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmediavoicenote>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputMediaVoiceNote {
         pub r#type: String,
         pub media: String,
@@ -5153,7 +5153,7 @@ pub mod types {
     /// <https://core.telegram.org/bots/api#inputfile>
     pub use crate::InputFile;
     /// <https://core.telegram.org/bots/api#inputpaidmedia>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum InputPaidMedia {
         #[serde(rename = "live_photo")]
@@ -5194,7 +5194,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputpaidmedialivephoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "live_photo")]
     pub struct InputPaidMediaLivePhoto {
         pub media: String,
@@ -5206,7 +5206,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputpaidmediaphoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct InputPaidMediaPhoto {
         pub media: String,
@@ -5217,7 +5217,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputpaidmediavideo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct InputPaidMediaVideo {
         pub media: String,
@@ -5286,7 +5286,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputprofilephoto>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum InputProfilePhoto {
         #[serde(rename = "static")]
@@ -5319,7 +5319,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputprofilephotostatic>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "static")]
     pub struct InputProfilePhotoStatic {
         pub photo: String,
@@ -5330,7 +5330,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputprofilephotoanimated>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "animated")]
     pub struct InputProfilePhotoAnimated {
         pub animation: String,
@@ -5351,7 +5351,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputstorycontent>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum InputStoryContent {
         #[serde(rename = "photo")]
@@ -5384,7 +5384,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputstorycontentphoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct InputStoryContentPhoto {
         pub photo: String,
@@ -5395,7 +5395,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputstorycontentvideo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct InputStoryContentVideo {
         pub video: String,
@@ -5432,7 +5432,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#sticker>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Sticker {
         pub file_id: String,
         pub file_unique_id: String,
@@ -5459,7 +5459,7 @@ pub mod types {
         pub file_size: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#stickerset>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StickerSet {
         pub name: String,
         pub title: String,
@@ -5469,7 +5469,7 @@ pub mod types {
         pub thumbnail: Option<PhotoSize>,
     }
     /// <https://core.telegram.org/bots/api#maskposition>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct MaskPosition {
         pub point: String,
         pub x_shift: f64,
@@ -5487,7 +5487,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputsticker>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputSticker {
         pub sticker: String,
         pub format: String,
@@ -5519,7 +5519,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequery>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQuery {
         pub id: String,
         pub from: User,
@@ -5553,7 +5553,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultsbutton>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultsButton {
         pub text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -5581,7 +5581,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresult>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(untagged)]
     pub enum InlineQueryResult {
         InlineQueryResultCachedAudio(Box<InlineQueryResultCachedAudio>),
@@ -5706,13 +5706,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultarticle>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultArticleTag {
         #[default]
         #[serde(rename = "article")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultArticle {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultArticleTag,
@@ -5779,13 +5779,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultphoto>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultPhotoTag {
         #[default]
         #[serde(rename = "photo")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultPhoto {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultPhotoTag,
@@ -5884,13 +5884,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultgif>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultGifTag {
         #[default]
         #[serde(rename = "gif")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultGif {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultGifTag,
@@ -5997,13 +5997,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultmpeg4gif>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultMpeg4GifTag {
         #[default]
         #[serde(rename = "mpeg4_gif")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultMpeg4Gif {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultMpeg4GifTag,
@@ -6110,13 +6110,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultvideo>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultVideoTag {
         #[default]
         #[serde(rename = "video")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultVideo {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultVideoTag,
@@ -6225,13 +6225,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultaudio>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultAudioTag {
         #[default]
         #[serde(rename = "audio")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultAudio {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultAudioTag,
@@ -6306,13 +6306,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultvoice>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultVoiceTag {
         #[default]
         #[serde(rename = "voice")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultVoice {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultVoiceTag,
@@ -6379,13 +6379,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultdocument>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultDocumentTag {
         #[default]
         #[serde(rename = "document")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultDocument {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultDocumentTag,
@@ -6478,13 +6478,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultlocation>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultLocationTag {
         #[default]
         #[serde(rename = "location")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultLocation {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultLocationTag,
@@ -6577,13 +6577,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultvenue>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultVenueTag {
         #[default]
         #[serde(rename = "venue")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultVenue {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultVenueTag,
@@ -6684,13 +6684,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultcontact>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultContactTag {
         #[default]
         #[serde(rename = "contact")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultContact {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultContactTag,
@@ -6765,13 +6765,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultgame>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultGameTag {
         #[default]
         #[serde(rename = "game")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultGame {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultGameTag,
@@ -6796,13 +6796,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedphoto>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedPhotoTag {
         #[default]
         #[serde(rename = "photo")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultCachedPhoto {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedPhotoTag,
@@ -6883,13 +6883,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedgif>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedGifTag {
         #[default]
         #[serde(rename = "gif")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultCachedGif {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedGifTag,
@@ -6962,13 +6962,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedmpeg4gif>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedMpeg4GifTag {
         #[default]
         #[serde(rename = "mpeg4_gif")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultCachedMpeg4Gif {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedMpeg4GifTag,
@@ -7041,13 +7041,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedsticker>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedStickerTag {
         #[default]
         #[serde(rename = "sticker")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultCachedSticker {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedStickerTag,
@@ -7080,13 +7080,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultcacheddocument>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedDocumentTag {
         #[default]
         #[serde(rename = "document")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultCachedDocument {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedDocumentTag,
@@ -7153,13 +7153,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedvideo>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedVideoTag {
         #[default]
         #[serde(rename = "video")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultCachedVideo {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedVideoTag,
@@ -7234,13 +7234,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedvoice>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedVoiceTag {
         #[default]
         #[serde(rename = "voice")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultCachedVoice {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedVoiceTag,
@@ -7299,13 +7299,13 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inlinequeryresultcachedaudio>
-    #[derive(Default, serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
     pub enum InlineQueryResultCachedAudioTag {
         #[default]
         #[serde(rename = "audio")]
         Kind,
     }
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InlineQueryResultCachedAudio {
         #[serde(rename = "type")]
         pub kind: InlineQueryResultCachedAudioTag,
@@ -7362,7 +7362,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputmessagecontent>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(untagged)]
     pub enum InputMessageContent {
         InputTextMessageContent(Box<InputTextMessageContent>),
@@ -7415,7 +7415,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputtextmessagecontent>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputTextMessageContent {
         pub message_text: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -7451,7 +7451,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichmessagecontent>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputRichMessageContent {
         pub rich_message: InputRichMessage,
     }
@@ -7461,7 +7461,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputlocationmessagecontent>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputLocationMessageContent {
         pub latitude: f64,
         pub longitude: f64,
@@ -7507,7 +7507,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputvenuemessagecontent>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputVenueMessageContent {
         pub latitude: f64,
         pub longitude: f64,
@@ -7557,7 +7557,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputcontactmessagecontent>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputContactMessageContent {
         pub phone_number: String,
         pub first_name: String,
@@ -7587,7 +7587,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputinvoicemessagecontent>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputInvoiceMessageContent {
         pub title: String,
         pub description: String,
@@ -7624,6 +7624,35 @@ pub mod types {
         pub send_email_to_provider: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub is_flexible: Option<bool>,
+    }
+    impl std::fmt::Debug for InputInvoiceMessageContent {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.debug_struct("InputInvoiceMessageContent")
+                .field("title", &self.title)
+                .field("description", &self.description)
+                .field("payload", &self.payload)
+                .field("provider_token", &"[redacted]")
+                .field("currency", &self.currency)
+                .field("prices", &self.prices)
+                .field("max_tip_amount", &self.max_tip_amount)
+                .field("suggested_tip_amounts", &self.suggested_tip_amounts)
+                .field("provider_data", &self.provider_data)
+                .field("photo_url", &self.photo_url)
+                .field("photo_size", &self.photo_size)
+                .field("photo_width", &self.photo_width)
+                .field("photo_height", &self.photo_height)
+                .field("need_name", &self.need_name)
+                .field("need_phone_number", &self.need_phone_number)
+                .field("need_email", &self.need_email)
+                .field("need_shipping_address", &self.need_shipping_address)
+                .field(
+                    "send_phone_number_to_provider",
+                    &self.send_phone_number_to_provider,
+                )
+                .field("send_email_to_provider", &self.send_email_to_provider)
+                .field("is_flexible", &self.is_flexible)
+                .finish()
+        }
     }
     impl InputInvoiceMessageContent {
         pub fn new(
@@ -7733,7 +7762,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputwidgetmessagecontent>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputWidgetMessageContent {
         pub html: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -7825,7 +7854,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputsharedwidgetmessagecontent>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputSharedWidgetMessageContent {
         pub widget_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -7877,7 +7906,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#choseninlineresult>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ChosenInlineResult {
         pub result_id: String,
         pub from: User,
@@ -7888,7 +7917,7 @@ pub mod types {
         pub query: String,
     }
     /// <https://core.telegram.org/bots/api#labeledprice>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct LabeledPrice {
         pub label: String,
         pub amount: i64,
@@ -7899,7 +7928,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#invoice>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Invoice {
         pub title: String,
         pub description: String,
@@ -7908,7 +7937,7 @@ pub mod types {
         pub total_amount: i64,
     }
     /// <https://core.telegram.org/bots/api#shippingaddress>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ShippingAddress {
         pub country_code: String,
         pub state: String,
@@ -7918,7 +7947,7 @@ pub mod types {
         pub post_code: String,
     }
     /// <https://core.telegram.org/bots/api#orderinfo>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct OrderInfo {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub name: Option<String>,
@@ -7930,7 +7959,7 @@ pub mod types {
         pub shipping_address: Option<ShippingAddress>,
     }
     /// <https://core.telegram.org/bots/api#shippingoption>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ShippingOption {
         pub id: String,
         pub title: String,
@@ -7942,7 +7971,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#successfulpayment>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct SuccessfulPayment {
         pub currency: String,
         pub total_amount: i64,
@@ -7961,7 +7990,7 @@ pub mod types {
         pub provider_payment_charge_id: String,
     }
     /// <https://core.telegram.org/bots/api#refundedpayment>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RefundedPayment {
         pub currency: String,
         pub total_amount: i64,
@@ -7971,7 +8000,7 @@ pub mod types {
         pub provider_payment_charge_id: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#shippingquery>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct ShippingQuery {
         pub id: String,
         pub from: User,
@@ -7979,7 +8008,7 @@ pub mod types {
         pub shipping_address: ShippingAddress,
     }
     /// <https://core.telegram.org/bots/api#precheckoutquery>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PreCheckoutQuery {
         pub id: String,
         pub from: User,
@@ -7992,13 +8021,13 @@ pub mod types {
         pub order_info: Option<OrderInfo>,
     }
     /// <https://core.telegram.org/bots/api#paidmediapurchased>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PaidMediaPurchased {
         pub from: User,
         pub paid_media_payload: String,
     }
     /// <https://core.telegram.org/bots/api#revenuewithdrawalstate>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum RevenueWithdrawalState {
         #[serde(rename = "pending")]
@@ -8039,22 +8068,22 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#revenuewithdrawalstatepending>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "pending")]
     pub struct RevenueWithdrawalStatePending {}
     /// <https://core.telegram.org/bots/api#revenuewithdrawalstatesucceeded>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "succeeded")]
     pub struct RevenueWithdrawalStateSucceeded {
         pub date: i64,
         pub url: String,
     }
     /// <https://core.telegram.org/bots/api#revenuewithdrawalstatefailed>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "failed")]
     pub struct RevenueWithdrawalStateFailed {}
     /// <https://core.telegram.org/bots/api#affiliateinfo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct AffiliateInfo {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub affiliate_user: Option<User>,
@@ -8066,7 +8095,7 @@ pub mod types {
         pub nanostar_amount: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#transactionpartner>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum TransactionPartner {
         #[serde(rename = "user")]
@@ -8139,7 +8168,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#transactionpartneruser>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "user")]
     pub struct TransactionPartnerUser {
         pub transaction_type: String,
@@ -8160,7 +8189,7 @@ pub mod types {
         pub premium_subscription_duration: Option<i64>,
     }
     /// <https://core.telegram.org/bots/api#transactionpartnerchat>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "chat")]
     pub struct TransactionPartnerChat {
         pub chat: Chat,
@@ -8168,7 +8197,7 @@ pub mod types {
         pub gift: Option<Gift>,
     }
     /// <https://core.telegram.org/bots/api#transactionpartneraffiliateprogram>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "affiliate_program")]
     pub struct TransactionPartnerAffiliateProgram {
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -8176,28 +8205,28 @@ pub mod types {
         pub commission_per_mille: i64,
     }
     /// <https://core.telegram.org/bots/api#transactionpartnerfragment>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "fragment")]
     pub struct TransactionPartnerFragment {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub withdrawal_state: Option<RevenueWithdrawalState>,
     }
     /// <https://core.telegram.org/bots/api#transactionpartnertelegramads>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "telegram_ads")]
     pub struct TransactionPartnerTelegramAds {}
     /// <https://core.telegram.org/bots/api#transactionpartnertelegramapi>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "telegram_api")]
     pub struct TransactionPartnerTelegramApi {
         pub request_count: i64,
     }
     /// <https://core.telegram.org/bots/api#transactionpartnerother>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "other")]
     pub struct TransactionPartnerOther {}
     /// <https://core.telegram.org/bots/api#startransaction>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StarTransaction {
         pub id: String,
         pub amount: i64,
@@ -8210,18 +8239,18 @@ pub mod types {
         pub receiver: Option<TransactionPartner>,
     }
     /// <https://core.telegram.org/bots/api#startransactions>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct StarTransactions {
         pub transactions: Vec<StarTransaction>,
     }
     /// <https://core.telegram.org/bots/api#passportdata>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PassportData {
         pub data: Vec<EncryptedPassportElement>,
         pub credentials: EncryptedCredentials,
     }
     /// <https://core.telegram.org/bots/api#passportfile>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct PassportFile {
         pub file_id: String,
         pub file_unique_id: String,
@@ -8229,7 +8258,7 @@ pub mod types {
         pub file_date: i64,
     }
     /// <https://core.telegram.org/bots/api#encryptedpassportelement>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct EncryptedPassportElement {
         pub r#type: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -8251,14 +8280,23 @@ pub mod types {
         pub hash: String,
     }
     /// <https://core.telegram.org/bots/api#encryptedcredentials>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Clone, serde::Serialize, serde::Deserialize)]
     pub struct EncryptedCredentials {
         pub data: String,
         pub hash: String,
         pub secret: String,
     }
+    impl std::fmt::Debug for EncryptedCredentials {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.debug_struct("EncryptedCredentials")
+                .field("data", &self.data)
+                .field("hash", &self.hash)
+                .field("secret", &"[redacted]")
+                .finish()
+        }
+    }
     /// <https://core.telegram.org/bots/api#passportelementerror>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "source")]
     pub enum PassportElementError {
         #[serde(rename = "data")]
@@ -8347,7 +8385,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#passportelementerrordatafield>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "data")]
     pub struct PassportElementErrorDataField {
         pub r#type: String,
@@ -8356,7 +8394,7 @@ pub mod types {
         pub message: String,
     }
     /// <https://core.telegram.org/bots/api#passportelementerrorfrontside>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "front_side")]
     pub struct PassportElementErrorFrontSide {
         pub r#type: String,
@@ -8364,7 +8402,7 @@ pub mod types {
         pub message: String,
     }
     /// <https://core.telegram.org/bots/api#passportelementerrorreverseside>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "reverse_side")]
     pub struct PassportElementErrorReverseSide {
         pub r#type: String,
@@ -8372,7 +8410,7 @@ pub mod types {
         pub message: String,
     }
     /// <https://core.telegram.org/bots/api#passportelementerrorselfie>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "selfie")]
     pub struct PassportElementErrorSelfie {
         pub r#type: String,
@@ -8380,7 +8418,7 @@ pub mod types {
         pub message: String,
     }
     /// <https://core.telegram.org/bots/api#passportelementerrorfile>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "file")]
     pub struct PassportElementErrorFile {
         pub r#type: String,
@@ -8388,7 +8426,7 @@ pub mod types {
         pub message: String,
     }
     /// <https://core.telegram.org/bots/api#passportelementerrorfiles>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "files")]
     pub struct PassportElementErrorFiles {
         pub r#type: String,
@@ -8396,7 +8434,7 @@ pub mod types {
         pub message: String,
     }
     /// <https://core.telegram.org/bots/api#passportelementerrortranslationfile>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "translation_file")]
     pub struct PassportElementErrorTranslationFile {
         pub r#type: String,
@@ -8404,7 +8442,7 @@ pub mod types {
         pub message: String,
     }
     /// <https://core.telegram.org/bots/api#passportelementerrortranslationfiles>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "translation_files")]
     pub struct PassportElementErrorTranslationFiles {
         pub r#type: String,
@@ -8412,7 +8450,7 @@ pub mod types {
         pub message: String,
     }
     /// <https://core.telegram.org/bots/api#passportelementerrorunspecified>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "source", rename = "unspecified")]
     pub struct PassportElementErrorUnspecified {
         pub r#type: String,
@@ -8420,7 +8458,7 @@ pub mod types {
         pub message: String,
     }
     /// <https://core.telegram.org/bots/api#game>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Game {
         pub title: String,
         pub description: String,
@@ -8433,24 +8471,24 @@ pub mod types {
         pub animation: Option<Animation>,
     }
     /// <https://core.telegram.org/bots/api#callbackgame>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct CallbackGame {}
     /// <https://core.telegram.org/bots/api#gamehighscore>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct GameHighScore {
         pub position: i64,
         pub user: User,
         pub score: i64,
     }
     /// <https://core.telegram.org/bots/api#richmessage>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichMessage {
         pub blocks: Vec<RichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub is_rtl: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#inputrichmessage>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     pub struct InputRichMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub blocks: Option<Vec<InputRichBlock>>,
@@ -8498,7 +8536,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichmessagemedia>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputRichMessageMedia {
         pub id: String,
         pub media: RichMedia,
@@ -8509,7 +8547,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#richmessagebutton>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichMessageButton {
         pub text: RichText,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -8534,14 +8572,14 @@ pub mod types {
         pub disabled: Option<DisabledButton>,
     }
     /// <https://core.telegram.org/bots/api#richtext>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(untagged)]
     pub enum RichText {
         Plain(String),
         Array(Vec<RichText>),
         Formatted(RichTextFormat),
     }
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum RichTextFormat {
         #[serde(rename = "bold")]
@@ -8774,37 +8812,37 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#richtextbold>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "bold")]
     pub struct RichTextBold {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richtextitalic>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "italic")]
     pub struct RichTextItalic {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richtextunderline>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "underline")]
     pub struct RichTextUnderline {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richtextstrikethrough>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "strikethrough")]
     pub struct RichTextStrikethrough {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richtextspoiler>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "spoiler")]
     pub struct RichTextSpoiler {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richtextdatetime>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "date_time")]
     pub struct RichTextDateTime {
         pub text: RichText,
@@ -8812,154 +8850,154 @@ pub mod types {
         pub date_time_format: String,
     }
     /// <https://core.telegram.org/bots/api#richtexttextmention>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "text_mention")]
     pub struct RichTextTextMention {
         pub text: RichText,
         pub user: User,
     }
     /// <https://core.telegram.org/bots/api#richtextsubscript>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "subscript")]
     pub struct RichTextSubscript {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richtextsuperscript>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "superscript")]
     pub struct RichTextSuperscript {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richtextmarked>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "marked")]
     pub struct RichTextMarked {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richtextcode>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "code")]
     pub struct RichTextCode {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richtextcustomemoji>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "custom_emoji")]
     pub struct RichTextCustomEmoji {
         pub custom_emoji_id: String,
         pub alternative_text: String,
     }
     /// <https://core.telegram.org/bots/api#richtextmathematicalexpression>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "mathematical_expression")]
     pub struct RichTextMathematicalExpression {
         pub expression: String,
     }
     /// <https://core.telegram.org/bots/api#richtexturl>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "url")]
     pub struct RichTextUrl {
         pub text: RichText,
         pub url: String,
     }
     /// <https://core.telegram.org/bots/api#richtextemailaddress>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "email_address")]
     pub struct RichTextEmailAddress {
         pub text: RichText,
         pub email_address: String,
     }
     /// <https://core.telegram.org/bots/api#richtextphonenumber>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "phone_number")]
     pub struct RichTextPhoneNumber {
         pub text: RichText,
         pub phone_number: String,
     }
     /// <https://core.telegram.org/bots/api#richtextbankcardnumber>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "bank_card_number")]
     pub struct RichTextBankCardNumber {
         pub text: RichText,
         pub bank_card_number: String,
     }
     /// <https://core.telegram.org/bots/api#richtexttonaddress>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "ton_address")]
     pub struct RichTextTonAddress {
         pub text: RichText,
         pub address: String,
     }
     /// <https://core.telegram.org/bots/api#richtextmention>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "mention")]
     pub struct RichTextMention {
         pub text: RichText,
         pub username: String,
     }
     /// <https://core.telegram.org/bots/api#richtexthashtag>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "hashtag")]
     pub struct RichTextHashtag {
         pub text: RichText,
         pub hashtag: String,
     }
     /// <https://core.telegram.org/bots/api#richtextcashtag>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "cashtag")]
     pub struct RichTextCashtag {
         pub text: RichText,
         pub cashtag: String,
     }
     /// <https://core.telegram.org/bots/api#richtextbotcommand>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "bot_command")]
     pub struct RichTextBotCommand {
         pub text: RichText,
         pub bot_command: String,
     }
     /// <https://core.telegram.org/bots/api#richtextbutton>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "button")]
     pub struct RichTextButton {
         pub button: RichMessageButton,
     }
     /// <https://core.telegram.org/bots/api#richtextanchor>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "anchor")]
     pub struct RichTextAnchor {
         pub name: String,
     }
     /// <https://core.telegram.org/bots/api#richtextanchorlink>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "anchor_link")]
     pub struct RichTextAnchorLink {
         pub text: RichText,
         pub anchor_name: String,
     }
     /// <https://core.telegram.org/bots/api#richtextreference>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "reference")]
     pub struct RichTextReference {
         pub text: RichText,
         pub name: String,
     }
     /// <https://core.telegram.org/bots/api#richtextreferencelink>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "reference_link")]
     pub struct RichTextReferenceLink {
         pub text: RichText,
         pub reference_name: String,
     }
     /// <https://core.telegram.org/bots/api#richblockcaption>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichBlockCaption {
         pub text: RichText,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub credit: Option<RichText>,
     }
     /// <https://core.telegram.org/bots/api#richblocktablecell>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichBlockTableCell {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub text: Option<RichText>,
@@ -8973,7 +9011,7 @@ pub mod types {
         pub valign: String,
     }
     /// <https://core.telegram.org/bots/api#richblocklistitem>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct RichBlockListItem {
         pub label: String,
         pub blocks: Vec<RichBlock>,
@@ -8987,7 +9025,7 @@ pub mod types {
         pub r#type: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#richblock>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum RichBlock {
         #[serde(rename = "paragraph")]
@@ -9196,20 +9234,20 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#richblockparagraph>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "paragraph")]
     pub struct RichBlockParagraph {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richblocksectionheading>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "heading")]
     pub struct RichBlockSectionHeading {
         pub text: RichText,
         pub size: i64,
     }
     /// <https://core.telegram.org/bots/api#richblockpreformatted>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pre")]
     pub struct RichBlockPreformatted {
         pub text: RichText,
@@ -9217,35 +9255,35 @@ pub mod types {
         pub language: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#richblockfooter>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "footer")]
     pub struct RichBlockFooter {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#richblockdivider>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "divider")]
     pub struct RichBlockDivider {}
     /// <https://core.telegram.org/bots/api#richblockmathematicalexpression>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "mathematical_expression")]
     pub struct RichBlockMathematicalExpression {
         pub expression: String,
     }
     /// <https://core.telegram.org/bots/api#richblockanchor>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "anchor")]
     pub struct RichBlockAnchor {
         pub name: String,
     }
     /// <https://core.telegram.org/bots/api#richblocklist>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "list")]
     pub struct RichBlockList {
         pub items: Vec<RichBlockListItem>,
     }
     /// <https://core.telegram.org/bots/api#richblockblockquotation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "blockquote")]
     pub struct RichBlockBlockQuotation {
         pub blocks: Vec<RichBlock>,
@@ -9253,7 +9291,7 @@ pub mod types {
         pub credit: Option<RichText>,
     }
     /// <https://core.telegram.org/bots/api#richblockexpandableblockquotation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "expandable_blockquote")]
     pub struct RichBlockExpandableBlockQuotation {
         pub blocks: Vec<RichBlock>,
@@ -9261,7 +9299,7 @@ pub mod types {
         pub credit: Option<RichText>,
     }
     /// <https://core.telegram.org/bots/api#richblockpullquotation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pullquote")]
     pub struct RichBlockPullQuotation {
         pub text: RichText,
@@ -9269,7 +9307,7 @@ pub mod types {
         pub credit: Option<RichText>,
     }
     /// <https://core.telegram.org/bots/api#richblockcollage>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "collage")]
     pub struct RichBlockCollage {
         pub blocks: Vec<RichBlock>,
@@ -9277,7 +9315,7 @@ pub mod types {
         pub caption: Option<RichBlockCaption>,
     }
     /// <https://core.telegram.org/bots/api#richblockslideshow>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "slideshow")]
     pub struct RichBlockSlideshow {
         pub blocks: Vec<RichBlock>,
@@ -9285,7 +9323,7 @@ pub mod types {
         pub caption: Option<RichBlockCaption>,
     }
     /// <https://core.telegram.org/bots/api#richblocktable>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "table")]
     pub struct RichBlockTable {
         pub cells: Vec<Vec<RichBlockTableCell>>,
@@ -9299,7 +9337,7 @@ pub mod types {
         pub caption: Option<RichText>,
     }
     /// <https://core.telegram.org/bots/api#richblockdetails>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "details")]
     pub struct RichBlockDetails {
         pub summary: RichText,
@@ -9308,7 +9346,7 @@ pub mod types {
         pub is_open: Option<bool>,
     }
     /// <https://core.telegram.org/bots/api#richblockmap>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "map")]
     pub struct RichBlockMap {
         pub location: Location,
@@ -9319,7 +9357,7 @@ pub mod types {
         pub caption: Option<RichBlockCaption>,
     }
     /// <https://core.telegram.org/bots/api#richblockbuttons>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "buttons")]
     pub struct RichBlockButtons {
         pub buttons: Vec<RichMessageButton>,
@@ -9327,7 +9365,7 @@ pub mod types {
         pub align: Option<String>,
     }
     /// <https://core.telegram.org/bots/api#richblockanimation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "animation")]
     pub struct RichBlockAnimation {
         pub animation: Animation,
@@ -9337,7 +9375,7 @@ pub mod types {
         pub caption: Option<RichBlockCaption>,
     }
     /// <https://core.telegram.org/bots/api#richblockaudio>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "audio")]
     pub struct RichBlockAudio {
         pub audio: Audio,
@@ -9345,7 +9383,7 @@ pub mod types {
         pub caption: Option<RichBlockCaption>,
     }
     /// <https://core.telegram.org/bots/api#richblockdocument>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "document")]
     pub struct RichBlockDocument {
         pub document: Document,
@@ -9353,7 +9391,7 @@ pub mod types {
         pub caption: Option<RichBlockCaption>,
     }
     /// <https://core.telegram.org/bots/api#richblockphoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct RichBlockPhoto {
         pub photo: Vec<PhotoSize>,
@@ -9363,7 +9401,7 @@ pub mod types {
         pub caption: Option<RichBlockCaption>,
     }
     /// <https://core.telegram.org/bots/api#richblockvideo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct RichBlockVideo {
         pub video: Video,
@@ -9373,7 +9411,7 @@ pub mod types {
         pub caption: Option<RichBlockCaption>,
     }
     /// <https://core.telegram.org/bots/api#richblockvoicenote>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "voice_note")]
     pub struct RichBlockVoiceNote {
         pub voice_note: Voice,
@@ -9381,13 +9419,13 @@ pub mod types {
         pub caption: Option<RichBlockCaption>,
     }
     /// <https://core.telegram.org/bots/api#richblockthinking>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "thinking")]
     pub struct RichBlockThinking {
         pub text: RichText,
     }
     /// <https://core.telegram.org/bots/api#inputrichblocklistitem>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct InputRichBlockListItem {
         pub blocks: Vec<InputRichBlock>,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -9431,7 +9469,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblock>
-    #[derive(serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Deserialize)]
     #[serde(tag = "type")]
     pub enum InputRichBlock {
         #[serde(rename = "paragraph")]
@@ -9640,7 +9678,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockparagraph>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "paragraph")]
     pub struct InputRichBlockParagraph {
         pub text: RichText,
@@ -9651,7 +9689,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblocksectionheading>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "heading")]
     pub struct InputRichBlockSectionHeading {
         pub text: RichText,
@@ -9663,7 +9701,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockpreformatted>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pre")]
     pub struct InputRichBlockPreformatted {
         pub text: RichText,
@@ -9684,7 +9722,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockfooter>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "footer")]
     pub struct InputRichBlockFooter {
         pub text: RichText,
@@ -9695,11 +9733,11 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockdivider>
-    #[derive(serde::Serialize, serde::Deserialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize, Default)]
     #[serde(tag = "type", rename = "divider")]
     pub struct InputRichBlockDivider {}
     /// <https://core.telegram.org/bots/api#inputrichblockmathematicalexpression>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "mathematical_expression")]
     pub struct InputRichBlockMathematicalExpression {
         pub expression: String,
@@ -9710,7 +9748,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockanchor>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "anchor")]
     pub struct InputRichBlockAnchor {
         pub name: String,
@@ -9721,7 +9759,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblocklist>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "list")]
     pub struct InputRichBlockList {
         pub items: Vec<InputRichBlockListItem>,
@@ -9732,7 +9770,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockblockquotation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "blockquote")]
     pub struct InputRichBlockBlockQuotation {
         pub blocks: Vec<InputRichBlock>,
@@ -9753,7 +9791,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockexpandableblockquotation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "expandable_blockquote")]
     pub struct InputRichBlockExpandableBlockQuotation {
         pub blocks: Vec<InputRichBlock>,
@@ -9774,7 +9812,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockpullquotation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "pullquote")]
     pub struct InputRichBlockPullQuotation {
         pub text: RichText,
@@ -9792,7 +9830,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockcollage>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "collage")]
     pub struct InputRichBlockCollage {
         pub blocks: Vec<InputRichBlock>,
@@ -9813,7 +9851,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockslideshow>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "slideshow")]
     pub struct InputRichBlockSlideshow {
         pub blocks: Vec<InputRichBlock>,
@@ -9834,7 +9872,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblocktable>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "table")]
     pub struct InputRichBlockTable {
         pub cells: Vec<Vec<RichBlockTableCell>>,
@@ -9879,7 +9917,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockdetails>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "details")]
     pub struct InputRichBlockDetails {
         pub summary: RichText,
@@ -9902,7 +9940,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockmap>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "map")]
     pub struct InputRichBlockMap {
         pub location: Location,
@@ -9947,7 +9985,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockbuttons>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "buttons")]
     pub struct InputRichBlockButtons {
         pub buttons: Vec<RichMessageButton>,
@@ -9968,7 +10006,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockanimation>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "animation")]
     pub struct InputRichBlockAnimation {
         pub animation: InputMediaAnimation,
@@ -9989,7 +10027,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockaudio>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "audio")]
     pub struct InputRichBlockAudio {
         pub audio: InputMediaAudio,
@@ -10010,7 +10048,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockdocument>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "document")]
     pub struct InputRichBlockDocument {
         pub document: InputMediaDocument,
@@ -10031,7 +10069,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockphoto>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "photo")]
     pub struct InputRichBlockPhoto {
         pub photo: InputMediaPhoto,
@@ -10052,7 +10090,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockvideo>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "video")]
     pub struct InputRichBlockVideo {
         pub video: InputMediaVideo,
@@ -10073,7 +10111,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockvoicenote>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "voice_note")]
     pub struct InputRichBlockVoiceNote {
         pub voice_note: InputMediaVoiceNote,
@@ -10094,7 +10132,7 @@ pub mod types {
         }
     }
     /// <https://core.telegram.org/bots/api#inputrichblockthinking>
-    #[derive(serde::Serialize, serde::Deserialize)]
+    #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     #[serde(tag = "type", rename = "thinking")]
     pub struct InputRichBlockThinking {
         pub text: RichText,
@@ -10110,7 +10148,7 @@ pub mod methods {
     use crate::ChatId;
     use crate::{MessageOrTrue, Request};
     /// <https://core.telegram.org/bots/api#getupdates>
-    #[derive(serde::Serialize, Clone, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetUpdates {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub offset: Option<i64>,
@@ -10156,7 +10194,7 @@ pub mod methods {
         type Output = Vec<Update>;
     }
     /// <https://core.telegram.org/bots/api#setwebhook>
-    #[derive(serde::Serialize)]
+    #[derive(Clone, serde::Serialize)]
     pub struct SetWebhook {
         pub url: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -10171,6 +10209,19 @@ pub mod methods {
         pub drop_pending_updates: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub secret_token: Option<String>,
+    }
+    impl std::fmt::Debug for SetWebhook {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.debug_struct("SetWebhook")
+                .field("url", &self.url)
+                .field("certificate", &self.certificate)
+                .field("ip_address", &self.ip_address)
+                .field("max_connections", &self.max_connections)
+                .field("allowed_updates", &self.allowed_updates)
+                .field("drop_pending_updates", &self.drop_pending_updates)
+                .field("secret_token", &"[redacted]")
+                .finish()
+        }
     }
     impl SetWebhook {
         pub fn new(url: String) -> Self {
@@ -10230,7 +10281,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletewebhook>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct DeleteWebhook {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub drop_pending_updates: Option<bool>,
@@ -10247,35 +10298,35 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getwebhookinfo>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetWebhookInfo {}
     impl Request for GetWebhookInfo {
         const NAME: &'static str = "getWebhookInfo";
         type Output = WebhookInfo;
     }
     /// <https://core.telegram.org/bots/api#getme>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMe {}
     impl Request for GetMe {
         const NAME: &'static str = "getMe";
         type Output = BotFullInfo;
     }
     /// <https://core.telegram.org/bots/api#logout>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct LogOut {}
     impl Request for LogOut {
         const NAME: &'static str = "logOut";
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#close>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct Close {}
     impl Request for Close {
         const NAME: &'static str = "close";
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#sendmessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -10431,7 +10482,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#forwardmessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ForwardMessage {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -10510,7 +10561,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#forwardmessages>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ForwardMessages {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -10562,7 +10613,7 @@ pub mod methods {
         type Output = Vec<MessageId>;
     }
     /// <https://core.telegram.org/bots/api#copymessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct CopyMessage {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -10697,7 +10748,7 @@ pub mod methods {
         type Output = MessageId;
     }
     /// <https://core.telegram.org/bots/api#copymessages>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct CopyMessages {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -10757,7 +10808,7 @@ pub mod methods {
         type Output = Vec<MessageId>;
     }
     /// <https://core.telegram.org/bots/api#sendphoto>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendPhoto {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -10929,7 +10980,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendlivephoto>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendLivePhoto {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -11103,7 +11154,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendaudio>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendAudio {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -11291,7 +11342,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#senddocument>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendDocument {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -11463,7 +11514,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendvideo>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendVideo {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -11691,7 +11742,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendanimation>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendAnimation {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -11895,7 +11946,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendvoice>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendVoice {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -12059,7 +12110,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendvideonote>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendVideoNote {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -12215,7 +12266,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendwidget>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendWidget {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -12369,7 +12420,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendsharedwidget>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendSharedWidget {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -12483,7 +12534,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendpaidmedia>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendPaidMedia {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -12618,7 +12669,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendmediagroup>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendMediaGroup {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -12706,7 +12757,7 @@ pub mod methods {
         type Output = Vec<Message>;
     }
     /// <https://core.telegram.org/bots/api#sendlocation>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendLocation {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -12872,7 +12923,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendvenue>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendVenue {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -13042,7 +13093,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendcontact>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendContact {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -13192,7 +13243,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendpoll>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendPoll {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -13460,7 +13511,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendchecklist>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendChecklist {
         pub business_connection_id: String,
         pub chat_id: ChatId,
@@ -13524,7 +13575,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#senddice>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendDice {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -13631,7 +13682,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendmessagedraft>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendMessageDraft {
         pub chat_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -13697,7 +13748,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#sendchataction>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendChatAction {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -13731,7 +13782,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setmessagereaction>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetMessageReaction {
         pub chat_id: ChatId,
         pub message_id: i64,
@@ -13765,7 +13816,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getuserprofilephotos>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserProfilePhotos {
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -13797,7 +13848,7 @@ pub mod methods {
         type Output = UserProfilePhotos;
     }
     /// <https://core.telegram.org/bots/api#getuserprofileaudios>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserProfileAudios {
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -13829,7 +13880,7 @@ pub mod methods {
         type Output = UserProfileAudios;
     }
     /// <https://core.telegram.org/bots/api#setuseremojistatus>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetUserEmojiStatus {
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -13861,7 +13912,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getfile>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetFile {
         pub file_id: String,
     }
@@ -13875,7 +13926,7 @@ pub mod methods {
         type Output = File;
     }
     /// <https://core.telegram.org/bots/api#banchatmember>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct BanChatMember {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -13909,7 +13960,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#unbanchatmember>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnbanChatMember {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -13935,7 +13986,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#restrictchatmember>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct RestrictChatMember {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -13971,7 +14022,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#promotechatmember>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct PromoteChatMember {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -14133,7 +14184,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setchatadministratorcustomtitle>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatAdministratorCustomTitle {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -14153,7 +14204,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setchatmembertag>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatMemberTag {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -14179,7 +14230,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#banchatsenderchat>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct BanChatSenderChat {
         pub chat_id: ChatId,
         pub sender_chat_id: i64,
@@ -14197,7 +14248,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#unbanchatsenderchat>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnbanChatSenderChat {
         pub chat_id: ChatId,
         pub sender_chat_id: i64,
@@ -14215,7 +14266,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setchatpermissions>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatPermissions {
         pub chat_id: ChatId,
         pub permissions: ChatPermissions,
@@ -14241,7 +14292,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#exportchatinvitelink>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ExportChatInviteLink {
         pub chat_id: ChatId,
     }
@@ -14255,7 +14306,7 @@ pub mod methods {
         type Output = String;
     }
     /// <https://core.telegram.org/bots/api#createchatinvitelink>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct CreateChatInviteLink {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -14314,7 +14365,7 @@ pub mod methods {
         type Output = ChatInviteLink;
     }
     /// <https://core.telegram.org/bots/api#editchatinvitelink>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditChatInviteLink {
         pub chat_id: ChatId,
         pub invite_link: String,
@@ -14375,7 +14426,7 @@ pub mod methods {
         type Output = ChatInviteLink;
     }
     /// <https://core.telegram.org/bots/api#createchatsubscriptioninvitelink>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct CreateChatSubscriptionInviteLink {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -14403,7 +14454,7 @@ pub mod methods {
         type Output = ChatInviteLink;
     }
     /// <https://core.telegram.org/bots/api#editchatsubscriptioninvitelink>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditChatSubscriptionInviteLink {
         pub chat_id: ChatId,
         pub invite_link: String,
@@ -14429,7 +14480,7 @@ pub mod methods {
         type Output = ChatInviteLink;
     }
     /// <https://core.telegram.org/bots/api#revokechatinvitelink>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct RevokeChatInviteLink {
         pub chat_id: ChatId,
         pub invite_link: String,
@@ -14447,7 +14498,7 @@ pub mod methods {
         type Output = ChatInviteLink;
     }
     /// <https://core.telegram.org/bots/api#approvechatjoinrequest>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ApproveChatJoinRequest {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -14462,7 +14513,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#declinechatjoinrequest>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeclineChatJoinRequest {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -14477,7 +14528,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#answerchatjoinrequestquery>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerChatJoinRequestQuery {
         pub chat_join_request_query_id: String,
         pub result: String,
@@ -14495,7 +14546,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#sendchatjoinrequestwebapp>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendChatJoinRequestWebApp {
         pub chat_join_request_query_id: String,
         pub web_app_url: String,
@@ -14513,7 +14564,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setchatphoto>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatPhoto {
         pub chat_id: ChatId,
         pub photo: InputFile,
@@ -14528,7 +14579,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletechatphoto>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteChatPhoto {
         pub chat_id: ChatId,
     }
@@ -14542,7 +14593,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setchattitle>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatTitle {
         pub chat_id: ChatId,
         pub title: String,
@@ -14557,7 +14608,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setchatdescription>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatDescription {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -14581,7 +14632,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#pinchatmessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct PinChatMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -14615,7 +14666,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#unpinchatmessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnpinChatMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -14647,7 +14698,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#unpinallchatmessages>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnpinAllChatMessages {
         pub chat_id: ChatId,
     }
@@ -14661,7 +14712,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#leavechat>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct LeaveChat {
         pub chat_id: ChatId,
     }
@@ -14675,7 +14726,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getchat>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChat {
         pub chat_id: ChatId,
     }
@@ -14689,7 +14740,7 @@ pub mod methods {
         type Output = ChatFullInfo;
     }
     /// <https://core.telegram.org/bots/api#getchatadministrators>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChatAdministrators {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -14713,7 +14764,7 @@ pub mod methods {
         type Output = Vec<ChatMember>;
     }
     /// <https://core.telegram.org/bots/api#getchatmembercount>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChatMemberCount {
         pub chat_id: ChatId,
     }
@@ -14727,7 +14778,7 @@ pub mod methods {
         type Output = i64;
     }
     /// <https://core.telegram.org/bots/api#getchatmember>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChatMember {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -14742,14 +14793,14 @@ pub mod methods {
         type Output = ChatMember;
     }
     /// <https://core.telegram.org/bots/api#getchatsharethemebackdrops>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetChatShareThemeBackdrops {}
     impl Request for GetChatShareThemeBackdrops {
         const NAME: &'static str = "getChatShareThemeBackdrops";
         type Output = ChatShareThemeBackdrops;
     }
     /// <https://core.telegram.org/bots/api#getuserpersonalchatmessages>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserPersonalChatMessages {
         pub user_id: i64,
         pub limit: i64,
@@ -14764,7 +14815,7 @@ pub mod methods {
         type Output = Vec<Message>;
     }
     /// <https://core.telegram.org/bots/api#setchatstickerset>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetChatStickerSet {
         pub chat_id: ChatId,
         pub sticker_set_name: String,
@@ -14782,7 +14833,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletechatstickerset>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteChatStickerSet {
         pub chat_id: ChatId,
     }
@@ -14796,14 +14847,14 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getforumtopiciconstickers>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetForumTopicIconStickers {}
     impl Request for GetForumTopicIconStickers {
         const NAME: &'static str = "getForumTopicIconStickers";
         type Output = Vec<Sticker>;
     }
     /// <https://core.telegram.org/bots/api#createforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct CreateForumTopic {
         pub chat_id: ChatId,
         pub name: String,
@@ -14837,7 +14888,7 @@ pub mod methods {
         type Output = ForumTopic;
     }
     /// <https://core.telegram.org/bots/api#editforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditForumTopic {
         pub chat_id: ChatId,
         pub message_thread_id: i64,
@@ -14871,7 +14922,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#closeforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct CloseForumTopic {
         pub chat_id: ChatId,
         pub message_thread_id: i64,
@@ -14889,7 +14940,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#reopenforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReopenForumTopic {
         pub chat_id: ChatId,
         pub message_thread_id: i64,
@@ -14907,7 +14958,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deleteforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteForumTopic {
         pub chat_id: ChatId,
         pub message_thread_id: i64,
@@ -14925,7 +14976,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#unpinallforumtopicmessages>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnpinAllForumTopicMessages {
         pub chat_id: ChatId,
         pub message_thread_id: i64,
@@ -14943,7 +14994,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#editgeneralforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditGeneralForumTopic {
         pub chat_id: ChatId,
         pub name: String,
@@ -14958,7 +15009,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#closegeneralforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct CloseGeneralForumTopic {
         pub chat_id: ChatId,
     }
@@ -14972,7 +15023,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#reopengeneralforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReopenGeneralForumTopic {
         pub chat_id: ChatId,
     }
@@ -14986,7 +15037,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#hidegeneralforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct HideGeneralForumTopic {
         pub chat_id: ChatId,
     }
@@ -15000,7 +15051,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#unhidegeneralforumtopic>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnhideGeneralForumTopic {
         pub chat_id: ChatId,
     }
@@ -15014,7 +15065,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#unpinallgeneralforumtopicmessages>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct UnpinAllGeneralForumTopicMessages {
         pub chat_id: ChatId,
     }
@@ -15028,7 +15079,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#answercallbackquery>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerCallbackQuery {
         pub callback_query_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -15076,7 +15127,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#answerwidgetquery>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerWidgetQuery {
         pub widget_query_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -15100,7 +15151,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#answerguestquery>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerGuestQuery {
         pub guest_query_id: String,
         pub result: InlineQueryResult,
@@ -15118,7 +15169,7 @@ pub mod methods {
         type Output = SentGuestMessage;
     }
     /// <https://core.telegram.org/bots/api#getuserchatboosts>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserChatBoosts {
         pub chat_id: ChatId,
         pub user_id: i64,
@@ -15133,7 +15184,7 @@ pub mod methods {
         type Output = UserChatBoosts;
     }
     /// <https://core.telegram.org/bots/api#getbusinessconnection>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetBusinessConnection {
         pub business_connection_id: String,
     }
@@ -15149,7 +15200,7 @@ pub mod methods {
         type Output = BusinessConnection;
     }
     /// <https://core.telegram.org/bots/api#getmanagedbottoken>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetManagedBotToken {
         pub user_id: i64,
     }
@@ -15163,7 +15214,7 @@ pub mod methods {
         type Output = String;
     }
     /// <https://core.telegram.org/bots/api#replacemanagedbottoken>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReplaceManagedBotToken {
         pub user_id: i64,
     }
@@ -15177,7 +15228,7 @@ pub mod methods {
         type Output = String;
     }
     /// <https://core.telegram.org/bots/api#getmanagedbotaccesssettings>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetManagedBotAccessSettings {
         pub user_id: i64,
     }
@@ -15191,7 +15242,7 @@ pub mod methods {
         type Output = BotAccessSettings;
     }
     /// <https://core.telegram.org/bots/api#setmanagedbotaccesssettings>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetManagedBotAccessSettings {
         pub user_id: i64,
         pub is_access_restricted: bool,
@@ -15217,7 +15268,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setmysettings>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMySettings {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub supports_inline_queries: Option<bool>,
@@ -15332,7 +15383,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setmycommands>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetMyCommands {
         pub commands: Vec<BotCommand>,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -15364,7 +15415,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletemycommands>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct DeleteMyCommands {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub scope: Option<BotCommandScope>,
@@ -15388,7 +15439,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getmycommands>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyCommands {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub scope: Option<BotCommandScope>,
@@ -15412,7 +15463,7 @@ pub mod methods {
         type Output = Vec<BotCommand>;
     }
     /// <https://core.telegram.org/bots/api#setmyname>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMyName {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub name: Option<String>,
@@ -15436,7 +15487,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getmyname>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyName {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub language_code: Option<String>,
@@ -15453,7 +15504,7 @@ pub mod methods {
         type Output = BotName;
     }
     /// <https://core.telegram.org/bots/api#setmydescription>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMyDescription {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub description: Option<String>,
@@ -15477,7 +15528,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getmydescription>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyDescription {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub language_code: Option<String>,
@@ -15494,7 +15545,7 @@ pub mod methods {
         type Output = BotDescription;
     }
     /// <https://core.telegram.org/bots/api#setmyshortdescription>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMyShortDescription {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub short_description: Option<String>,
@@ -15518,7 +15569,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getmyshortdescription>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyShortDescription {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub language_code: Option<String>,
@@ -15535,7 +15586,7 @@ pub mod methods {
         type Output = BotShortDescription;
     }
     /// <https://core.telegram.org/bots/api#setmyprofilephoto>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetMyProfilePhoto {
         pub photo: InputProfilePhoto,
     }
@@ -15549,14 +15600,14 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#removemyprofilephoto>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct RemoveMyProfilePhoto {}
     impl Request for RemoveMyProfilePhoto {
         const NAME: &'static str = "removeMyProfilePhoto";
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setchatmenubutton>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetChatMenuButton {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub chat_id: Option<i64>,
@@ -15580,7 +15631,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getchatmenubutton>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetChatMenuButton {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub chat_id: Option<i64>,
@@ -15597,7 +15648,7 @@ pub mod methods {
         type Output = MenuButton;
     }
     /// <https://core.telegram.org/bots/api#setmydefaultadministratorrights>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct SetMyDefaultAdministratorRights {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub rights: Option<ChatAdministratorRights>,
@@ -15621,7 +15672,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getmydefaultadministratorrights>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyDefaultAdministratorRights {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub for_channels: Option<bool>,
@@ -15638,14 +15689,14 @@ pub mod methods {
         type Output = ChatAdministratorRights;
     }
     /// <https://core.telegram.org/bots/api#getavailablegifts>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetAvailableGifts {}
     impl Request for GetAvailableGifts {
         const NAME: &'static str = "getAvailableGifts";
         type Output = Gifts;
     }
     /// <https://core.telegram.org/bots/api#sendgift>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendGift {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub user_id: Option<i64>,
@@ -15715,7 +15766,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#giftpremiumsubscription>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GiftPremiumSubscription {
         pub user_id: i64,
         pub month_count: i64,
@@ -15759,7 +15810,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#verifyuser>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct VerifyUser {
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -15799,7 +15850,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#verifychat>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct VerifyChat {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -15839,7 +15890,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#removeuserverification>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct RemoveUserVerification {
         pub user_id: i64,
     }
@@ -15853,7 +15904,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#removechatverification>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct RemoveChatVerification {
         pub chat_id: ChatId,
     }
@@ -15867,7 +15918,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#readbusinessmessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReadBusinessMessage {
         pub business_connection_id: String,
         pub chat_id: i64,
@@ -15887,7 +15938,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletebusinessmessages>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteBusinessMessages {
         pub business_connection_id: String,
         pub message_ids: Vec<i64>,
@@ -15905,7 +15956,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setbusinessaccountname>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountName {
         pub business_connection_id: String,
         pub first_name: String,
@@ -15931,7 +15982,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setbusinessaccountusername>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountUsername {
         pub business_connection_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -15955,7 +16006,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setbusinessaccountbio>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountBio {
         pub business_connection_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -15979,7 +16030,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setbusinessaccountprofilephoto>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountProfilePhoto {
         pub business_connection_id: String,
         pub photo: InputProfilePhoto,
@@ -16005,7 +16056,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#removebusinessaccountprofilephoto>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct RemoveBusinessAccountProfilePhoto {
         pub business_connection_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -16029,7 +16080,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setbusinessaccountgiftsettings>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetBusinessAccountGiftSettings {
         pub business_connection_id: String,
         pub show_gift_button: bool,
@@ -16053,7 +16104,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getbusinessaccountstarbalance>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetBusinessAccountStarBalance {
         pub business_connection_id: String,
     }
@@ -16069,7 +16120,7 @@ pub mod methods {
         type Output = StarAmount;
     }
     /// <https://core.telegram.org/bots/api#transferbusinessaccountstars>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct TransferBusinessAccountStars {
         pub business_connection_id: String,
         pub star_count: i64,
@@ -16087,7 +16138,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getbusinessaccountgifts>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetBusinessAccountGifts {
         pub business_connection_id: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -16183,7 +16234,7 @@ pub mod methods {
         type Output = OwnedGifts;
     }
     /// <https://core.telegram.org/bots/api#getusergifts>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUserGifts {
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -16263,7 +16314,7 @@ pub mod methods {
         type Output = OwnedGifts;
     }
     /// <https://core.telegram.org/bots/api#getchatgifts>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetChatGifts {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -16359,7 +16410,7 @@ pub mod methods {
         type Output = OwnedGifts;
     }
     /// <https://core.telegram.org/bots/api#getuniquegift>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetUniqueGift {
         pub name: String,
     }
@@ -16373,7 +16424,7 @@ pub mod methods {
         type Output = UniqueGift;
     }
     /// <https://core.telegram.org/bots/api#convertgifttostars>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ConvertGiftToStars {
         pub business_connection_id: String,
         pub owned_gift_id: String,
@@ -16391,7 +16442,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#upgradegift>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct UpgradeGift {
         pub business_connection_id: String,
         pub owned_gift_id: String,
@@ -16425,7 +16476,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#transfergift>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct TransferGift {
         pub business_connection_id: String,
         pub owned_gift_id: String,
@@ -16457,7 +16508,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletebusinessaccountgift>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteBusinessAccountGift {
         pub business_connection_id: String,
         pub owned_gift_id: String,
@@ -16475,7 +16526,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#poststory>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct PostStory {
         pub business_connection_id: String,
         pub content: InputStoryContent,
@@ -16547,7 +16598,7 @@ pub mod methods {
         type Output = Story;
     }
     /// <https://core.telegram.org/bots/api#repoststory>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct RepostStory {
         pub business_connection_id: String,
         pub from_chat_id: i64,
@@ -16590,7 +16641,7 @@ pub mod methods {
         type Output = Story;
     }
     /// <https://core.telegram.org/bots/api#editstory>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditStory {
         pub business_connection_id: String,
         pub story_id: i64,
@@ -16646,7 +16697,7 @@ pub mod methods {
         type Output = Story;
     }
     /// <https://core.telegram.org/bots/api#deletestory>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteStory {
         pub business_connection_id: String,
         pub story_id: i64,
@@ -16664,7 +16715,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#answerwebappquery>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerWebAppQuery {
         pub web_app_query_id: String,
         pub result: InlineQueryResult,
@@ -16682,7 +16733,7 @@ pub mod methods {
         type Output = SentWebAppMessage;
     }
     /// <https://core.telegram.org/bots/api#savepreparedinlinemessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SavePreparedInlineMessage {
         pub user_id: i64,
         pub result: InlineQueryResult,
@@ -16732,7 +16783,7 @@ pub mod methods {
         type Output = PreparedInlineMessage;
     }
     /// <https://core.telegram.org/bots/api#savepreparedkeyboardbutton>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SavePreparedKeyboardButton {
         pub user_id: i64,
         pub button: KeyboardButton,
@@ -16747,7 +16798,7 @@ pub mod methods {
         type Output = PreparedKeyboardButton;
     }
     /// <https://core.telegram.org/bots/api#editmessagetext>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct EditMessageText {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -16837,7 +16888,7 @@ pub mod methods {
         type Output = MessageOrTrue;
     }
     /// <https://core.telegram.org/bots/api#editmessagecaption>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct EditMessageCaption {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -16920,7 +16971,7 @@ pub mod methods {
         type Output = MessageOrTrue;
     }
     /// <https://core.telegram.org/bots/api#editmessagemedia>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditMessageMedia {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -16986,7 +17037,7 @@ pub mod methods {
         type Output = MessageOrTrue;
     }
     /// <https://core.telegram.org/bots/api#editmessagelivelocation>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditMessageLiveLocation {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -17086,7 +17137,7 @@ pub mod methods {
         type Output = MessageOrTrue;
     }
     /// <https://core.telegram.org/bots/api#stopmessagelivelocation>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct StopMessageLiveLocation {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -17141,7 +17192,7 @@ pub mod methods {
         type Output = MessageOrTrue;
     }
     /// <https://core.telegram.org/bots/api#editmessagechecklist>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditMessageChecklist {
         pub business_connection_id: String,
         pub chat_id: ChatId,
@@ -17176,7 +17227,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#editmessagewidgetdata>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct EditMessageWidgetData {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub chat_id: Option<ChatId>,
@@ -17231,7 +17282,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#editsharedwidgetdata>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditSharedWidgetData {
         pub widget_id: String,
         pub public_data: String,
@@ -17257,7 +17308,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#editmessagereplymarkup>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct EditMessageReplyMarkup {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -17312,7 +17363,7 @@ pub mod methods {
         type Output = MessageOrTrue;
     }
     /// <https://core.telegram.org/bots/api#stoppoll>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct StopPoll {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -17346,7 +17397,7 @@ pub mod methods {
         type Output = Poll;
     }
     /// <https://core.telegram.org/bots/api#editephemeralmessagetext>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditEphemeralMessageText {
         pub chat_id: ChatId,
         pub receiver_user_id: i64,
@@ -17414,7 +17465,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#editephemeralmessagemedia>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditEphemeralMessageMedia {
         pub chat_id: ChatId,
         pub receiver_user_id: i64,
@@ -17449,7 +17500,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#editephemeralmessagecaption>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditEphemeralMessageCaption {
         pub chat_id: ChatId,
         pub receiver_user_id: i64,
@@ -17509,7 +17560,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#editephemeralmessagereplymarkup>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditEphemeralMessageReplyMarkup {
         pub chat_id: ChatId,
         pub receiver_user_id: i64,
@@ -17537,7 +17588,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#approvesuggestedpost>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ApproveSuggestedPost {
         pub chat_id: i64,
         pub message_id: i64,
@@ -17563,7 +17614,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#declinesuggestedpost>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeclineSuggestedPost {
         pub chat_id: i64,
         pub message_id: i64,
@@ -17589,7 +17640,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletemessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteMessage {
         pub chat_id: ChatId,
         pub message_id: i64,
@@ -17607,7 +17658,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletemessages>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteMessages {
         pub chat_id: ChatId,
         pub message_ids: Vec<i64>,
@@ -17625,7 +17676,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deleteephemeralmessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteEphemeralMessage {
         pub chat_id: ChatId,
         pub receiver_user_id: i64,
@@ -17645,7 +17696,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletemessagereaction>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteMessageReaction {
         pub chat_id: ChatId,
         pub message_id: i64,
@@ -17679,7 +17730,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deleteallmessagereactions>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteAllMessageReactions {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -17711,7 +17762,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#sendsticker>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendSticker {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -17851,7 +17902,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#getstickerset>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetStickerSet {
         pub name: String,
     }
@@ -17865,7 +17916,7 @@ pub mod methods {
         type Output = StickerSet;
     }
     /// <https://core.telegram.org/bots/api#getcustomemojistickers>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetCustomEmojiStickers {
         pub custom_emoji_ids: Vec<String>,
     }
@@ -17879,7 +17930,7 @@ pub mod methods {
         type Output = Vec<Sticker>;
     }
     /// <https://core.telegram.org/bots/api#uploadstickerfile>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct UploadStickerFile {
         pub user_id: i64,
         pub sticker: InputFile,
@@ -17899,7 +17950,7 @@ pub mod methods {
         type Output = File;
     }
     /// <https://core.telegram.org/bots/api#createnewstickerset>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct CreateNewStickerSet {
         pub user_id: i64,
         pub name: String,
@@ -17937,7 +17988,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#addstickertoset>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct AddStickerToSet {
         pub user_id: i64,
         pub name: String,
@@ -17957,7 +18008,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setstickerpositioninset>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerPositionInSet {
         pub sticker: String,
         pub position: i64,
@@ -17972,7 +18023,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletestickerfromset>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteStickerFromSet {
         pub sticker: String,
     }
@@ -17986,7 +18037,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#replacestickerinset>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct ReplaceStickerInSet {
         pub user_id: i64,
         pub name: String,
@@ -18008,7 +18059,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setstickeremojilist>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerEmojiList {
         pub sticker: String,
         pub emoji_list: Vec<String>,
@@ -18026,7 +18077,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setstickerkeywords>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerKeywords {
         pub sticker: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -18050,7 +18101,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setstickermaskposition>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerMaskPosition {
         pub sticker: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -18074,7 +18125,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setstickersettitle>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerSetTitle {
         pub name: String,
         pub title: String,
@@ -18089,7 +18140,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setstickersetthumbnail>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetStickerSetThumbnail {
         pub name: String,
         pub user_id: i64,
@@ -18117,7 +18168,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setcustomemojistickersetthumbnail>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetCustomEmojiStickerSetThumbnail {
         pub name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -18141,7 +18192,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#deletestickerset>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct DeleteStickerSet {
         pub name: String,
     }
@@ -18155,7 +18206,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#answerinlinequery>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerInlineQuery {
         pub inline_query_id: String,
         pub results: Vec<InlineQueryResult>,
@@ -18205,7 +18256,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#sendinvoice>
-    #[derive(serde::Serialize)]
+    #[derive(Clone, serde::Serialize)]
     pub struct SendInvoice {
         pub chat_id: ChatId,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -18263,6 +18314,46 @@ pub mod methods {
         pub reply_parameters: Option<ReplyParameters>,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub reply_markup: Option<InlineKeyboardMarkup>,
+    }
+    impl std::fmt::Debug for SendInvoice {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.debug_struct("SendInvoice")
+                .field("chat_id", &self.chat_id)
+                .field("message_thread_id", &self.message_thread_id)
+                .field("direct_messages_topic_id", &self.direct_messages_topic_id)
+                .field("title", &self.title)
+                .field("description", &self.description)
+                .field("payload", &self.payload)
+                .field("provider_token", &"[redacted]")
+                .field("currency", &self.currency)
+                .field("prices", &self.prices)
+                .field("max_tip_amount", &self.max_tip_amount)
+                .field("suggested_tip_amounts", &self.suggested_tip_amounts)
+                .field("start_parameter", &self.start_parameter)
+                .field("provider_data", &self.provider_data)
+                .field("photo_url", &self.photo_url)
+                .field("photo_size", &self.photo_size)
+                .field("photo_width", &self.photo_width)
+                .field("photo_height", &self.photo_height)
+                .field("need_name", &self.need_name)
+                .field("need_phone_number", &self.need_phone_number)
+                .field("need_email", &self.need_email)
+                .field("need_shipping_address", &self.need_shipping_address)
+                .field(
+                    "send_phone_number_to_provider",
+                    &self.send_phone_number_to_provider,
+                )
+                .field("send_email_to_provider", &self.send_email_to_provider)
+                .field("is_flexible", &self.is_flexible)
+                .field("disable_notification", &self.disable_notification)
+                .field("protect_content", &self.protect_content)
+                .field("allow_paid_broadcast", &self.allow_paid_broadcast)
+                .field("message_effect_id", &self.message_effect_id)
+                .field("suggested_post_parameters", &self.suggested_post_parameters)
+                .field("reply_parameters", &self.reply_parameters)
+                .field("reply_markup", &self.reply_markup)
+                .finish()
+        }
     }
     impl SendInvoice {
         pub fn new(
@@ -18441,7 +18532,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#createinvoicelink>
-    #[derive(serde::Serialize)]
+    #[derive(Clone, serde::Serialize)]
     pub struct CreateInvoiceLink {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -18482,6 +18573,37 @@ pub mod methods {
         pub send_email_to_provider: Option<bool>,
         #[serde(skip_serializing_if = "Option::is_none")]
         pub is_flexible: Option<bool>,
+    }
+    impl std::fmt::Debug for CreateInvoiceLink {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.debug_struct("CreateInvoiceLink")
+                .field("business_connection_id", &self.business_connection_id)
+                .field("title", &self.title)
+                .field("description", &self.description)
+                .field("payload", &self.payload)
+                .field("provider_token", &"[redacted]")
+                .field("currency", &self.currency)
+                .field("prices", &self.prices)
+                .field("subscription_period", &self.subscription_period)
+                .field("max_tip_amount", &self.max_tip_amount)
+                .field("suggested_tip_amounts", &self.suggested_tip_amounts)
+                .field("provider_data", &self.provider_data)
+                .field("photo_url", &self.photo_url)
+                .field("photo_size", &self.photo_size)
+                .field("photo_width", &self.photo_width)
+                .field("photo_height", &self.photo_height)
+                .field("need_name", &self.need_name)
+                .field("need_phone_number", &self.need_phone_number)
+                .field("need_email", &self.need_email)
+                .field("need_shipping_address", &self.need_shipping_address)
+                .field(
+                    "send_phone_number_to_provider",
+                    &self.send_phone_number_to_provider,
+                )
+                .field("send_email_to_provider", &self.send_email_to_provider)
+                .field("is_flexible", &self.is_flexible)
+                .finish()
+        }
     }
     impl CreateInvoiceLink {
         pub fn new(
@@ -18607,7 +18729,7 @@ pub mod methods {
         type Output = String;
     }
     /// <https://core.telegram.org/bots/api#answershippingquery>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerShippingQuery {
         pub shipping_query_id: String,
         pub ok: bool,
@@ -18641,7 +18763,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#answerprecheckoutquery>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct AnswerPreCheckoutQuery {
         pub pre_checkout_query_id: String,
         pub ok: bool,
@@ -18667,14 +18789,14 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#getmystarbalance>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetMyStarBalance {}
     impl Request for GetMyStarBalance {
         const NAME: &'static str = "getMyStarBalance";
         type Output = StarAmount;
     }
     /// <https://core.telegram.org/bots/api#getstartransactions>
-    #[derive(serde::Serialize, Default)]
+    #[derive(Debug, Clone, serde::Serialize, Default)]
     pub struct GetStarTransactions {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub offset: Option<i64>,
@@ -18698,7 +18820,7 @@ pub mod methods {
         type Output = StarTransactions;
     }
     /// <https://core.telegram.org/bots/api#refundstarpayment>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct RefundStarPayment {
         pub user_id: i64,
         pub telegram_payment_charge_id: String,
@@ -18716,7 +18838,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#edituserstarsubscription>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct EditUserStarSubscription {
         pub user_id: i64,
         pub telegram_payment_charge_id: String,
@@ -18736,7 +18858,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#setpassportdataerrors>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetPassportDataErrors {
         pub user_id: i64,
         pub errors: Vec<PassportElementError>,
@@ -18751,7 +18873,7 @@ pub mod methods {
         type Output = bool;
     }
     /// <https://core.telegram.org/bots/api#sendgame>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendGame {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -18833,7 +18955,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#setgamescore>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SetGameScore {
         pub user_id: i64,
         pub score: i64,
@@ -18901,7 +19023,7 @@ pub mod methods {
         type Output = MessageOrTrue;
     }
     /// <https://core.telegram.org/bots/api#getgamehighscores>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct GetGameHighScores {
         pub user_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
@@ -18951,7 +19073,7 @@ pub mod methods {
         type Output = Vec<GameHighScore>;
     }
     /// <https://core.telegram.org/bots/api#sendrichmessage>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendRichMessage {
         #[serde(skip_serializing_if = "Option::is_none")]
         pub business_connection_id: Option<String>,
@@ -19083,7 +19205,7 @@ pub mod methods {
         type Output = Message;
     }
     /// <https://core.telegram.org/bots/api#sendrichmessagedraft>
-    #[derive(serde::Serialize)]
+    #[derive(Debug, Clone, serde::Serialize)]
     pub struct SendRichMessageDraft {
         pub chat_id: i64,
         #[serde(skip_serializing_if = "Option::is_none")]

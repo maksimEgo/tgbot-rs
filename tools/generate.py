@@ -7,6 +7,8 @@ api = json.loads((ROOT / 'schema/api.json').read_text())
 types = api['types']
 primitives = {'Integer': 'i64', 'Float': 'f64', 'Boolean': 'bool', 'True': 'bool',
               'Integer or String': 'ChatId', 'String': 'String', 'InputFile or String': 'InputFile'}
+# Credentials that must never reach logs through Debug.
+SECRETS = {'secret_token', 'provider_token', 'secret'}
 # The HTTP reference describes results in prose. Keep the mapping under review.
 returns = {
     'Vec<Update>': 'getUpdates', 'WebhookInfo': 'getWebhookInfo', 'BotFullInfo': 'getMe',
@@ -73,7 +75,7 @@ def union(name, variants):
         yield 'pub use crate::MaybeInaccessibleMessage;'
         return
     if name == 'RichText':
-        yield '''#[derive(serde::Serialize,serde::Deserialize)]
+        yield '''#[derive(Debug,Clone,serde::Serialize,serde::Deserialize)]
             #[serde(untagged)]
             pub enum RichText {Plain(String), Array(Vec<RichText>), Formatted(RichTextFormat)}'''
         name = 'RichTextFormat'
@@ -81,10 +83,10 @@ def union(name, variants):
     if not tagged:
         # Venue is a strict superset of location.
         variants = sorted(variants, key=lambda v: 'Location' in v)
-        yield '#[derive(serde::Serialize,serde::Deserialize)] #[serde(untagged)]'
+        yield '#[derive(Debug,Clone,serde::Serialize,serde::Deserialize)] #[serde(untagged)]'
     else:
         key = types[variants[0]]['tag'][0]
-        yield f'#[derive(serde::Deserialize)] #[serde(tag="{key}")]'
+        yield f'#[derive(Debug,Clone,serde::Deserialize)] #[serde(tag="{key}")]'
     yield f'pub enum {name} {{'
     for v in variants:
         if 'tag' in types[v] and name != 'InlineQueryResult':
@@ -118,11 +120,12 @@ def model(name, spec, method):
         key, tag = spec['tag']
         fields.pop(key)
         if inline:
-            yield '#[derive(Default,serde::Serialize,serde::Deserialize)]'
+            yield '#[derive(Debug,Clone,Default,serde::Serialize,serde::Deserialize)]'
             yield f'pub enum {name}Tag {{ #[default] #[serde(rename="{tag}")] Kind }}'
-    derives = ['serde::Serialize']
-    if name == 'GetUpdates':
-        derives.append('Clone')
+    derives = ['Clone', 'serde::Serialize']
+    redacted = SECRETS & fields.keys()
+    if not redacted:
+        derives.insert(0, 'Debug')
     if not method:
         derives.append('serde::Deserialize')
     if all(t.endswith('?') for t in fields.values()):
@@ -148,6 +151,16 @@ def model(name, spec, method):
             rust = f'Option<Box<{target}>>'
         yield f'pub {field}: {rust},'
     yield '}'
+    if redacted:
+        yield f"impl std::fmt::Debug for {name} {{fn fmt(&self,f:&mut std::fmt::Formatter<'_>)->std::fmt::Result{{"
+        yield f'f.debug_struct("{name}")'
+        for field in fields:
+            if field in redacted:
+                yield f'.field("{field}",&"[redacted]")'
+            else:
+                ident = 'r#type' if field == 'type' else field
+                yield f'.field("{field}",&self.{ident})'
+        yield '.finish()}}'
 
 
 def builder(name, spec):
