@@ -132,15 +132,20 @@ impl Bot {
             None => None,
         };
         let transfer = self.finish(builder, || progress.notify_one());
-        tokio::pin!(transfer);
-        let (status, bytes) = loop {
-            tokio::select! {
-                result = &mut transfer => break result?,
-                result = timeout(self.pool.file_idle, progress.notified()) => {
-                    result.map_err(std::io::Error::from)?;
+        let transfer = async {
+            tokio::pin!(transfer);
+            loop {
+                tokio::select! {
+                    result = &mut transfer => break result,
+                    result = timeout(self.pool.file_idle, progress.notified()) => {
+                        if let Err(elapsed) = result {
+                            break Err(std::io::Error::from(elapsed).into());
+                        }
+                    }
                 }
             }
         };
+        let (status, bytes) = self.pool.stats.measure(self.id, R::NAME, transfer).await?;
         let result = crate::decode(status, &bytes);
         #[cfg(feature = "limits")]
         if let Some(limiter) = &self.limiter {

@@ -78,6 +78,9 @@ pub struct Status {
     pub duplicates: u64,
     /// Updates that did not match the typed model. See Router::on_decode_error.
     pub undecodable: u64,
+    /// Age of the latest dated event when its handler was scheduled. Callbacks have no
+    /// date. Resolution is one second and depends on the local clock.
+    pub lag: Option<Duration>,
     pub retries: u64,
     pub restarts: u64,
 }
@@ -205,6 +208,7 @@ impl MultiBotManager {
             committed: 0,
             duplicates: 0,
             undecodable: 0,
+            lag: None,
             retries: 0,
             restarts: 0,
         });

@@ -11,6 +11,8 @@ use crate::{
     RawUpdate,
     incoming::{DecodeHook, Incoming},
 };
+#[cfg(feature = "multibot")]
+pub(crate) use context::sent_at;
 pub use context::{Command, Context};
 use std::{collections::HashMap, pin::Pin, sync::Arc};
 use tokio::sync::Semaphore;
@@ -309,12 +311,22 @@ impl Router {
             return Ok(());
         }
         let id = ctx.update.update_id;
+        #[cfg(feature = "tracing")]
+        let started = std::time::Instant::now();
         let result = Next {
             routes: self.routes.clone(),
             index: 0,
         }
         .run(ctx)
         .await;
+        event!(
+            debug,
+            bot_id = self.bot.id,
+            update_id = id,
+            ok = result.is_ok(),
+            elapsed = ?started.elapsed(),
+            "update handled"
+        );
         match (result, &self.routes.on_error) {
             (Err(error), Some(handler)) => handler(id, error).await,
             (result, _) => result,

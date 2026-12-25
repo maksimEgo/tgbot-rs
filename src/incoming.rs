@@ -56,7 +56,10 @@ mod typed {
         pub async fn handle(&self, raw: RawUpdate, error: Error) -> Result<(), Error> {
             match &self.0 {
                 Some(hook) => hook(raw, error).await,
-                None => Ok(()),
+                None => {
+                    event!(warn, update_id = raw.update_id, %error, "undecodable update skipped");
+                    Ok(())
+                }
             }
         }
     }

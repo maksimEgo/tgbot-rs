@@ -1,7 +1,11 @@
 use super::{Failure, OffsetStore, State, Status};
 use crate::{Bot, Error, incoming::Incoming, methods::GetUpdates, polling::Poller, router::Router};
 use futures_util::FutureExt;
-use std::{panic::AssertUnwindSafe, sync::Arc, time::Duration};
+use std::{
+    panic::AssertUnwindSafe,
+    sync::Arc,
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
 use tokio::{
     runtime::Handle,
     sync::{Semaphore, oneshot, watch},
@@ -37,8 +41,17 @@ impl Delivery {
             status.send_modify(|s| s.duplicates += 1);
             return Ok(());
         }
-        if matches!(u, Incoming::Raw(..)) {
-            status.send_modify(|s| s.undecodable += 1);
+        match &u {
+            Incoming::Raw(..) => status.send_modify(|s| s.undecodable += 1),
+            Incoming::Typed(update) => {
+                if let Some(sent) = crate::router::sent_at(update) {
+                    let now = SystemTime::now()
+                        .duration_since(UNIX_EPOCH)
+                        .unwrap_or_default();
+                    let lag = now.saturating_sub(Duration::from_secs(sent.max(0) as u64));
+                    status.send_modify(|s| s.lag = Some(lag));
+                }
+            }
         }
         self.router.accept(u).await?;
         let mut done = self.done.lock().unwrap();
@@ -115,6 +128,7 @@ impl Worker {
                 Ok(Err(failure)) => State::Failed(failure),
                 Err(_) => State::Failed(Failure::Panic),
             };
+            event!(info, bot_id = status.borrow().id, ?state, "worker finished");
             status.send_modify(|s| s.state = state);
         }));
         Ok(())
@@ -250,6 +264,7 @@ async fn run(
                 let jitter = Duration::from_millis((id as u64).wrapping_mul(7919) % 501);
                 let delay =
                     crate::polling::retry_delay(&err, &mut backoff, jitter).ok_or(reason)?;
+                event!(warn, bot_id = id, ?reason, ?delay, "polling backoff");
                 status.send_modify(|s| {
                     s.state = State::Backoff { reason, delay };
                     s.retries += 1;

@@ -2,6 +2,13 @@
 #![cfg_attr(all(feature = "files", doctest), doc = include_str!("../README.ru.md"))]
 #![cfg_attr(not(feature = "files"), doc = "Async Telegram Bot API client.")]
 #![forbid(unsafe_code)]
+// Expands to nothing without the tracing feature. Never pass tokens, URLs or user content.
+macro_rules! event {
+    ($level:ident, $($fields:tt)*) => {
+        #[cfg(feature = "tracing")]
+        tracing::$level!(target: "tgbot_rs", $($fields)*);
+    };
+}
 #[cfg(feature = "hyper")]
 mod direct;
 use bytes::Bytes;
@@ -85,7 +92,9 @@ fn valid_secret(s: &str) -> bool {
 
 pub mod borrowed;
 mod incoming;
+mod stats;
 pub use incoming::RawUpdate;
+pub use stats::Stats;
 #[cfg(feature = "multibot")]
 pub mod multibot;
 #[cfg(feature = "router")]
@@ -153,6 +162,7 @@ pub struct Client {
 #[derive(Clone)]
 struct Pool {
     http: reqwest::Client,
+    stats: Arc<stats::Counters>,
     max_response: usize,
     #[cfg(feature = "hyper")]
     connect: Duration,
@@ -210,6 +220,7 @@ impl Client {
             endpoint,
             pool: Arc::new(Pool {
                 http,
+                stats: Arc::default(),
                 max_response,
                 #[cfg(feature = "hyper")]
                 connect,
@@ -261,6 +272,11 @@ impl Client {
         Ok(self)
     }
 
+    /// Counters for all requests made through this client.
+    pub fn stats(&self) -> Stats {
+        self.pool.stats.snapshot()
+    }
+
     pub fn bot(&self, token: &str) -> Result<Bot, Error> {
         let (id, secret) = token.split_once(':').ok_or(Error::Token)?;
         if id.is_empty()
@@ -273,6 +289,7 @@ impl Client {
             return Err(Error::Token);
         }
         Ok(Bot {
+            id: id.parse().map_err(|_| Error::Token)?,
             pool: self.pool.clone(),
             base: format!(
                 "{}/bot{token}/",
@@ -287,6 +304,7 @@ impl Client {
 
 #[derive(Clone)]
 pub struct Bot {
+    id: i64,
     pool: Arc<Pool>,
     base: Arc<str>,
     #[cfg(feature = "limits")]
@@ -336,6 +354,7 @@ fn check_name(name: &str) -> Result<(), Error> {
 /// Every execute call performs a new request. No response is cached.
 pub struct BoundRequest<'a, T> {
     bot: &'a Bot,
+    name: &'static str,
     body: Bytes,
     chat: Option<ChatId>,
     destination: Destination,
@@ -351,26 +370,34 @@ enum Destination {
 impl<T: DeserializeOwned> BoundRequest<'_, T> {
     pub async fn execute(&self) -> Result<T, Error> {
         self.bot
-            .limited(self.chat.as_ref(), || async {
-                match &self.destination {
-                    Destination::Standard(url) => {
-                        self.bot
-                            .standard(url.clone(), self.body.clone(), None)
-                            .await
+            .limited(self.chat.as_ref(), || {
+                let send = async {
+                    match &self.destination {
+                        Destination::Standard(url) => {
+                            self.bot
+                                .standard(url.clone(), self.body.clone(), None)
+                                .await
+                        }
+                        #[cfg(feature = "hyper")]
+                        Destination::Hyper(uri) => {
+                            self.bot
+                                .send_direct(uri.clone(), self.body.clone(), None)
+                                .await
+                        }
                     }
-                    #[cfg(feature = "hyper")]
-                    Destination::Hyper(uri) => {
-                        self.bot
-                            .send_direct(uri.clone(), self.body.clone(), None)
-                            .await
-                    }
-                }
+                };
+                self.bot.pool.stats.measure(self.bot.id, self.name, send)
             })
             .await
     }
 }
 
 impl Bot {
+    /// Numeric token prefix, equal to the bot's user ID.
+    pub fn id(&self) -> i64 {
+        self.id
+    }
+
     /// Validate and serialize once, then cache this bot's parsed method URL.
     pub fn bind<R: Request>(&self, request: &R) -> Result<BoundRequest<'_, R::Output>, Error> {
         let prepared = Prepared::new(request)?;
@@ -390,6 +417,7 @@ impl Bot {
         let destination = standard()?;
         Ok(BoundRequest {
             bot: self,
+            name: prepared.name,
             body: prepared.body,
             chat: prepared.chat,
             destination,
@@ -492,13 +520,16 @@ impl Bot {
         body: Bytes,
         timeout: Option<Duration>,
     ) -> Result<(reqwest::StatusCode, Bytes), Error> {
-        let url = self.url(name);
-        #[cfg(feature = "hyper")]
-        if self.pool.direct.is_some() {
-            let uri = http::Uri::try_from(url).map_err(|_| Error::Endpoint)?;
-            return self.send_direct(uri, body, timeout).await;
-        }
-        self.standard(url, body, timeout).await
+        let send = async {
+            let url = self.url(name);
+            #[cfg(feature = "hyper")]
+            if self.pool.direct.is_some() {
+                let uri = http::Uri::try_from(url).map_err(|_| Error::Endpoint)?;
+                return self.send_direct(uri, body, timeout).await;
+            }
+            self.standard(url, body, timeout).await
+        };
+        self.pool.stats.measure(self.id, name, send).await
     }
 
     #[cfg(feature = "hyper")]

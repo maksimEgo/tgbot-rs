@@ -97,6 +97,18 @@ pub(super) fn user(u: &Update) -> Option<&User> {
     u.subscription.as_ref().map(|s| &s.user)
 }
 
+/// When Telegram recorded the event. Edits use the edit time.
+#[cfg(feature = "multibot")]
+pub(crate) fn sent_at(u: &Update) -> Option<i64> {
+    if let Some(m) = message(u) {
+        return Some(m.edit_date.unwrap_or(m.date));
+    }
+    None.or(u.chat_join_request.as_ref().map(|v| v.date))
+        .or(u.chat_member.as_ref().map(|v| v.date))
+        .or(u.my_chat_member.as_ref().map(|v| v.date))
+        .or(u.message_reaction.as_ref().map(|v| v.date))
+}
+
 impl Context {
     /// The event's chat, including the origin of an attached callback.
     pub fn chat_id(&self) -> Option<i64> {
