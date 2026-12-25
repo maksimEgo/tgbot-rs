@@ -1,5 +1,5 @@
 use super::{Failure, OffsetStore, State, Status};
-use crate::{Bot, Error, methods::GetUpdates, polling::Poller, router::Router, types::Update};
+use crate::{Bot, Error, incoming::Incoming, methods::GetUpdates, polling::Poller, router::Router};
 use futures_util::FutureExt;
 use std::{panic::AssertUnwindSafe, sync::Arc, time::Duration};
 use tokio::{
@@ -31,13 +31,21 @@ struct Delivery {
     done: Arc<std::sync::Mutex<Vec<i64>>>,
 }
 impl Delivery {
-    async fn dispatch(&self, u: Update, status: &watch::Sender<Status>) -> Result<(), Error> {
-        let id = u.update_id;
+    async fn dispatch(&self, u: Incoming, status: &watch::Sender<Status>) -> Result<(), Error> {
+        let id = u.id();
         if self.done.lock().unwrap().contains(&id) {
             status.send_modify(|s| s.duplicates += 1);
             return Ok(());
         }
-        self.router.dispatch(u).await?;
+        match &u {
+            Incoming::Raw(..) => status.send_modify(|s| s.undecodable += 1),
+            Incoming::Typed(update) => {
+                if let Some(lag) = super::lag(update) {
+                    status.send_modify(|s| s.lag = Some(lag));
+                }
+            }
+        }
+        self.router.accept(u).await?;
         let mut done = self.done.lock().unwrap();
         if done.len() == 100 {
             done.remove(0);
@@ -112,6 +120,7 @@ impl Worker {
                 Ok(Err(failure)) => State::Failed(failure),
                 Err(_) => State::Failed(Failure::Panic),
             };
+            event!(info, bot_id = status.borrow().id, ?state, "worker finished");
             status.send_modify(|s| s.state = state);
         }));
         Ok(())
@@ -194,12 +203,12 @@ async fn run(
                 }
                 if received > 0 {
                     if let Some(next) = poller.offset().filter(|n| *n > 0) {
-                        updates.retain(|u| u.update_id >= next);
+                        updates.retain(|u| u.id() >= next);
                     }
-                    if !updates.is_sorted_by_key(|u| u.update_id) {
-                        updates.sort_by_key(|u| u.update_id);
+                    if !updates.is_sorted_by_key(|u| u.id()) {
+                        updates.sort_by_key(|u| u.id());
                     }
-                    updates.dedup_by_key(|u| u.update_id);
+                    updates.dedup_by_key(|u| u.id());
                     let skipped = received - updates.len();
                     if skipped > 0 {
                         status.send_modify(|s| s.duplicates += skipped as u64);
@@ -247,6 +256,7 @@ async fn run(
                 let jitter = Duration::from_millis((id as u64).wrapping_mul(7919) % 501);
                 let delay =
                     crate::polling::retry_delay(&err, &mut backoff, jitter).ok_or(reason)?;
+                event!(warn, bot_id = id, ?reason, ?delay, "polling backoff");
                 status.send_modify(|s| {
                     s.state = State::Backoff { reason, delay };
                     s.retries += 1;

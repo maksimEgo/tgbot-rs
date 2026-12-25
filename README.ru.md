@@ -206,6 +206,93 @@ fn routes(bot: tgbot_rs::Bot) -> tgbot_rs::router::Router {
 cargo run --locked --features router --example subscription
 ```
 
+## Возможности 0.10
+
+### Устойчивость
+
+Обновление, которое не подходит под модель, пропускается и подтверждается, остальные события обрабатываются. Чтобы сохранить исходный JSON или остановиться, задайте `on_decode_error` у Router, Poller или Webhook. `Ok(())` пропускает событие, `Err(err)` останавливает polling или возвращает HTTP 500.
+
+`Router::run_until(config, stop)` завершает работу по сигналу: дорабатывает полученную страницу и подтверждает её в Telegram. `Router::deduplicate` пропускает уже обработанные update_id. Хранилища: `MemoryDedup`, `PostgresDedup`, `RedisDedup`. Сбой процесса между действием и записью может привести к повтору, поэтому для платежей используйте собственный ключ идемпотентности.
+
+### Диалоги, кнопки и вложенные маршруты
+
+Состояние диалога хранится по боту, чату и пользователю. Обработчики проверяются в порядке регистрации, поэтому команды вроде /cancel регистрируйте раньше `on_state`. Для сохранения между запусками подключите `PostgresDialogs` или `RedisDialogs`.
+
+```rust
+# #[cfg(all(feature = "router", feature = "limits"))]
+# mod example {
+use std::{sync::Arc, time::Duration};
+use tgbot_rs::{Bot, Error, limits::Policy, router::{CallbackData, Router}, storage::MemoryDialogs};
+use tgbot_rs::types::{InlineKeyboardButton, InlineKeyboardMarkup};
+
+#[derive(serde::Serialize, serde::Deserialize)]
+enum Step { Name }
+
+#[derive(serde::Serialize, serde::Deserialize)]
+struct Buy(i64, u8); // товар и количество
+impl CallbackData for Buy { const PREFIX: &'static str = "buy"; }
+
+fn routes(bot: Bot, admin: i64) -> Result<Router, Error> {
+    let bot = bot.with_limits(Policy {
+        concurrency: 8,
+        bot_interval: Duration::from_millis(40),
+        chat_interval: Duration::from_secs(1),
+        retries: 2,
+        max_retry_after: Duration::from_secs(60),
+    })?;
+    Ok(bot
+        .on_command("start", |ctx| async move {
+            ctx.set_state(&Step::Name).await?;
+            ctx.reply("Как вас зовут?").await.map(|_| ())
+        })
+        .on_state(|step| matches!(step, Step::Name), |ctx, _| async move {
+            ctx.clear_state().await?;
+            let button = InlineKeyboardButton::new("Купить".into()).callback_data(Buy(42, 1).pack()?);
+            let request = ctx.reply_request("Готово")?
+                .reply_markup(InlineKeyboardMarkup::new(vec![vec![button]]));
+            ctx.bot.execute(request).await.map(|_| ())
+        })
+        .on_callback_typed(|ctx, Buy(id, count)| async move {
+            ctx.answer_callback(None).await?;
+            ctx.edit_text(format!("Товар {id}, количество {count}")).await.map(|_| ())
+        })
+        .nest(move |ctx| ctx.user_id() == Some(admin), |routes| {
+            routes.on_command("stats", |ctx| async move { ctx.reply("Статистика").await.map(|_| ()) })
+        })
+        .dialogs(Arc::new(MemoryDialogs::default())))
+}
+# }
+```
+
+`Bot::with_limits` действует на все вызовы бота и его клонов, включая ответы роутера и загрузку файлов. Интервал чата применяется к методам отправки и редактирования сообщений. getUpdates лимиты не занимает. Данные кнопки может подделать пользователь, права проверяйте в обработчике. Модуль `text` экранирует HTML и MarkdownV2.
+
+### Webhook для многих ботов
+
+`multibot::WebhookManager` обслуживает `POST /{bot_id}` на одном сервере. Боты добавляются и убираются во время работы, у каждого свой секрет, Router и счётчики. Простаивающие боты не занимают соединений. В polling каждый бот держит слот `max_polls` всё время ожидания, поэтому 10 000 ботов на 1024 слота ждут опроса до пяти минут. [Пример](examples/webhooks.rs) регистрирует ботов и завершает работу после обработки принятых событий.
+
+### Рассылки
+
+Флаг `broadcast` включает рассылки с сохранением результата по каждому получателю.
+
+```rust
+# #[cfg(feature = "broadcast")]
+async fn mailing(bot: tgbot_rs::Bot, users: &[i64]) -> Result<(), tgbot_rs::Error> {
+    use tgbot_rs::{broadcast::{Broadcast, BroadcastStore, MemoryBroadcasts}, methods::SendMessage};
+    let store = std::sync::Arc::new(MemoryBroadcasts::default());
+    store.add("news-1", users).await?;
+    let mailing = Broadcast::new(bot, store, "news-1")?;
+    let summary = mailing.run(|chat| SendMessage::new("Новости".into()).chat_id(chat)).await?;
+    println!("Доставлено {}, заблокировали {}", summary.sent, summary.blocked);
+    Ok(())
+}
+```
+
+Повторный `run` продолжает с оставшихся. `PostgresBroadcasts` и `RedisBroadcasts` сохраняют прогресс между запусками. `handle()` даёт паузу, продолжение и остановку. Если соединение оборвалось после отправки, результат получает статус Unknown и не повторяется. Сначала проверьте сообщение на своём чате: ошибка разметки одинаково отклонит всех получателей.
+
+### Наблюдаемость
+
+`Client::stats()` возвращает число запросов, ошибок, ответов 429, опросов и суммарную задержку. Флаг `tracing` добавляет события запросов, обновлений и воркеров без токенов и текста сообщений. `Status::lag` показывает возраст последнего события в очереди бота.
+
 ## Идентификаторы событий
 
 Для дедупликации, подсчёта и распределения работы между очередями `EventKey::parse(body)` читает идентификатор обновления и выбранные поля одного webhook-события. Структура владеет данными. Её можно сохранить после освобождения JSON. Для дедупликации используйте пару из идентификатора бота и update_id.
@@ -374,8 +461,10 @@ async fn counts(client: &Client, tokens: &[String]) -> Result<(), Error> {
 | webhook | Маршрут Axum, проверка секрета, лимиты тела и числа одновременных обработчиков |
 | limits | Общая политика параллелизма, интервалов для бота и чата и повторов после 429 |
 | multibot | Менеджер ботов, файловое хранилище и пакетная очередь |
-| postgres | Пакетное хранилище PostgreSQL |
-| redis | Пакетное хранилище Redis |
+| broadcast | Рассылки с прогрессом по получателям |
+| tracing | События запросов, обновлений и воркеров |
+| postgres | Смещения, диалоги, дедупликация и рассылки в PostgreSQL |
+| redis | Смещения, диалоги, дедупликация и рассылки в Redis |
 
 Client::with_endpoint принимает HTTPS или локальный HTTP на loopback. Укажите адрес сервера без /bot и токена. По умолчанию соединение ограничено 10 секундами, JSON-запрос 90 секундами, JSON-ответ 16 МиБ. Изменить их можно в Client::configured. Для файлов эти 90 секунд ограничивают ожидание следующей порции данных. При загрузке на сервер прогресс измеряется по чтению тела запроса HTTP-клиентом. Для отдельной настройки используйте `Client::with_file_idle_timeout`. В Poller таймаут HTTP равен таймауту getUpdates плюс 15 секунд.
 
@@ -408,7 +497,7 @@ Bot::download принимает относительный file_path из getFi
 
 ### Ограничения и ошибки
 
-Bot::execute не повторяет запросы автоматически. LimitedBot::new принимает Policy. Используйте клоны одного LimitedBot для общего расписания. Передайте Some(chat_id) в execute для интервала чата или None для общего интервала. Повтор возможен только для явной ошибки Telegram 429 с retry_after в пределах заданного максимума. Пауза retry_after до суток распространяется на все клоны, даже если лимит повторов исчерпан или превышен max_retry_after. Ошибки транспорта и 5xx при отправке возвращаются приложению. Политика распространяется на JSON-запросы через LimitedBot.
+Bot::execute не повторяет запросы автоматически. Bot::with_limits подключает лимиты ко всем вызовам бота. Для явного выбора чата есть LimitedBot, его конструктор new принимает Policy. Используйте клоны одного LimitedBot для общего расписания. Передайте Some(chat_id) в execute для интервала чата или None для общего интервала. Повтор возможен только для явной ошибки Telegram 429 с retry_after в пределах заданного максимума. Пауза retry_after до суток распространяется на все клоны, даже если лимит повторов исчерпан или превышен max_retry_after. Ошибки транспорта и 5xx при отправке возвращаются приложению. Политика распространяется на JSON-запросы через LimitedBot.
 
 Error::Api содержит code, description, retry_after и migrate_to_chat_id. Не записывайте токены, ссылки-приглашения или необработанные ответы в публичные логи.
 

@@ -1,12 +1,16 @@
 """Generate Rust from the checked-in Bot API snapshot."""
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 api = json.loads((ROOT / 'schema/api.json').read_text())
+docs = json.loads((ROOT / 'schema/docs.json').read_text())
 types = api['types']
 primitives = {'Integer': 'i64', 'Float': 'f64', 'Boolean': 'bool', 'True': 'bool',
               'Integer or String': 'ChatId', 'String': 'String', 'InputFile or String': 'InputFile'}
+# Credentials that must never reach logs through Debug.
+SECRETS = {'secret_token', 'provider_token', 'secret'}
 # The HTTP reference describes results in prose. Keep the mapping under review.
 returns = {
     'Vec<Update>': 'getUpdates', 'WebhookInfo': 'getWebhookInfo', 'BotFullInfo': 'getMe',
@@ -48,6 +52,18 @@ for method, spec in api['methods'].items():
         raise ValueError(f'Review return type of {method}')
 
 
+def doc(text):
+    """One rustdoc line. Escape prose and make bare links explicit."""
+    def escape(match):
+        url, special = match.groups()
+        if url:
+            return f'`{url}`' if '<' in url else f'<{url}>'
+        return '\\' + special
+    # Underscores inside words are literal in CommonMark.
+    pattern = r'(https?://[^\s,)»”]*[^\s,)»”.:;])|([\\\[\]<>*`#|~]|\b_|_\b)'
+    return '/// ' + re.sub(pattern, escape, text)
+
+
 def rust_type(t):
     if t.endswith('?'):
         return f'Option<{rust_type(t[:-1])}>'
@@ -73,7 +89,7 @@ def union(name, variants):
         yield 'pub use crate::MaybeInaccessibleMessage;'
         return
     if name == 'RichText':
-        yield '''#[derive(serde::Serialize,serde::Deserialize)]
+        yield '''#[derive(Debug,Clone,serde::Serialize,serde::Deserialize)]
             #[serde(untagged)]
             pub enum RichText {Plain(String), Array(Vec<RichText>), Formatted(RichTextFormat)}'''
         name = 'RichTextFormat'
@@ -81,10 +97,10 @@ def union(name, variants):
     if not tagged:
         # Venue is a strict superset of location.
         variants = sorted(variants, key=lambda v: 'Location' in v)
-        yield '#[derive(serde::Serialize,serde::Deserialize)] #[serde(untagged)]'
+        yield '#[derive(Debug,Clone,serde::Serialize,serde::Deserialize)] #[serde(untagged)]'
     else:
         key = types[variants[0]]['tag'][0]
-        yield f'#[derive(serde::Deserialize)] #[serde(tag="{key}")]'
+        yield f'#[derive(Debug,Clone,serde::Deserialize)] #[serde(tag="{key}")]'
     yield f'pub enum {name} {{'
     for v in variants:
         if 'tag' in types[v] and name != 'InlineQueryResult':
@@ -105,7 +121,7 @@ def union(name, variants):
         yield '}}}'
 
 
-def model(name, spec, method):
+def model(name, spec, method, notes):
     if 'variants' in spec:
         yield from union(name, spec['variants'])
         return
@@ -118,11 +134,12 @@ def model(name, spec, method):
         key, tag = spec['tag']
         fields.pop(key)
         if inline:
-            yield '#[derive(Default,serde::Serialize,serde::Deserialize)]'
+            yield '#[derive(Debug,Clone,Default,serde::Serialize,serde::Deserialize)]'
             yield f'pub enum {name}Tag {{ #[default] #[serde(rename="{tag}")] Kind }}'
-    derives = ['serde::Serialize']
-    if name == 'GetUpdates':
-        derives.append('Clone')
+    derives = ['Clone', 'serde::Serialize']
+    redacted = SECRETS & fields.keys()
+    if not redacted:
+        derives.insert(0, 'Debug')
     if not method:
         derives.append('serde::Deserialize')
     if all(t.endswith('?') for t in fields.values()):
@@ -138,6 +155,8 @@ def model(name, spec, method):
             yield '#[serde(skip_serializing_if = "Option::is_none")]'
         if field in ('type', 'ref', 'match', 'move', 'box', 'self', 'loop', 'async'):
             field = 'r#' + field
+        if field.removeprefix('r#') in notes:
+            yield doc(notes[field.removeprefix('r#')])
         rust = rust_type(ty)
         # Most Telegram events populate exactly one branch. Keep uncommon payloads
         # off the stack and leave the frequently used message sender inline.
@@ -148,6 +167,16 @@ def model(name, spec, method):
             rust = f'Option<Box<{target}>>'
         yield f'pub {field}: {rust},'
     yield '}'
+    if redacted:
+        yield f"impl std::fmt::Debug for {name} {{fn fmt(&self,f:&mut std::fmt::Formatter<'_>)->std::fmt::Result{{"
+        yield f'f.debug_struct("{name}")'
+        for field in fields:
+            if field in redacted:
+                yield f'.field("{field}",&"[redacted]")'
+            else:
+                ident = 'r#type' if field == 'type' else field
+                yield f'.field("{field}",&self.{ident})'
+        yield '.finish()}}'
 
 
 def builder(name, spec):
@@ -200,6 +229,17 @@ def validation(name, spec):
         yield 'Ok(())}'
 
 
+def target_chat(name, spec):
+    """Methods that count towards Telegram's per-chat message rate."""
+    ty = spec.get('fields', {}).get('chat_id')
+    if (ty and name != 'sendChatAction'
+            and name.startswith(('send', 'forward', 'copyMessage', 'editMessage'))):
+        value = {'Integer': 'Some(self.chat_id.into())', 'Integer?': 'self.chat_id.map(Into::into)',
+                 'Integer or String': 'Some(self.chat_id.clone())',
+                 'Integer or String?': 'self.chat_id.clone()'}[ty]
+        yield f'fn target_chat(&self)->Option<ChatId>{{{value}}}'
+
+
 def generate():
     yield '// Generated by tools/generate.py. Do not edit.'
     events = [key for key in types['Update']['fields'] if key != 'update_id']
@@ -239,8 +279,12 @@ def generate():
             yield from union('RichMedia',['InputMediaAnimation','InputMediaAudio','InputMediaDocument','InputMediaPhoto','InputMediaVideo','InputMediaVoiceNote'])
         for name, spec in api[group].items():
             ident = name[0].upper() + name[1:]
+            notes = docs[group].get(name, {})
+            if notes.get(''):
+                yield doc(notes[''])
+                yield '///'
             yield f'/// <https://core.telegram.org/bots/api#{name.lower()}>'
-            yield from model(ident, spec, method)
+            yield from model(ident, spec, method, notes)
             if method or (not spec.get('variants') and ident.startswith(
                     ('Input', 'Inline', 'Reply', 'Keyboard', 'LabeledPrice', 'BotCommand',
                      'ChatPermissions', 'MenuButton', 'LinkPreviewOptions', 'ShippingOption',
@@ -250,6 +294,7 @@ def generate():
             if method:
                 yield f'impl Request for {ident} {{'
                 yield from validation(name, spec)
+                yield from target_chat(name, spec)
                 yield f'const NAME: &\'static str = "{name}";'
                 yield f'type Output = {outputs.get(name, "bool")};'
                 yield '}'

@@ -132,3 +132,23 @@ fn unknown_discriminators_keep_typed_pages_readable() {
     assert!(to_value(member).is_err());
     assert!(from_value::<ChatMember>(json!({"status":"kicked"})).is_err());
 }
+
+#[test]
+fn updates_can_be_cloned_and_logged() {
+    let update: tgbot_rs::types::Update = serde_json::from_str(
+        r#"{"update_id":5,"message":{"message_id":1,"date":1,"chat":{"id":2,"type":"private"},"text":"hi"}}"#,
+    )
+    .unwrap();
+    let copy = update.clone();
+    assert_eq!(copy.message.as_ref().unwrap().text.as_deref(), Some("hi"));
+    assert_eq!(format!("{update:?}"), format!("{copy:?}"));
+}
+
+#[test]
+fn debug_hides_credentials() {
+    use tgbot_rs::methods::SetWebhook;
+    let request = SetWebhook::new("https://example.com".into()).secret_token("hunter2".to_owned());
+    let text = format!("{request:?}");
+    assert!(text.contains("example.com") && text.contains("[redacted]"));
+    assert!(!text.contains("hunter2"));
+}

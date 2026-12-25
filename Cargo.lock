@@ -1317,7 +1317,7 @@ dependencies = [
 
 [[package]]
 name = "tgbot-rs"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "axum",
  "bytes",
@@ -1343,6 +1343,7 @@ dependencies = [
  "tokio-postgres",
  "tokio-util",
  "tower",
+ "tracing",
 ]
 
 [[package]]

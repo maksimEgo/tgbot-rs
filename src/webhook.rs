@@ -1,10 +1,14 @@
 //! POST / webhook router for mounting in an Axum service behind HTTPS.
-use crate::{Error, types::Update};
+use crate::{
+    Error, RawUpdate,
+    incoming::{DecodeHook, Incoming},
+    types::Update,
+};
 use axum::{
     Router,
     body::{Bytes, to_bytes},
     extract::Request,
-    http::StatusCode,
+    http::{HeaderMap, StatusCode},
     routing::post,
 };
 use std::sync::Arc;
@@ -15,6 +19,13 @@ pub struct Webhook {
     secret: Arc<str>,
     limit: usize,
     slots: Arc<Semaphore>,
+    undecodable: DecodeHook,
+}
+
+pub(crate) fn authorized(headers: &HeaderMap, secret: &str) -> bool {
+    headers
+        .get("x-telegram-bot-api-secret-token")
+        .is_some_and(|token| secret.as_bytes().ct_eq(token.as_bytes()).into())
 }
 
 impl Webhook {
@@ -29,7 +40,21 @@ impl Webhook {
             secret: secret.into(),
             limit: max_body,
             slots: Arc::new(Semaphore::new(concurrency)),
+            undecodable: DecodeHook::default(),
         })
+    }
+
+    /// Handle updates that do not match this version's typed model in `router`.
+    /// Return Ok(()) to acknowledge with HTTP 200 or Err to request redelivery.
+    /// By default they are skipped. `Router::webhook` uses `Router::on_decode_error`.
+    #[must_use]
+    pub fn on_decode_error<F, Fut>(mut self, hook: F) -> Self
+    where
+        F: Fn(RawUpdate, Error) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        self.undecodable = DecodeHook::new(hook);
+        self
     }
 
     /// Return HTTP 200 only when the callback completes successfully.
@@ -39,10 +64,28 @@ impl Webhook {
         Fut: Future<Output = Result<(), Error>> + Send + 'static,
     {
         let handler = Arc::new(handler);
+        let undecodable = self.undecodable.clone();
+        self.incoming_router(move |incoming| {
+            let (handler, undecodable) = (handler.clone(), undecodable.clone());
+            async move {
+                match incoming {
+                    Incoming::Typed(update) => handler(update).await,
+                    Incoming::Raw(raw, err) => undecodable.handle(raw, err).await,
+                }
+            }
+        })
+    }
+
+    pub(crate) fn incoming_router<F, Fut>(self, handler: F) -> Router
+    where
+        F: Fn(Incoming) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        let handler = Arc::new(handler);
         self.raw_router(move |body| {
             let handler = handler.clone();
             async move {
-                let Ok(update) = serde_json::from_slice(&body) else {
+                let Ok(update) = Incoming::parse(&body) else {
                     return StatusCode::BAD_REQUEST;
                 };
                 match handler(update).await {
@@ -69,11 +112,7 @@ impl Webhook {
                 let handler = handler.clone();
                 let config = shared.clone();
                 async move {
-                    let Some(token) = request.headers().get("x-telegram-bot-api-secret-token")
-                    else {
-                        return StatusCode::UNAUTHORIZED;
-                    };
-                    if !bool::from(config.secret.as_bytes().ct_eq(token.as_bytes())) {
+                    if !authorized(request.headers(), &config.secret) {
                         return StatusCode::UNAUTHORIZED;
                     }
                     let Ok(permit) = config.slots.clone().try_acquire_owned() else {

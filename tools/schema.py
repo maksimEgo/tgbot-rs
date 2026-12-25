@@ -21,8 +21,11 @@ def plain(s):
     return ' '.join(html.unescape(re.sub('<[^>]+>', '', s)).split())
 
 
-def entry(section, kind):
+def entry(section, kind, docs):
     data = {}
+    intro = re.search(r'<p>(.*?)</p>', section.split('<table')[0], re.S)
+    if intro:
+        docs[''] = plain(intro[1])
     if kind == 'methods' and 'True' in plain(section.split('<table')[0]):
         data['returns_true'] = True
     table = re.search(r'<table\b.*?</table>', section, re.S)
@@ -39,6 +42,7 @@ def entry(section, kind):
             if name in fields:
                 raise ValueError(name)
             fields[name] = ty + ('' if required else '?')
+            docs[name] = cells[-1]
         if not fields:
             raise ValueError(section[:100])
         data['fields'] = fields
@@ -62,6 +66,7 @@ def main():
         if match:
             sections[match[1]] = part[match.end():]
     schema = {'version': version}
+    docs = {}
     for kind, url in [('methods', BASE + '.md'), ('types', BASE + '/types.md')]:
         index = read(url, getattr(args, kind))
         names = re.findall(r'^- \[(\w+)\]\(/bots/api/' + kind + '/', index, re.M)
@@ -72,7 +77,8 @@ def main():
             if name.startswith(("Rich", "InputRich", "sendRich")) and name not in names:
                 if name[0].islower() == (kind == "methods"):
                     names.append(name)
-        schema[kind] = {name: entry(sections[name], kind) for name in names}
+        docs[kind] = {name: {} for name in names}
+        schema[kind] = {name: entry(sections[name], kind, docs[kind][name]) for name in names}
         print(kind, len(names))
     missing = set(sections) - schema['methods'].keys() - schema['types'].keys()
     if missing:
@@ -87,6 +93,8 @@ def main():
                 raise ValueError((child, field, desc))
             schema['types'][child]['tag'] = [field, match[1] or match[2]]
     (ROOT / 'schema/api.json').write_text(json.dumps(schema, indent=2) + '\n')
+    (ROOT / 'schema/docs.json').write_text(
+        json.dumps(docs, indent=1, ensure_ascii=False) + '\n')
 
 
 if __name__ == '__main__':

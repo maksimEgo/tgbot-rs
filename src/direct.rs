@@ -55,11 +55,15 @@ impl Direct {
             .body(Full::new(body))
             .map_err(|_| Error::Endpoint)?;
         tokio::time::timeout(timeout, async {
-            let response = self
-                .0
-                .request(req)
-                .await
-                .map_err(|_| io::Error::other("HTTP transport failed"))?;
+            let response = self.0.request(req).await.map_err(|error| {
+                // Tell callers when the request certainly was not sent.
+                let kind = if error.is_connect() {
+                    io::ErrorKind::NotConnected
+                } else {
+                    io::ErrorKind::Other
+                };
+                io::Error::new(kind, "HTTP transport failed")
+            })?;
             let status = response.status();
             let declared = response
                 .headers()

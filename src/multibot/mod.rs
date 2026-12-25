@@ -11,6 +11,8 @@ mod batch;
 pub use batch::{BatchConfig, BatchStore, BatchedOffsets};
 mod offsets;
 pub use offsets::{FileOffsets, OffsetStore};
+#[cfg(feature = "webhook")]
+mod webhook;
 mod worker;
 use crate::{Bot, Client, Error, methods::GetUpdates, polling::Poller, router::Router};
 use std::{collections::HashMap, sync::Arc, time::Duration};
@@ -18,13 +20,29 @@ use tokio::{
     sync::{Semaphore, watch},
     time::Instant,
 };
+#[cfg(feature = "webhook")]
+pub use webhook::{WebhookConfig, WebhookManager, WebhookStatus};
 use worker::Worker;
+
+/// Age of an event that carries a date, by the local clock.
+fn lag(update: &crate::types::Update) -> Option<Duration> {
+    let sent = Duration::from_secs(crate::router::sent_at(update)?.max(0) as u64);
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default();
+    Some(now.saturating_sub(sent))
+}
 
 /// Fleet budgets. Long polling occupies one poll slot for the duration of getUpdates.
 /// Use Router::with_concurrency for a separate per-bot handler budget.
 #[derive(Clone, Copy, Debug)]
 pub struct Config {
     pub max_bots: usize,
+    /// An idle bot holds its slot for the whole poll timeout, 30 seconds by default.
+    /// With more bots than slots, each bot waits about `bots / max_polls * timeout`
+    /// between polls: 10,000 idle bots on 1024 slots wait up to five minutes. Raise the
+    /// limit together with the open file limit, shorten the poll timeout, or use
+    /// `WebhookManager`.
     pub max_polls: usize,
     pub max_handlers: usize,
     /// One shared deadline for all bots on shutdown, also used for individual stops.
@@ -76,6 +94,11 @@ pub struct Status {
     pub committed: u64,
     /// Repeated updates skipped before dispatch.
     pub duplicates: u64,
+    /// Updates that did not match the typed model. See Router::on_decode_error.
+    pub undecodable: u64,
+    /// Age of the latest dated event when its handler was scheduled. Callbacks have no
+    /// date. Resolution is one second and depends on the local clock.
+    pub lag: Option<Duration>,
     pub retries: u64,
     pub restarts: u64,
 }
@@ -202,6 +225,8 @@ impl MultiBotManager {
             offset: config.offset,
             committed: 0,
             duplicates: 0,
+            undecodable: 0,
+            lag: None,
             retries: 0,
             restarts: 0,
         });

@@ -1,57 +1,20 @@
 //! Long polling with bounded delivery and explicit acknowledgement.
-use crate::{Bot, Error, methods::GetUpdates, types::Update};
-use crate::{Raw, UpdateView};
-use serde::{Deserialize, de::DeserializeOwned};
-use std::time::Duration;
+use crate::{
+    Bot, Error,
+    incoming::{DecodeHook, Incoming},
+    methods::GetUpdates,
+    types::Update,
+};
+use futures_util::future::{Either, select};
+use std::{pin::pin, time::Duration};
 
-/// An owned event. Only the envelope ID must be known to this API version.
-pub struct RawUpdate {
-    pub update_id: i64,
-    pub json: Raw,
-}
-impl RawUpdate {
-    /// Route this event without allocating a full typed update.
-    pub fn compact(&self) -> Result<crate::UpdateRef<'_>, Error> {
-        Ok(serde_json::from_str(self.json.get())?)
-    }
-
-    /// Borrow known payloads without constructing the nested Telegram objects.
-    pub fn view(&self) -> Result<UpdateView<'_>, Error> {
-        Ok(serde_json::from_str(self.json.get())?)
-    }
-}
-
-impl<'de> Deserialize<'de> for RawUpdate {
-    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
-        #[derive(Deserialize)]
-        struct Id {
-            update_id: i64,
-        }
-        let json = Raw::deserialize(d)?;
-        let Id { update_id } =
-            serde_json::from_str(json.get()).map_err(serde::de::Error::custom)?;
-        Ok(Self { update_id, json })
-    }
-}
-
-trait Event: DeserializeOwned {
-    fn id(&self) -> i64;
-}
-impl Event for Update {
-    fn id(&self) -> i64 {
-        self.update_id
-    }
-}
-impl Event for RawUpdate {
-    fn id(&self) -> i64 {
-        self.update_id
-    }
-}
+pub use crate::RawUpdate;
 
 pub struct Poller {
     bot: Bot,
     request: GetUpdates,
     timeout: Duration,
+    undecodable: DecodeHook,
 }
 
 impl Poller {
@@ -65,7 +28,21 @@ impl Poller {
             bot,
             request: config,
             timeout: Duration::from_secs(seconds as u64 + 15),
+            undecodable: DecodeHook::default(),
         })
+    }
+
+    /// Handle updates that do not match this version's typed model in `batch` and `run`.
+    /// Return Ok(()) to skip and acknowledge, or Err to stop before the update.
+    /// By default they are skipped. Router methods use `Router::on_decode_error`.
+    #[must_use]
+    pub fn on_decode_error<F, Fut>(mut self, hook: F) -> Self
+    where
+        F: Fn(RawUpdate, Error) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        self.undecodable = DecodeHook::new(hook);
+        self
     }
 
     /// Next offset to send. Persist it if the application needs restart recovery.
@@ -81,7 +58,7 @@ impl Poller {
         Fut: Future<Output = Result<(), Error>>,
     {
         let updates = self.fetch().await?;
-        self.dispatch(updates, &mut handler).await
+        self.dispatch_typed(updates, &mut handler).await
     }
 
     /// Fetch a batch while retaining every event exactly as received.
@@ -90,8 +67,8 @@ impl Poller {
         F: FnMut(RawUpdate) -> Fut,
         Fut: Future<Output = Result<(), Error>>,
     {
-        let updates = self.fetch().await?;
-        self.dispatch(updates, &mut handler).await
+        let updates = self.fetch_raw().await?;
+        self.dispatch_raw(updates, &mut handler).await
     }
 
     /// Process only event identifiers. Every successful call to the handler acknowledges
@@ -186,7 +163,7 @@ impl Poller {
     }
 
     #[cfg(feature = "multibot")]
-    pub(crate) async fn fetch_updates(&self) -> Result<Vec<Update>, Error> {
+    pub(crate) async fn fetch_updates(&self) -> Result<Vec<Incoming>, Error> {
         self.fetch().await
     }
 
@@ -195,22 +172,54 @@ impl Poller {
         self.request.offset = offset;
     }
 
-    async fn fetch<E: Event>(&self) -> Result<Vec<E>, Error> {
+    async fn fetch(&self) -> Result<Vec<Incoming>, Error> {
+        let (status, bytes) = self
+            .bot
+            .request_bytes(&self.request, Some(self.timeout))
+            .await?;
+        Incoming::page(status, &bytes)
+    }
+
+    async fn fetch_raw(&self) -> Result<Vec<RawUpdate>, Error> {
         self.bot.send_json(&self.request, Some(self.timeout)).await
     }
 
-    async fn dispatch<E: Event, F, Fut>(
+    async fn dispatch_typed<F, Fut>(
         &mut self,
-        updates: Vec<E>,
+        updates: Vec<Incoming>,
         handler: &mut F,
     ) -> Result<usize, Error>
     where
-        F: FnMut(E) -> Fut,
+        F: FnMut(Update) -> Fut,
         Fut: Future<Output = Result<(), Error>>,
     {
         let count = updates.len();
         for update in updates {
             let next = update.id().checked_add(1).ok_or(Error::InvalidResponse)?;
+            match update {
+                Incoming::Typed(update) => handler(update).await?,
+                Incoming::Raw(raw, err) => self.undecodable.handle(raw, err).await?,
+            }
+            self.request.offset = Some(next);
+        }
+        Ok(count)
+    }
+
+    async fn dispatch_raw<F, Fut>(
+        &mut self,
+        updates: Vec<RawUpdate>,
+        handler: &mut F,
+    ) -> Result<usize, Error>
+    where
+        F: FnMut(RawUpdate) -> Fut,
+        Fut: Future<Output = Result<(), Error>>,
+    {
+        let count = updates.len();
+        for update in updates {
+            let next = update
+                .update_id
+                .checked_add(1)
+                .ok_or(Error::InvalidResponse)?;
             handler(update).await?;
             self.request.offset = Some(next);
         }
@@ -224,26 +233,62 @@ impl Poller {
         F: FnMut(Update) -> Fut,
         Fut: Future<Output = Result<(), Error>>,
     {
-        self.drive(handler).await
+        self.run_until(handler, std::future::pending()).await
+    }
+
+    /// Run until `stop` resolves. A pending poll or backoff is interrupted at once. A page
+    /// already received is finished first, then its offset is confirmed to Telegram, so
+    /// a restarted process does not replay it. Returns an error if confirmation fails.
+    /// Wrap the call in a timeout to bound slow handlers.
+    pub async fn run_until<F, Fut>(
+        &mut self,
+        mut handler: F,
+        stop: impl Future<Output = ()>,
+    ) -> Result<(), Error>
+    where
+        F: FnMut(Update) -> Fut,
+        Fut: Future<Output = Result<(), Error>>,
+    {
+        let mut stop = pin!(stop);
+        while let Some(updates) = self.next_page(stop.as_mut()).await? {
+            self.dispatch_typed(updates, &mut handler).await?;
+        }
+        self.confirm().await
+    }
+
+    /// None once `stop` resolves.
+    async fn next_page(
+        &self,
+        stop: impl Future<Output = ()> + Unpin,
+    ) -> Result<Option<Vec<Incoming>>, Error> {
+        match select(stop, pin!(self.retry(|| self.fetch()))).await {
+            Either::Left(_) => Ok(None),
+            Either::Right((page, _)) => page.map(Some),
+        }
+    }
+
+    /// Telegram forgets updates below the offset of the latest getUpdates call.
+    async fn confirm(&self) -> Result<(), Error> {
+        let Some(offset) = self.request.offset else {
+            return Ok(());
+        };
+        let request = GetUpdates::default().offset(offset).limit(1).timeout(0);
+        let _: Vec<RawUpdate> = self
+            .bot
+            .send_json(&request, Some(Duration::from_secs(10)))
+            .await?;
+        Ok(())
     }
 
     /// Continuous polling for durable queues or forward-compatible routing.
-    pub async fn run_raw<F, Fut>(&mut self, handler: F) -> Result<(), Error>
+    pub async fn run_raw<F, Fut>(&mut self, mut handler: F) -> Result<(), Error>
     where
         F: FnMut(RawUpdate) -> Fut,
         Fut: Future<Output = Result<(), Error>>,
     {
-        self.drive(handler).await
-    }
-
-    async fn drive<E: Event, F, Fut>(&mut self, mut handler: F) -> Result<(), Error>
-    where
-        F: FnMut(E) -> Fut,
-        Fut: Future<Output = Result<(), Error>>,
-    {
         loop {
-            let updates = self.fetch_retry().await?;
-            self.dispatch(updates, &mut handler).await?;
+            let updates = self.retry(|| self.fetch_raw()).await?;
+            self.dispatch_raw(updates, &mut handler).await?;
         }
     }
 
@@ -263,21 +308,35 @@ impl Poller {
     /// Continuous routing. Retries fetch failures only. Handler errors stop polling.
     #[cfg(feature = "router")]
     pub async fn run_router(&mut self, router: &crate::router::Router) -> Result<(), Error> {
+        self.run_router_until(router, std::future::pending()).await
+    }
+
+    /// Continuous routing until `stop` resolves, with the guarantees of `run_until`.
+    #[cfg(feature = "router")]
+    pub async fn run_router_until(
+        &mut self,
+        router: &crate::router::Router,
+        stop: impl Future<Output = ()>,
+    ) -> Result<(), Error> {
         if !router.matches_bot(&self.bot) {
             return Err(Error::Invalid("router bot mismatch"));
         }
-        loop {
-            let updates = self.fetch_retry().await?;
+        let mut stop = pin!(stop);
+        while let Some(updates) = self.next_page(stop.as_mut()).await? {
             router
                 .dispatch_page(updates, &mut self.request.offset)
                 .await?;
         }
+        self.confirm().await
     }
 
-    async fn fetch_retry<E: Event>(&self) -> Result<Vec<E>, Error> {
+    async fn retry<T, Fut>(&self, fetch: impl Fn() -> Fut) -> Result<Vec<T>, Error>
+    where
+        Fut: Future<Output = Result<Vec<T>, Error>>,
+    {
         let mut backoff = 1;
         loop {
-            match self.fetch().await {
+            match fetch().await {
                 Ok(updates) => {
                     if updates.is_empty() && self.request.timeout == Some(0) {
                         tokio::time::sleep(Duration::from_millis(100)).await;

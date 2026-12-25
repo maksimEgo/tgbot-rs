@@ -2,6 +2,13 @@
 #![cfg_attr(all(feature = "files", doctest), doc = include_str!("../README.ru.md"))]
 #![cfg_attr(not(feature = "files"), doc = "Async Telegram Bot API client.")]
 #![forbid(unsafe_code)]
+// Expands to nothing without the tracing feature. Never pass tokens, URLs or user content.
+macro_rules! event {
+    ($level:ident, $($fields:tt)*) => {
+        #[cfg(feature = "tracing")]
+        tracing::$level!(target: "tgbot_rs", $($fields)*);
+    };
+}
 #[cfg(feature = "hyper")]
 mod direct;
 use bytes::Bytes;
@@ -22,7 +29,7 @@ pub mod webhook;
 /// Unparsed JSON for custom methods.
 pub type Raw = Box<serde_json::value::RawValue>;
 
-#[derive(Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ChatId {
     Id(i64),
@@ -45,7 +52,7 @@ impl From<&str> for ChatId {
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 #[serde(untagged)]
 pub enum MessageOrTrue {
     Updated(Box<types::Message>),
@@ -60,6 +67,10 @@ pub trait Request: Serialize {
     fn validate(&self) -> Result<(), Error> {
         Ok(())
     }
+    /// Chat that receives a message, for per-chat limits. None for other methods.
+    fn target_chat(&self) -> Option<ChatId> {
+        None
+    }
 }
 
 impl<R: Request> Request for &R {
@@ -67,6 +78,9 @@ impl<R: Request> Request for &R {
     type Output = R::Output;
     fn validate(&self) -> Result<(), Error> {
         R::validate(*self)
+    }
+    fn target_chat(&self) -> Option<ChatId> {
+        R::target_chat(*self)
     }
 }
 
@@ -77,6 +91,15 @@ fn valid_secret(s: &str) -> bool {
 }
 
 pub mod borrowed;
+#[cfg(feature = "broadcast")]
+pub mod broadcast;
+mod incoming;
+mod stats;
+#[cfg(feature = "router")]
+pub mod storage;
+pub mod text;
+pub use incoming::RawUpdate;
+pub use stats::Stats;
 #[cfg(feature = "multibot")]
 pub mod multibot;
 #[cfg(feature = "router")]
@@ -144,6 +167,7 @@ pub struct Client {
 #[derive(Clone)]
 struct Pool {
     http: reqwest::Client,
+    stats: Arc<stats::Counters>,
     max_response: usize,
     #[cfg(feature = "hyper")]
     connect: Duration,
@@ -201,6 +225,7 @@ impl Client {
             endpoint,
             pool: Arc::new(Pool {
                 http,
+                stats: Arc::default(),
                 max_response,
                 #[cfg(feature = "hyper")]
                 connect,
@@ -252,6 +277,11 @@ impl Client {
         Ok(self)
     }
 
+    /// Counters for all requests made through this client.
+    pub fn stats(&self) -> Stats {
+        self.pool.stats.snapshot()
+    }
+
     pub fn bot(&self, token: &str) -> Result<Bot, Error> {
         let (id, secret) = token.split_once(':').ok_or(Error::Token)?;
         if id.is_empty()
@@ -264,20 +294,26 @@ impl Client {
             return Err(Error::Token);
         }
         Ok(Bot {
+            id: id.parse().map_err(|_| Error::Token)?,
             pool: self.pool.clone(),
             base: format!(
                 "{}/bot{token}/",
                 self.endpoint.as_str().trim_end_matches('/')
             )
             .into(),
+            #[cfg(feature = "limits")]
+            limiter: None,
         })
     }
 }
 
 #[derive(Clone)]
 pub struct Bot {
+    id: i64,
     pool: Arc<Pool>,
     base: Arc<str>,
+    #[cfg(feature = "limits")]
+    limiter: Option<Arc<limits::Limiter>>,
 }
 
 /// Immutable, pre-serialized JSON for repeated calls with identical arguments.
@@ -285,6 +321,7 @@ pub struct Bot {
 pub struct Prepared<T> {
     name: &'static str,
     body: Bytes,
+    chat: Option<ChatId>,
     output: std::marker::PhantomData<fn() -> T>,
 }
 
@@ -293,6 +330,7 @@ impl<T> Clone for Prepared<T> {
         Self {
             name: self.name,
             body: self.body.clone(),
+            chat: self.chat.clone(),
             output: std::marker::PhantomData,
         }
     }
@@ -304,6 +342,7 @@ impl<T: DeserializeOwned> Prepared<T> {
         Ok(Self {
             name: R::NAME,
             body: serde_json::to_vec(request)?.into(),
+            chat: request.target_chat(),
             output: std::marker::PhantomData,
         })
     }
@@ -320,7 +359,9 @@ fn check_name(name: &str) -> Result<(), Error> {
 /// Every execute call performs a new request. No response is cached.
 pub struct BoundRequest<'a, T> {
     bot: &'a Bot,
+    name: &'static str,
     body: Bytes,
+    chat: Option<ChatId>,
     destination: Destination,
     output: std::marker::PhantomData<fn() -> T>,
 }
@@ -333,24 +374,35 @@ enum Destination {
 
 impl<T: DeserializeOwned> BoundRequest<'_, T> {
     pub async fn execute(&self) -> Result<T, Error> {
-        let (status, bytes) = match &self.destination {
-            Destination::Standard(url) => {
-                self.bot
-                    .standard(url.clone(), self.body.clone(), None)
-                    .await?
-            }
-            #[cfg(feature = "hyper")]
-            Destination::Hyper(uri) => {
-                self.bot
-                    .send_direct(uri.clone(), self.body.clone(), None)
-                    .await?
-            }
-        };
-        decode(status, &bytes)
+        self.bot
+            .limited(self.chat.as_ref(), || {
+                let send = async {
+                    match &self.destination {
+                        Destination::Standard(url) => {
+                            self.bot
+                                .standard(url.clone(), self.body.clone(), None)
+                                .await
+                        }
+                        #[cfg(feature = "hyper")]
+                        Destination::Hyper(uri) => {
+                            self.bot
+                                .send_direct(uri.clone(), self.body.clone(), None)
+                                .await
+                        }
+                    }
+                };
+                self.bot.pool.stats.measure(self.bot.id, self.name, send)
+            })
+            .await
     }
 }
 
 impl Bot {
+    /// Numeric token prefix, equal to the bot's user ID.
+    pub fn id(&self) -> i64 {
+        self.id
+    }
+
     /// Validate and serialize once, then cache this bot's parsed method URL.
     pub fn bind<R: Request>(&self, request: &R) -> Result<BoundRequest<'_, R::Output>, Error> {
         let prepared = Prepared::new(request)?;
@@ -370,7 +422,9 @@ impl Bot {
         let destination = standard()?;
         Ok(BoundRequest {
             bot: self,
+            name: prepared.name,
             body: prepared.body,
+            chat: prepared.chat,
             destination,
             output: std::marker::PhantomData,
         })
@@ -382,24 +436,61 @@ impl Bot {
 
     /// Send one JSON request. No automatic retry on ambiguous network failures.
     pub async fn execute<R: Request>(&self, request: R) -> Result<R::Output, Error> {
-        self.send_json(&request, None).await
+        self.call(&request).await
+    }
+
+    async fn call<R: Request, T: DeserializeOwned>(&self, request: &R) -> Result<T, Error> {
+        request.validate()?;
+        check_name(R::NAME)?;
+        let body = Bytes::from(serde_json::to_vec(request)?);
+        #[cfg(feature = "limits")]
+        let chat = self.limiter.as_ref().and_then(|_| request.target_chat());
+        #[cfg(not(feature = "limits"))]
+        let chat = None;
+        self.limited(chat.as_ref(), || {
+            self.dispatch_json(R::NAME, body.clone(), None)
+        })
+        .await
+    }
+
+    /// Send through the limiter when one is attached.
+    async fn limited<T, Fut>(
+        &self,
+        #[cfg_attr(not(feature = "limits"), allow(unused_variables))] chat: Option<&ChatId>,
+        send: impl Fn() -> Fut,
+    ) -> Result<T, Error>
+    where
+        T: DeserializeOwned,
+        Fut: Future<Output = Result<(reqwest::StatusCode, Bytes), Error>>,
+    {
+        let attempt = || async {
+            let (status, bytes) = send().await?;
+            decode(status, &bytes)
+        };
+        #[cfg(feature = "limits")]
+        if let Some(limiter) = &self.limiter {
+            return limiter.run(chat, attempt).await;
+        }
+        attempt().await
     }
 
     /// Preserve the original result, including fields added after this API release.
     pub async fn execute_raw<R: Request>(&self, request: R) -> Result<Raw, Error> {
-        self.send_json(&request, None).await
+        self.call(&request).await
     }
 
     pub async fn execute_prepared<T: DeserializeOwned>(
         &self,
         prepared: &Prepared<T>,
     ) -> Result<T, Error> {
-        let (status, bytes) = self
-            .dispatch_json(prepared.name, prepared.body.clone(), None)
-            .await?;
-        decode(status, &bytes)
+        self.limited(prepared.chat.as_ref(), || {
+            self.dispatch_json(prepared.name, prepared.body.clone(), None)
+        })
+        .await
     }
 
+    /// Bypasses limits: a long poll must not hold a slot needed for replies.
+    #[cfg(feature = "polling")]
     async fn send_json<R: Request, T: DeserializeOwned>(
         &self,
         request: &R,
@@ -409,6 +500,7 @@ impl Bot {
         decode(status, &bytes)
     }
 
+    #[cfg(feature = "polling")]
     async fn request_bytes<R: Request>(
         &self,
         request: &R,
@@ -433,13 +525,16 @@ impl Bot {
         body: Bytes,
         timeout: Option<Duration>,
     ) -> Result<(reqwest::StatusCode, Bytes), Error> {
-        let url = self.url(name);
-        #[cfg(feature = "hyper")]
-        if self.pool.direct.is_some() {
-            let uri = http::Uri::try_from(url).map_err(|_| Error::Endpoint)?;
-            return self.send_direct(uri, body, timeout).await;
-        }
-        self.standard(url, body, timeout).await
+        let send = async {
+            let url = self.url(name);
+            #[cfg(feature = "hyper")]
+            if self.pool.direct.is_some() {
+                let uri = http::Uri::try_from(url).map_err(|_| Error::Endpoint)?;
+                return self.send_direct(uri, body, timeout).await;
+            }
+            self.standard(url, body, timeout).await
+        };
+        self.pool.stats.measure(self.id, name, send).await
     }
 
     #[cfg(feature = "hyper")]
@@ -540,7 +635,7 @@ impl Bot {
 }
 
 /// File ID, URL or a named part of a multipart request.
-#[derive(Serialize, Deserialize, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct InputFile(String);
 impl From<String> for InputFile {
@@ -560,7 +655,7 @@ impl InputFile {
 }
 
 /// Telegram marks inaccessible messages with date zero.
-#[derive(Serialize)]
+#[derive(Debug, Clone, Serialize)]
 #[serde(untagged)]
 pub enum MaybeInaccessibleMessage {
     Message(Box<types::Message>),

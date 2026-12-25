@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/src" "$tmp/tests" "$tmp/tools" "$tmp/schema"
 cp tools/generate.py "$tmp/tools/"
-cp schema/api.json "$tmp/schema/"
+cp schema/api.json schema/docs.json "$tmp/schema/"
 python3 "$tmp/tools/generate.py"
 for path in src/generated.rs tests/contracts.rs tests/types.rs; do
     rustfmt --edition 2024 "$tmp/$path"
@@ -17,6 +17,6 @@ cargo clippy --locked --all-targets --all-features -- -D warnings
 cargo test --locked --all-features
 cargo fmt --manifest-path comparison/Cargo.toml --check
 cargo check --locked --no-default-features
-for feature in files polling limits webhook hyper simd mimalloc router router,polling router,webhook multibot postgres redis; do
+for feature in files polling limits webhook hyper simd mimalloc router router,polling router,webhook multibot multibot,webhook broadcast tracing postgres redis; do
     cargo check --locked --no-default-features --features "$feature"
 done

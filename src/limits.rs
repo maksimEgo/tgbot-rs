@@ -1,5 +1,6 @@
-//! Optional shared concurrency, bot and per-chat limits for JSON methods.
-use crate::{Bot, Error, Request};
+//! Optional shared concurrency, bot and per-chat limits.
+//! Attach them with `Bot::with_limits` to cover every call, including router replies.
+use crate::{Bot, ChatId, Error, Request};
 use std::{collections::HashMap, sync::Arc, time::Duration};
 use tokio::{
     sync::{Mutex, Semaphore},
@@ -17,20 +18,18 @@ pub struct Policy {
 
 struct Schedule {
     next: Instant,
-    chats: HashMap<i64, Instant>,
+    chats: HashMap<ChatId, Instant>,
     cleanup: Instant,
 }
 
-#[derive(Clone)]
-pub struct LimitedBot {
-    bot: Bot,
+pub(crate) struct Limiter {
     policy: Policy,
-    schedule: Arc<Mutex<Schedule>>,
-    slots: Arc<Semaphore>,
+    schedule: Mutex<Schedule>,
+    slots: Semaphore,
 }
 
-impl LimitedBot {
-    pub fn new(bot: Bot, policy: Policy) -> Result<Self, Error> {
+impl Limiter {
+    fn new(policy: Policy) -> Result<Self, Error> {
         if !(1..=Semaphore::MAX_PERMITS).contains(&policy.concurrency)
             || [
                 policy.bot_interval,
@@ -44,18 +43,22 @@ impl LimitedBot {
         }
         let now = Instant::now();
         Ok(Self {
-            bot,
             policy,
-            schedule: Arc::new(Mutex::new(Schedule {
+            schedule: Mutex::new(Schedule {
                 next: now,
                 chats: HashMap::new(),
                 cleanup: now,
-            })),
-            slots: Arc::new(Semaphore::new(policy.concurrency)),
+            }),
+            slots: Semaphore::new(policy.concurrency),
         })
     }
 
-    async fn permit(&self, chat: Option<i64>) -> tokio::sync::SemaphorePermit<'_> {
+    #[cfg(feature = "broadcast")]
+    pub fn concurrency(&self) -> usize {
+        self.policy.concurrency
+    }
+
+    pub async fn permit(&self, chat: Option<&ChatId>) -> tokio::sync::SemaphorePermit<'_> {
         loop {
             let permit = self.slots.acquire().await.expect("private semaphore");
             let mut state = self.schedule.lock().await;
@@ -65,13 +68,15 @@ impl LimitedBot {
                 state.cleanup = now + Duration::from_secs(60);
             }
             let deadline = chat
-                .and_then(|id| state.chats.get(&id).copied())
+                .and_then(|id| state.chats.get(id).copied())
                 .unwrap_or(now)
                 .max(state.next);
             if now >= deadline {
                 state.next = now + self.policy.bot_interval;
                 if let Some(id) = chat.filter(|_| !self.policy.chat_interval.is_zero()) {
-                    state.chats.insert(id, now + self.policy.chat_interval);
+                    state
+                        .chats
+                        .insert(id.clone(), now + self.policy.chat_interval);
                 }
                 return permit;
             }
@@ -79,6 +84,71 @@ impl LimitedBot {
             drop(permit);
             sleep_until(deadline).await;
         }
+    }
+
+    /// Delay later calls after a flood error. True if the wait is short enough to retry.
+    pub async fn observe<T>(&self, result: &Result<T, Error>) -> bool {
+        let Err(Error::Api {
+            code: 429,
+            retry_after: Some(delay @ 0..),
+            ..
+        }) = result
+        else {
+            return false;
+        };
+        let delay = *delay as u64;
+        let mut state = self.schedule.lock().await;
+        state.next = state
+            .next
+            .max(Instant::now() + Duration::from_secs(delay.min(86400)));
+        delay <= self.policy.max_retry_after.as_secs()
+    }
+
+    pub async fn run<T, Fut>(
+        &self,
+        chat: Option<&ChatId>,
+        attempt: impl Fn() -> Fut,
+    ) -> Result<T, Error>
+    where
+        Fut: Future<Output = Result<T, Error>>,
+    {
+        let mut retries = self.policy.retries;
+        loop {
+            let _permit = self.permit(chat).await;
+            let result = attempt().await;
+            if !self.observe(&result).await || retries == 0 {
+                return result;
+            }
+            retries -= 1;
+        }
+    }
+}
+
+impl Bot {
+    /// Apply one policy to every call made through this bot and its later clones,
+    /// including `Context` helpers in a router. Messages are also spaced per target chat.
+    /// An explicit 429 with a bounded retry_after is retried, except for file uploads.
+    /// getUpdates is exempt. Numeric IDs and usernames of the same chat are tracked separately.
+    pub fn with_limits(mut self, policy: Policy) -> Result<Self, Error> {
+        self.limiter = Some(Arc::new(Limiter::new(policy)?));
+        Ok(self)
+    }
+}
+
+/// Limits with an explicitly chosen chat. `Bot::with_limits` selects it automatically.
+#[derive(Clone)]
+pub struct LimitedBot {
+    bot: Bot,
+    limiter: Arc<Limiter>,
+}
+
+impl LimitedBot {
+    pub fn new(mut bot: Bot, policy: Policy) -> Result<Self, Error> {
+        bot.limiter = None;
+        Ok(Self {
+            bot,
+            limiter: Arc::new(Limiter::new(policy)?),
+        })
     }
 
     /// Share clones across tasks. Pass None for methods without a target chat.
@@ -98,28 +168,10 @@ impl LimitedBot {
         chat: Option<i64>,
         request: &crate::Prepared<T>,
     ) -> Result<T, Error> {
-        let mut retries = self.policy.retries;
-        loop {
-            let permit = self.permit(chat).await;
-            let result = self.bot.execute_prepared(request).await;
-            if let Err(Error::Api {
-                code: 429,
-                retry_after: Some(delay),
-                ..
-            }) = &result
-                && *delay >= 0
-            {
-                let mut state = self.schedule.lock().await;
-                state.next = state
-                    .next
-                    .max(Instant::now() + Duration::from_secs((*delay as u64).min(86400)));
-                if retries > 0 && *delay as u64 <= self.policy.max_retry_after.as_secs() {
-                    retries -= 1;
-                    continue;
-                }
-            }
-            drop(permit);
-            return result;
-        }
+        self.limiter
+            .run(chat.map(ChatId::Id).as_ref(), || {
+                self.bot.execute_prepared(request)
+            })
+            .await
     }
 }

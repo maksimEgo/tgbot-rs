@@ -1,6 +1,6 @@
 [package]
 name = "tgbot-rs"
-version = "0.9.1"
+version = "0.10.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/maksimEgo/tgbot-rs"
@@ -9,11 +9,13 @@ readme = "README.md"
 publish = false
 
 [features]
-postgres = ["multibot", "dep:tokio-postgres"]
-redis = ["multibot", "dep:redis"]
+broadcast = ["router", "limits", "dep:futures-util"]
+postgres = ["multibot", "broadcast", "dep:tokio-postgres"]
+redis = ["multibot", "broadcast", "dep:redis"]
 multibot = ["router", "polling", "tokio/rt", "tokio/macros"]
 router = ["tokio/sync"]
 mimalloc = ["dep:mimalloc"]
+tracing = ["dep:tracing"]
 simd = ["dep:simd-json"]
 hyper = ["dep:http-body","dep:hyper-util", "dep:http-body-util", "dep:http", "dep:hyper-rustls", "dep:rustls", "dep:tower", "tokio/time"]
 default = ["files", "polling", "webhook", "limits"]
@@ -46,9 +48,11 @@ reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value"] }
 thiserror = "2"
+tracing = { version = "0.1", optional = true, default-features = false, features = ["std"] }
 
 [dev-dependencies]
 stats_alloc = "0.1.10"
+tracing = { version = "0.1", default-features = false, features = ["std"] }
 hyper-util = {version="0.1",features=["client-legacy","http1","tokio"]}
 http-body-util = "0.1"
 http = "1"
@@ -135,3 +139,7 @@ required-features = ["multibot"]
 name = "offsets"
 harness = false
 required-features = ["multibot"]
+
+[[example]]
+name = "webhooks"
+required-features = ["multibot", "webhook"]
