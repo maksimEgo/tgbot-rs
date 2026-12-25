@@ -1,5 +1,6 @@
 //! Optional typed update routing. Filters apply globally. Middleware wraps the
 //! first matching route, in registration order, and may short-circuit delivery.
+mod callback;
 mod context;
 mod order;
 #[cfg(feature = "polling")]
@@ -11,6 +12,7 @@ use crate::{
     RawUpdate,
     incoming::{DecodeHook, Incoming},
 };
+pub use callback::CallbackData;
 #[cfg(feature = "multibot")]
 pub(crate) use context::sent_at;
 pub use context::{Command, Context};
@@ -40,6 +42,17 @@ struct Routes {
 }
 
 impl Routes {
+    async fn run(self: Arc<Self>, ctx: Context) -> Result<(), Error> {
+        let id = ctx.update.update_id;
+        let next = Next {
+            routes: self.clone(),
+            index: 0,
+        };
+        match (next.run(ctx).await, &self.on_error) {
+            (Err(error), Some(handler)) => handler(id, error).await,
+            (result, _) => result,
+        }
+    }
     fn resolve(&self, ctx: &Context) -> Option<&Action> {
         let exact = if let Some(data) = ctx.callback_data() {
             self.callbacks.get(data)
@@ -233,6 +246,97 @@ impl Router {
             handler,
         )
     }
+    /// Match buttons created with `CallbackData::pack`. Undecodable data falls through
+    /// to later routes, where `on_callback` can report an outdated button.
+    pub fn on_callback_typed<T, F, Fut>(self, handler: F) -> Self
+    where
+        T: CallbackData,
+        F: Fn(Context, T) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        let decode = |ctx: &Context| ctx.callback_data().and_then(T::unpack);
+        let handler = Arc::new(handler);
+        self.on_if(
+            move |ctx| decode(ctx).is_some(),
+            move |ctx| {
+                let data = decode(&ctx);
+                let handler = handler.clone();
+                async move {
+                    match data {
+                        Some(data) => handler(ctx, data).await,
+                        None => Ok(()),
+                    }
+                }
+            },
+        )
+    }
+    /// Add a group of routes with its own filters, middleware and error handler.
+    /// If the condition, the filters or all routes reject an update, matching continues
+    /// after the group. Settings of the inner router outside its routes are ignored.
+    pub fn nest(
+        self,
+        condition: impl Fn(&Context) -> bool + Send + Sync + 'static,
+        build: impl FnOnce(Router) -> Router,
+    ) -> Self {
+        let inner = build(Router::new(self.bot.clone())).routes;
+        let routes = inner.clone();
+        self.on_if(
+            move |ctx| {
+                condition(ctx)
+                    && inner.filters.iter().all(|allow| allow(ctx))
+                    && inner.resolve(ctx).is_some()
+            },
+            move |ctx| Routes::run(routes.clone(), ctx),
+        )
+    }
+    /// Answer with `Context::answer_inline`.
+    pub fn on_inline_query<F, Fut>(self, handler: F) -> Self
+    where
+        F: Fn(Context) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        self.on_if(|ctx| ctx.update.inline_query.is_some(), handler)
+    }
+    /// Requires inline feedback to be enabled in BotFather.
+    pub fn on_chosen_inline_result<F, Fut>(self, handler: F) -> Self
+    where
+        F: Fn(Context) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        self.on_if(|ctx| ctx.update.chosen_inline_result.is_some(), handler)
+    }
+    /// Sent for invoices with a flexible price.
+    pub fn on_shipping_query<F, Fut>(self, handler: F) -> Self
+    where
+        F: Fn(Context) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        self.on_if(|ctx| ctx.update.shipping_query.is_some(), handler)
+    }
+    /// Answer with `Context::answer_pre_checkout` within 10 seconds.
+    pub fn on_pre_checkout_query<F, Fut>(self, handler: F) -> Self
+    where
+        F: Fn(Context) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        self.on_if(|ctx| ctx.update.pre_checkout_query.is_some(), handler)
+    }
+    /// Register before `on_message`. Deliver goods here, not on pre-checkout.
+    pub fn on_successful_payment<F, Fut>(self, handler: F) -> Self
+    where
+        F: Fn(Context) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<(), Error>> + Send + 'static,
+    {
+        self.on_if(
+            |ctx| {
+                ctx.update
+                    .message
+                    .as_ref()
+                    .is_some_and(|m| m.successful_payment.is_some())
+            },
+            handler,
+        )
+    }
     pub fn on_chat_join_request<F, Fut>(self, handler: F) -> Self
     where
         F: Fn(Context) -> Fut + Send + Sync + 'static,
@@ -310,15 +414,9 @@ impl Router {
         if !self.routes.filters.iter().all(|allow| allow(&ctx)) {
             return Ok(());
         }
-        let id = ctx.update.update_id;
         #[cfg(feature = "tracing")]
-        let started = std::time::Instant::now();
-        let result = Next {
-            routes: self.routes.clone(),
-            index: 0,
-        }
-        .run(ctx)
-        .await;
+        let (id, started) = (ctx.update.update_id, std::time::Instant::now());
+        let result = Routes::run(self.routes.clone(), ctx).await;
         event!(
             debug,
             bot_id = self.bot.id,
@@ -327,10 +425,7 @@ impl Router {
             elapsed = ?started.elapsed(),
             "update handled"
         );
-        match (result, &self.routes.on_error) {
-            (Err(error), Some(handler)) => handler(id, error).await,
-            (result, _) => result,
-        }
+        result
     }
 
     /// Mount the router behind the standard webhook secret and request limits.

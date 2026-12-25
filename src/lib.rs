@@ -93,6 +93,7 @@ fn valid_secret(s: &str) -> bool {
 pub mod borrowed;
 mod incoming;
 mod stats;
+pub mod text;
 pub use incoming::RawUpdate;
 pub use stats::Stats;
 #[cfg(feature = "multibot")]

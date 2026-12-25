@@ -1,7 +1,10 @@
 use crate::{
-    Bot, Error, MaybeInaccessibleMessage,
-    methods::{AnswerCallbackQuery, SendMessage},
-    types::{Message, Update, User},
+    Bot, Error, MaybeInaccessibleMessage, MessageOrTrue,
+    methods::{
+        AnswerCallbackQuery, AnswerInlineQuery, AnswerPreCheckoutQuery, EditMessageText,
+        SendMessage,
+    },
+    types::{InlineQueryResult, Message, Update, User},
 };
 
 /// The current bot and complete typed update. Capture application state in handlers.
@@ -153,6 +156,10 @@ impl Context {
     }
     /// Preserve the source message's topic and business connection when available.
     pub async fn reply(&self, text: impl Into<String>) -> Result<Message, Error> {
+        self.bot.execute(self.reply_request(text)?).await
+    }
+    /// The request behind `reply`, for adding a keyboard or parse mode before sending.
+    pub fn reply_request(&self, text: impl Into<String>) -> Result<SendMessage, Error> {
         let chat = self.chat_id().ok_or(Error::Invalid("event has no chat"))?;
         let mut req = SendMessage::new(text.into()).chat_id(chat);
         let source = message(&self.update).or_else(|| {
@@ -167,6 +174,57 @@ impl Context {
                 .clone_from(&m.business_connection_id);
             req.direct_messages_topic_id = m.direct_messages_topic.as_ref().map(|t| t.topic_id);
         }
+        Ok(req)
+    }
+    /// Replace the text of the message that carries the pressed button. Its keyboard is
+    /// removed. Use `edit_request` to keep or change it.
+    pub async fn edit_text(&self, text: impl Into<String>) -> Result<MessageOrTrue, Error> {
+        self.bot.execute(self.edit_request(text)?).await
+    }
+    /// The request behind `edit_text`. Supports inline and business messages.
+    pub fn edit_request(&self, text: impl Into<String>) -> Result<EditMessageText, Error> {
+        let query = self
+            .update
+            .callback_query
+            .as_ref()
+            .ok_or(Error::Invalid("not a callback query"))?;
+        let mut req = EditMessageText::default().text(text);
+        match &query.message {
+            Some(MaybeInaccessibleMessage::Message(m)) => {
+                req.chat_id = Some(m.chat.id.into());
+                req.message_id = Some(m.message_id);
+                req.business_connection_id
+                    .clone_from(&m.business_connection_id);
+            }
+            Some(MaybeInaccessibleMessage::Inaccessible(m)) => {
+                req.chat_id = Some(m.chat.id.into());
+                req.message_id = Some(m.message_id);
+            }
+            None => req.inline_message_id.clone_from(&query.inline_message_id),
+        }
+        Ok(req)
+    }
+    /// Answer an inline query with Telegram's default caching.
+    pub async fn answer_inline(&self, results: Vec<InlineQueryResult>) -> Result<bool, Error> {
+        let query = self
+            .update
+            .inline_query
+            .as_ref()
+            .ok_or(Error::Invalid("not an inline query"))?;
+        self.bot
+            .execute(AnswerInlineQuery::new(query.id.clone(), results))
+            .await
+    }
+    /// Approve a payment, or reject it with a reason shown to the user.
+    /// Telegram requires an answer within 10 seconds.
+    pub async fn answer_pre_checkout(&self, decision: Result<(), &str>) -> Result<bool, Error> {
+        let query = self
+            .update
+            .pre_checkout_query
+            .as_ref()
+            .ok_or(Error::Invalid("not a pre-checkout query"))?;
+        let mut req = AnswerPreCheckoutQuery::new(query.id.clone(), decision.is_ok());
+        req.error_message = decision.err().map(str::to_owned);
         self.bot.execute(req).await
     }
     /// Acknowledge a callback explicitly, optionally displaying a notification.
