@@ -16,6 +16,18 @@ impl Router {
             .await
     }
 
+    /// Poll until `stop` resolves, for example on Ctrl+C. Finish the received page and
+    /// confirm it to Telegram before returning.
+    pub async fn run_until(
+        self,
+        config: GetUpdates,
+        stop: impl Future<Output = ()>,
+    ) -> Result<(), Error> {
+        Poller::new(self.bot.clone(), config)?
+            .run_router_until(&self, stop)
+            .await
+    }
+
     pub(crate) fn matches_bot(&self, bot: &crate::Bot) -> bool {
         self.bot.base == bot.base
     }

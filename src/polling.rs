@@ -5,7 +5,8 @@ use crate::{
     methods::GetUpdates,
     types::Update,
 };
-use std::time::Duration;
+use futures_util::future::{Either, select};
+use std::{pin::pin, time::Duration};
 
 pub use crate::RawUpdate;
 
@@ -227,15 +228,56 @@ impl Poller {
 
     /// Back off on network failures, 5xx and Telegram flood control. Handler errors
     /// are returned directly so an application can decide how to recover.
-    pub async fn run<F, Fut>(&mut self, mut handler: F) -> Result<(), Error>
+    pub async fn run<F, Fut>(&mut self, handler: F) -> Result<(), Error>
     where
         F: FnMut(Update) -> Fut,
         Fut: Future<Output = Result<(), Error>>,
     {
-        loop {
-            let updates = self.retry(|| self.fetch()).await?;
+        self.run_until(handler, std::future::pending()).await
+    }
+
+    /// Run until `stop` resolves. A pending poll or backoff is interrupted at once. A page
+    /// already received is finished first, then its offset is confirmed to Telegram, so
+    /// a restarted process does not replay it. Returns an error if confirmation fails.
+    /// Wrap the call in a timeout to bound slow handlers.
+    pub async fn run_until<F, Fut>(
+        &mut self,
+        mut handler: F,
+        stop: impl Future<Output = ()>,
+    ) -> Result<(), Error>
+    where
+        F: FnMut(Update) -> Fut,
+        Fut: Future<Output = Result<(), Error>>,
+    {
+        let mut stop = pin!(stop);
+        while let Some(updates) = self.next_page(stop.as_mut()).await? {
             self.dispatch_typed(updates, &mut handler).await?;
         }
+        self.confirm().await
+    }
+
+    /// None once `stop` resolves.
+    async fn next_page(
+        &self,
+        stop: impl Future<Output = ()> + Unpin,
+    ) -> Result<Option<Vec<Incoming>>, Error> {
+        match select(stop, pin!(self.retry(|| self.fetch()))).await {
+            Either::Left(_) => Ok(None),
+            Either::Right((page, _)) => page.map(Some),
+        }
+    }
+
+    /// Telegram forgets updates below the offset of the latest getUpdates call.
+    async fn confirm(&self) -> Result<(), Error> {
+        let Some(offset) = self.request.offset else {
+            return Ok(());
+        };
+        let request = GetUpdates::default().offset(offset).limit(1).timeout(0);
+        let _: Vec<RawUpdate> = self
+            .bot
+            .send_json(&request, Some(Duration::from_secs(10)))
+            .await?;
+        Ok(())
     }
 
     /// Continuous polling for durable queues or forward-compatible routing.
@@ -266,15 +308,26 @@ impl Poller {
     /// Continuous routing. Retries fetch failures only. Handler errors stop polling.
     #[cfg(feature = "router")]
     pub async fn run_router(&mut self, router: &crate::router::Router) -> Result<(), Error> {
+        self.run_router_until(router, std::future::pending()).await
+    }
+
+    /// Continuous routing until `stop` resolves, with the guarantees of `run_until`.
+    #[cfg(feature = "router")]
+    pub async fn run_router_until(
+        &mut self,
+        router: &crate::router::Router,
+        stop: impl Future<Output = ()>,
+    ) -> Result<(), Error> {
         if !router.matches_bot(&self.bot) {
             return Err(Error::Invalid("router bot mismatch"));
         }
-        loop {
-            let updates = self.retry(|| self.fetch()).await?;
+        let mut stop = pin!(stop);
+        while let Some(updates) = self.next_page(stop.as_mut()).await? {
             router
                 .dispatch_page(updates, &mut self.request.offset)
                 .await?;
         }
+        self.confirm().await
     }
 
     async fn retry<T, Fut>(&self, fetch: impl Fn() -> Fut) -> Result<Vec<T>, Error>
